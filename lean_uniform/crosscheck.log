@@ -1,0 +1,335 @@
+2026-12-09T10:35:12Z
+Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+mathlib manifest rev: 31ce06eaadf4a200c0e1407c5f10953cf606b8f8
+00194ec4eaf85b6a29615111000a81308739be28076e61723c494281215f2732  Slice.lean
+ca04ac74c13637918923b3cda678e1882c84afbf87b0bb477739e158cb5f08b8  Families.lean
+3a370d1819f528f52ce954b55d2a003025ff4f4ed5211ccab9ef7a60e58d0f3d  NearStar.lean
+0c7a594adfcca3271dd5c7ad9955ee675481fbb775f158d5d70c0bc409f7213c  Cube.lean
+b1a995c8daba838bd04c333a59ac9f20bbe858b3df3ed602950f2cbb58e42f2e  Levels.lean
+7f687d7b79d3c939d90a271bc63285ef7353411bbcc3424250d56fd71c74b3df  Tail.lean
+9987bbfe834653f6f762a85919181278179c516c905612dba47dc22540614a48  Forms.lean
+ad49cc51232b019c8f69d616b4552bae007e24cf935ff327277dae90e3d6912a  Certificate.lean
+9f5d3adb8165abfbc0ec6737f32be7d41a6240461195561056001ebe5b718e73  Potential.lean
+04ab97052f733e173dc3e3f57504a44e6e6c25ec1907ee4a34e1468e2fcfb30e  SmallStep.lean
+f345d21f8d34ad6ebc68ce1556866d89720372b34e0b167e79695472247c8228  TableStep.lean
+017611dfddf6b7a919fd5a67cb35562f2738719222aa1f1ed63605a8149f7b71  Functions.lean
+8cc080bc21f9667152ea2b11adc70fa24d61ccdbba09ad3de4856925cf554392  Stability.lean
+c240fa4ded1a4a8e463ac8e74439d7dde9c6b378801959e7548d35f0eab83933  Uniform.lean
+ec53cfe12ea910d8d292757f2eee89f6641570dcdb2b8617a5e867e0d8d19300  EndCertificate.lean
+e10113de953d939f41dc031c66d10a3c22c37bcab621aaf72ee1d44a5f0e47d2  EndPotential.lean
+8afd80f23e7ded588ec0be389c37b93f5edba47060a99ff1936feb2bf5287505  EndLemma.lean
+5b4cb8971620d1da32b051fdded6e92f051ff82ad95c281fca308f69d288c52f  SliceMean.lean
+f0d6c00debdf59937c9ae97b2e02c672b36c1dfd8d059a076aaae924df213c9f  SliceEnd.lean
+06e580d7b7513a57dda2da42bd991c393868a6044f3fa462b46d2407759351a9  Front.lean
+848d8fb4c0f332dbc990bc264071adbf695a2ee0b324bcadd21c10ed4c380d05  Compare.lean
+f1b31b62488dcca0cc7d28888eeb60104935cbe3076df496aa1c8c93cc7034f1  LargeR.lean
+3a2123733d9242a3a126cd3bd447057f21e7f838220507cbffe2e65cf495e567  Main.lean
+export sha256: 4fa9a200fd6e9b6acfd14152909f10657e499d6d6b7c91fbb813c7821287a124
+--- nanoda output ---
+theorem UniformEMC.U1 (r n : Nat) (hr : LE.le (OfNat.ofNat 1) r)
+  (hn :
+    LE.le (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) (Nat.cast r)) (HMul.hMul (OfNat.ofNat 10) (Real.sqrt (Nat.cast r))))
+      (Nat.cast n)) (F : Finset (Finset (Fin n)))
+  (hF : (forall (S : Finset (Fin n)), Membership.mem F S → Eq (Finset.card S) r))
+  (h :
+    Not
+      (Exists
+        (fun (X : Finset (Fin n)) =>
+        And (Membership.mem F X)
+          (Exists
+            (fun (Y : Finset (Fin n)) =>
+            And (Membership.mem F Y)
+              (Exists
+                (fun (Z : Finset (Fin n)) =>
+                And (Membership.mem F Z)
+                  (And (Ne X Y)
+                    (And (Ne X Z) (And (Ne Y Z) (And (Disjoint X Y) (And (Disjoint X Z) (Disjoint Y Z))))))))))))) :
+  And (LE.le (Finset.card F) (HSub.hSub (Nat.choose n r) (Nat.choose (HSub.hSub n (OfNat.ofNat 2)) r)))
+    (LE.le (OfNat.ofNat 2) r → Iff
+      (Eq (Finset.card F) (HSub.hSub (Nat.choose n r) (Nat.choose (HSub.hSub n (OfNat.ofNat 2)) r)))
+      (Exists
+        (fun (u : Fin n) =>
+        Exists
+          (fun (v : Fin n) =>
+          And (Ne u v)
+            (Eq F
+              (Finset.filter
+                (fun (S : Finset (Fin n)) => And (Eq (Finset.card S) r) (Or (Membership.mem S u) (Membership.mem S v)))
+                Finset.univ)))))) :=
+  _
+
+theorem UniformEMC.U2 :
+  Exists
+    (fun (r₀ : Nat) =>
+    forall (r : Nat),
+    GE.ge r r₀ → (forall (n : Nat),
+    GE.ge n (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) r) (OfNat.ofNat 1)) → (forall (F : Finset (Finset (Fin n))),
+    (forall (S : Finset (Fin n)), Membership.mem F S → Eq (Finset.card S) r) → Not
+        (Exists
+          (fun (X : Finset (Fin n)) =>
+          And (Membership.mem F X)
+            (Exists
+              (fun (Y : Finset (Fin n)) =>
+              And (Membership.mem F Y)
+                (Exists
+                  (fun (Z : Finset (Fin n)) =>
+                  And (Membership.mem F Z)
+                    (And (Ne X Y)
+                      (And (Ne X Z) (And (Ne Y Z) (And (Disjoint X Y) (And (Disjoint X Z) (Disjoint Y Z)))))))))))) →
+    And (LE.le (Finset.card F) (HSub.hSub (Nat.choose n r) (Nat.choose (HSub.hSub n (OfNat.ofNat 2)) r)))
+      (Iff (Eq (Finset.card F) (HSub.hSub (Nat.choose n r) (Nat.choose (HSub.hSub n (OfNat.ofNat 2)) r)))
+        (Exists
+          (fun (u : Fin n) =>
+          Exists
+            (fun (v : Fin n) =>
+            And (Ne u v)
+              (Eq F
+                (Finset.filter
+                  (fun (S : Finset (Fin n)) =>
+                  And (Eq (Finset.card S) r) (Or (Membership.mem S u) (Membership.mem S v))) Finset.univ))))))))) :=
+  _
+
+theorem UniformEMC.emc_uniform_10sqrt (r n : Nat) (a._@._internal._hyg.0 : LE.le (OfNat.ofNat 1) r)
+  (a._@._internal._hyg.0 :
+    LE.le (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) (Nat.cast r)) (HMul.hMul (OfNat.ofNat 10) (Real.sqrt (Nat.cast r))))
+      (Nat.cast n)) (F : Finset (Finset (Fin n)))
+  (a._@._internal._hyg.0 : (forall (S : Finset (Fin n)), Membership.mem F S → Eq (Finset.card S) r))
+  (a._@._internal._hyg.0 : UniformEMC.NoThreeDisjoint F) :
+  LE.le (Finset.card F) (HSub.hSub (Nat.choose n r) (Nat.choose (HSub.hSub n (OfNat.ofNat 2)) r)) :=
+  _
+
+theorem UniformEMC.emc_large_r :
+  Exists
+    (fun (r₀ : Nat) =>
+    forall (r : Nat),
+    GE.ge r r₀ → (forall (n : Nat),
+    LE.le (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) r) (OfNat.ofNat 1)) n → (forall (F : Finset (Finset (Fin n))),
+    (forall (S : Finset (Fin n)), Membership.mem F S → Eq (Finset.card S) r) → UniformEMC.NoThreeDisjoint F →
+    LE.le (Finset.card F) (HSub.hSub (Nat.choose n r) (Nat.choose (HSub.hSub n (OfNat.ofNat 2)) r))))) :=
+  _
+
+theorem UniformEMC.near_star_lemma :
+  forall {n r : Nat},
+  LE.le (OfNat.ofNat 2) r → LE.le (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) r) (OfNat.ofNat 1)) n → (forall {F :
+      Finset (Finset (Fin n))},
+  (forall (S : Finset (Fin n)), Membership.mem F S → Eq (Finset.card S) r) → UniformEMC.NoThreeDisjoint F →
+  (forall {u v : Fin n},
+  Ne u v → Finset.Nonempty (UniformEMC.dPart F u v) → LE.le
+      (HDiv.hDiv
+        (HAdd.hAdd (Nat.cast (Finset.card (UniformEMC.missing F r u v)))
+          (Nat.cast (Finset.card (UniformEMC.missing F r v u))))
+        (Nat.cast (Nat.choose (HSub.hSub n (OfNat.ofNat 2)) (HSub.hSub r (OfNat.ofNat 1)))))
+      (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 25)) →
+  LT.lt (Finset.card F) (HSub.hSub (Nat.choose n r) (Nat.choose (HSub.hSub n (OfNat.ofNat 2)) r)))) :=
+  _
+
+theorem UniformEMC.stability_S' :
+  forall {m : Nat} {g : Finset (Fin (HAdd.hAdd m (OfNat.ofNat 2))) → Real},
+  (forall (S : Finset (Fin (HAdd.hAdd m (OfNat.ofNat 2)))),
+    And (LE.le (OfNat.ofNat 0) (g S)) (LE.le (g S) (OfNat.ofNat 1))) →
+  UniformEMC.SI g → UniformEMC.HDep g g g → And
+    (LE.le
+        (HSub.hSub (HSub.hSub (OfNat.ofNat 2) (UniformEMC.Ex (UniformEMC.dl (UniformEMC.lk g))))
+          (UniformEMC.Ex (UniformEMC.lk (UniformEMC.dl g)))) (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 20)) →
+    LE.le (UniformEMC.Ex (UniformEMC.dl (UniformEMC.dl g)))
+      (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 5))
+        (HSub.hSub (HSub.hSub (OfNat.ofNat 2) (UniformEMC.Ex (UniformEMC.dl (UniformEMC.lk g))))
+          (UniformEMC.Ex (UniformEMC.lk (UniformEMC.dl g))))))
+    (LE.le (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 20))
+        (HSub.hSub (HSub.hSub (OfNat.ofNat 2) (UniformEMC.Ex (UniformEMC.dl (UniformEMC.lk g))))
+          (UniformEMC.Ex (UniformEMC.lk (UniformEMC.dl g)))) →
+    LE.le (UniformEMC.Ex g)
+      (HSub.hSub (HDiv.hDiv (OfNat.ofNat 5) (OfNat.ofNat 9)) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 1250)))) :=
+  _
+
+theorem UniformEMC.E0 :
+  forall {t₁ t₂ t₃ : Real},
+  Membership.mem (Set.Icc (Neg.neg (OfNat.ofNat 2)) (OfNat.ofNat 1)) t₁ → Membership.mem
+      (Set.Icc (Neg.neg (OfNat.ofNat 2)) (OfNat.ofNat 1)) t₂ →
+  Membership.mem (Set.Icc (Neg.neg (OfNat.ofNat 2)) (OfNat.ofNat 1)) t₃ → LE.le
+      (HAdd.hAdd (HAdd.hAdd t₁ t₂) t₃) (OfNat.ofNat 0) →
+  LE.le (HAdd.hAdd (HAdd.hAdd (UniformEMC.G_h t₁) (UniformEMC.G_h t₂)) (UniformEMC.G_h t₃)) (OfNat.ofNat 2) :=
+  _
+
+theorem UniformEMC.E2 :
+  forall {t₁ t₂ t₃ ρ : Real},
+  Membership.mem (Set.Icc (Neg.neg (OfNat.ofNat 2)) (OfNat.ofNat 1)) t₁ → Membership.mem
+      (Set.Icc (Neg.neg (OfNat.ofNat 2)) (OfNat.ofNat 1)) t₂ →
+  Membership.mem (Set.Icc (Neg.neg (OfNat.ofNat 2)) (OfNat.ofNat 1)) t₃ → Eq ρ
+      (HAdd.hAdd (HAdd.hAdd t₁ t₂) t₃) →
+  LT.lt (OfNat.ofNat 0) ρ → LE.le
+      (HAdd.hAdd (HAdd.hAdd (UniformEMC.G_h t₁) (UniformEMC.G_h t₂)) (UniformEMC.G_h t₃)) (OfNat.ofNat 2) →
+  LE.le
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (UniformEMC.h_end
+          (HDiv.hDiv (HAdd.hAdd (UniformEMC.G_h (HSub.hSub t₁ ρ)) (HMul.hMul (OfNat.ofNat 2) (UniformEMC.G_h t₁)))
+            (OfNat.ofNat 3)))
+        (UniformEMC.h_end
+          (HDiv.hDiv (HAdd.hAdd (UniformEMC.G_h (HSub.hSub t₂ ρ)) (HMul.hMul (OfNat.ofNat 2) (UniformEMC.G_h t₂)))
+            (OfNat.ofNat 3))))
+      (UniformEMC.h_end
+        (HDiv.hDiv (HAdd.hAdd (UniformEMC.G_h (HSub.hSub t₃ ρ)) (HMul.hMul (OfNat.ofNat 2) (UniformEMC.G_h t₃)))
+          (OfNat.ofNat 3)))) (OfNat.ofNat 0) :=
+  _
+
+theorem UniformEMC.E3 :
+  forall {t₁ t₂ t₃ : Real},
+  Membership.mem (Set.Icc (Neg.neg (OfNat.ofNat 2)) (OfNat.ofNat 1)) t₁ → Membership.mem
+      (Set.Icc (Neg.neg (OfNat.ofNat 2)) (OfNat.ofNat 1)) t₂ →
+  Membership.mem (Set.Icc (Neg.neg (OfNat.ofNat 2)) (OfNat.ofNat 1)) t₃ → LE.le
+      (HAdd.hAdd (HAdd.hAdd t₁ t₂) t₃) (OfNat.ofNat 0) →
+  LE.le
+    (HAdd.hAdd (HAdd.hAdd (UniformEMC.H (UniformEMC.G_h t₁)) (UniformEMC.H (UniformEMC.G_h t₂)))
+      (UniformEMC.H (UniformEMC.G_h t₃))) (OfNat.ofNat 0) :=
+  _
+
+theorem UniformEMC.end_lemma :
+  forall {m : Nat} (f₁ : Finset (Fin m) → Real) (f₂ : Finset (Fin m) → Real) (f₃ : Finset (Fin m) → Real),
+  (forall (T : Finset (Fin m)), And (LE.le (OfNat.ofNat 0) (f₁ T)) (LE.le (f₁ T) (OfNat.ofNat 1))) → (forall (T :
+        Finset (Fin m)),
+    And (LE.le (OfNat.ofNat 0) (f₂ T)) (LE.le (f₂ T) (OfNat.ofNat 1))) →
+  (forall (T : Finset (Fin m)), And (LE.le (OfNat.ofNat 0) (f₃ T)) (LE.le (f₃ T) (OfNat.ofNat 1))) → Antitone
+      f₁ →
+  Antitone f₂ → Antitone f₃ → UniformEMC.EndDep f₁ f₂ f₃ → LE.le
+    (HAdd.hAdd (HAdd.hAdd (UniformEMC.h_end (UniformEMC.Ex f₁)) (UniformEMC.h_end (UniformEMC.Ex f₂)))
+      (UniformEMC.h_end (UniformEMC.Ex f₃))) (OfNat.ofNat 0) :=
+  _
+
+def UniformEMC.NoThreeDisjoint :
+  forall {n : Nat}, Finset (Finset (Fin n)) → Prop :=
+  fun {n : Nat} (A : Finset (Finset (Fin n))) =>
+  Not
+    (Exists
+      (fun (X : Finset (Fin n)) =>
+      And (Membership.mem A X)
+        (Exists
+          (fun (Y : Finset (Fin n)) =>
+          And (Membership.mem A Y)
+            (Exists
+              (fun (Z : Finset (Fin n)) =>
+              And (Membership.mem A Z)
+                (And (Ne X Y)
+                  (And (Ne X Z) (And (Ne Y Z) (And (Disjoint X Y) (And (Disjoint X Z) (Disjoint Y Z))))))))))))
+
+def UniformEMC.dPart :
+  forall {n : Nat}, Finset (Finset (Fin n)) → Fin n → Fin n → Finset (Finset (Fin n)) :=
+  fun {n : Nat} (F : Finset (Finset (Fin n))) (u v : Fin n) =>
+  Finset.filter (fun (S : Finset (Fin n)) => And (Not (Membership.mem S u)) (Not (Membership.mem S v))) F
+
+def UniformEMC.missing :
+  forall {n : Nat}, Finset (Finset (Fin n)) → Nat → Fin n → Fin n → Finset (Finset (Fin n)) :=
+  fun {n : Nat} (F : Finset (Finset (Fin n))) (r : Nat) (u v : Fin n) =>
+  Finset.filter (fun (X : Finset (Fin n)) => Not (Membership.mem F (Insert.insert u X)))
+    (Finset.powersetCard (HSub.hSub r (OfNat.ofNat 1)) (Compl.compl (Insert.insert u (Singleton.singleton v))))
+
+inductive UniformEMC.SI {m : Nat} : (Finset (Fin m) → Real) → Prop
+
+def UniformEMC.HDep :
+  forall {m : Nat}, (Finset (Fin m) → Real) → (Finset (Fin m) → Real) → (Finset (Fin m) → Real) → Prop :=
+  fun {m : Nat} (g₁ : Finset (Fin m) → Real) (g₂ : Finset (Fin m) → Real) (g₃ : Finset (Fin m) → Real) =>
+  forall (S₁ S₂ S₃ : Finset (Fin m)),
+  Disjoint S₁ S₂ → Disjoint S₁ S₃ → Disjoint S₂ S₃ → LE.le
+    (HAdd.hAdd (HAdd.hAdd (UniformEMC.H (g₁ S₁)) (UniformEMC.H (g₂ S₂))) (UniformEMC.H (g₃ S₃)))
+    (OfNat.ofNat 0)
+
+def UniformEMC.EndDep :
+  forall {m : Nat}, (Finset (Fin m) → Real) → (Finset (Fin m) → Real) → (Finset (Fin m) → Real) → Prop :=
+  fun {m : Nat} (f₁ : Finset (Fin m) → Real) (f₂ : Finset (Fin m) → Real) (f₃ : Finset (Fin m) → Real) =>
+  forall (T₁ T₂ T₃ : Finset (Fin m)),
+  Disjoint T₁ T₂ → Disjoint T₁ T₃ → Disjoint T₂ T₃ → LE.le
+      (Finset.card (Compl.compl (Max.max (Max.max T₁ T₂) T₃))) (OfNat.ofNat 1) →
+  LE.le
+    (HAdd.hAdd (HAdd.hAdd (UniformEMC.h_end (f₁ T₁)) (UniformEMC.h_end (f₂ T₂))) (UniformEMC.h_end (f₃ T₃)))
+    (OfNat.ofNat 0)
+
+def UniformEMC.Ex :
+  forall {m : Nat}, (Finset (Fin m) → Real) → Real :=
+  fun {m : Nat} (g : Finset (Fin m) → Real) =>
+  Finset.sum Finset.univ
+    (fun (S : Finset (Fin m)) =>
+    HMul.hMul
+      (HMul.hMul (HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3)) (Finset.card S))
+        (HPow.hPow (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 3)) (HSub.hSub m (Finset.card S)))) (g S))
+
+def UniformEMC.lk :
+  forall {m : Nat}, (Finset (Fin (HAdd.hAdd m (OfNat.ofNat 1))) → Real) → Finset (Fin m) → Real :=
+  fun {m : Nat} (g : Finset (Fin (HAdd.hAdd m (OfNat.ofNat 1))) → Real) (S : Finset (Fin m)) =>
+  g (Insert.insert (OfNat.ofNat 0) (Finset.map (Fin.succEmb m) S))
+
+def UniformEMC.dl :
+  forall {m : Nat}, (Finset (Fin (HAdd.hAdd m (OfNat.ofNat 1))) → Real) → Finset (Fin m) → Real :=
+  fun {m : Nat} (g : Finset (Fin (HAdd.hAdd m (OfNat.ofNat 1))) → Real) (S : Finset (Fin m)) =>
+  g (Finset.map (Fin.succEmb m) S)
+
+def UniformEMC.G (a._@._internal._hyg.0 : Real) : Real :=
+  HDiv.hDiv (UniformEMC.Gh (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 2)) (OfNat.ofNat 1)) (OfNat.ofNat 3000000)
+
+def UniformEMC.Gh (a._@._internal._hyg.0 a._@._internal._hyg.0 : Real) : Real :=
+  HAdd.hAdd
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (HSub.hSub
+          (HAdd.hAdd
+            (HSub.hSub
+              (HAdd.hAdd (HMul.hMul (Neg.neg (OfNat.ofNat 5300)) (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 8)))
+                (HMul.hMul (HMul.hMul (OfNat.ofNat 61360) (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 7)))
+                  a._@._internal._hyg.0))
+              (HMul.hMul (HMul.hMul (OfNat.ofNat 258681) (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 6)))
+                (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 2))))
+            (HMul.hMul (HMul.hMul (OfNat.ofNat 459124) (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 5)))
+              (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 3))))
+          (HMul.hMul (HMul.hMul (OfNat.ofNat 317583) (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 4)))
+            (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 4))))
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 186735) (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 3)))
+          (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 5))))
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 117679) (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 2)))
+        (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 6))))
+    (HMul.hMul (HMul.hMul (OfNat.ofNat 71188) a._@._internal._hyg.0) (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 7)))
+
+def UniformEMC.H : Real → Real := Function.invFunOn UniformEMC.G (Set.Icc (Neg.neg (OfNat.ofNat 2)) (OfNat.ofNat 1))
+
+def UniformEMC.G_h (a._@._internal._hyg.0 : Real) : Real :=
+  HDiv.hDiv (UniformEMC.Eh (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 2)) (OfNat.ofNat 1)) (OfNat.ofNat 3000000000)
+
+def UniformEMC.Eh (a._@._internal._hyg.0 a._@._internal._hyg.0 : Real) : Real :=
+  HAdd.hAdd
+    (HAdd.hAdd
+      (HSub.hSub
+        (HAdd.hAdd
+          (HSub.hSub
+            (HAdd.hAdd
+              (HSub.hSub
+                (HAdd.hAdd
+                  (HSub.hSub (HMul.hMul (OfNat.ofNat 12574912) (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 10)))
+                    (HMul.hMul (HMul.hMul (OfNat.ofNat 193670278) (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 9)))
+                      a._@._internal._hyg.0))
+                  (HMul.hMul (HMul.hMul (OfNat.ofNat 1220819090) (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 8)))
+                    (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 2))))
+                (HMul.hMul (HMul.hMul (OfNat.ofNat 4021127419) (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 7)))
+                  (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 3))))
+              (HMul.hMul (HMul.hMul (OfNat.ofNat 7344881598) (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 6)))
+                (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 4))))
+            (HMul.hMul (HMul.hMul (OfNat.ofNat 7400330333) (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 5)))
+              (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 5))))
+          (HMul.hMul (HMul.hMul (OfNat.ofNat 4049570330) (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 4)))
+            (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 6))))
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 1041110761) (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 3)))
+          (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 7))))
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 87378808) (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 2)))
+        (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 8))))
+    (HMul.hMul (HMul.hMul (OfNat.ofNat 19229857) a._@._internal._hyg.0)
+      (HPow.hPow a._@._internal._hyg.0 (OfNat.ofNat 9)))
+
+def UniformEMC.h_end :
+  Real → Real :=
+  Function.invFunOn UniformEMC.G_h (Set.Icc (Neg.neg (OfNat.ofNat 2)) (OfNat.ofNat 1))
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 52463 declarations with no errors
+exit code: 0

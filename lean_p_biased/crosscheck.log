@@ -1,0 +1,134 @@
+2026-12-09T10:14:24Z
+Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+mathlib manifest rev: 31ce06eaadf4a200c0e1407c5f10953cf606b8f8
+b540486b47d061880c6b13dc8c94b7a1f71c0fef4477371845ce6b1e7f908aeb  BiasedMeasure.lean
+c6b4f45ce6a44fb01ce5f17d14ba1ef89b6344ba3d13918c2ed8a025c71222a2  Shifting.lean
+2bf3d423ce8d733d778d7816f7e07129252891d1dd5a10dc9def75d5b9d83e58  Forms.lean
+675b817962f73e9b73c78b38742f34dedd35a0080bdc44d5820935d172504df8  Certificate.lean
+cd0ca41789b82a51ec157e6604c31ff867ba3d1c425d2acc4d9a4e83f2e358ec  Potential.lean
+835aeaed06c7f9e7b0709c7fa12c3e2b72bf85954cb5ce7128d96f1d6929f31a  SmallStep.lean
+9aa7a0f9d841bb214290125b9f9a5b0b79b3122d2954edb83d3329a555aed8b5  TableStep.lean
+08c0c3a487183e96521a896e0266e314bf73f2c08c46497d29edb4562b6a0127  Induction.lean
+ad51ced8c08384ad2be9def152e9c3bdf9ae48e6143157f59759b180eead0425  Main.lean
+22028e4991ca1ab14038a9a60f98843e9dc07a7be7c0787b5c3dd532d9f57a65  Corollaries.lean
+export sha256: 0390bbf387b85f7fb26ca839b70032ef664c8420cc7b00b87a2d13276c6437bd
+--- nanoda output ---
+theorem FullEMC.emc_p_le_third (m : Nat) (A : Finset (Finset (Fin m)))
+  (a._@._internal._hyg.0 : Not (Membership.mem A EmptyCollection.emptyCollection))
+  (a._@._internal._hyg.0 : FullEMC.NoThreeDisjoint A) (p : Real)
+  (a._@._internal._hyg.0 : Membership.mem (Set.Ioc (OfNat.ofNat 0) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3))) p) :
+  LE.le (FullEMC.muP p A) (HSub.hSub (OfNat.ofNat 1) (HPow.hPow (HSub.hSub (OfNat.ofNat 1) p) (OfNat.ofNat 2))) :=
+  _
+
+theorem FullEMC.emc_third_eq_iff :
+  forall {m : Nat} {A : Finset (Finset (Fin m))},
+  Not (Membership.mem A EmptyCollection.emptyCollection) → FullEMC.NoThreeDisjoint A → Iff
+    (Eq (FullEMC.muP (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3)) A) (HDiv.hDiv (OfNat.ofNat 5) (OfNat.ofNat 9)))
+    (Exists (fun (u : Fin m) => Exists (fun (v : Fin m) => And (Ne u v) (Eq A (FullEMC.starOn u v))))) :=
+  _
+
+theorem FullEMC.emc_eq_iff :
+  forall {m : Nat} {A : Finset (Finset (Fin m))},
+  Not (Membership.mem A EmptyCollection.emptyCollection) → FullEMC.NoThreeDisjoint A → (forall {p : Real},
+  Membership.mem (Set.Ioc (OfNat.ofNat 0) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3))) p → Iff
+    (Eq (FullEMC.muP p A) (HSub.hSub (OfNat.ofNat 1) (HPow.hPow (HSub.hSub (OfNat.ofNat 1) p) (OfNat.ofNat 2))))
+    (Exists (fun (u : Fin m) => Exists (fun (v : Fin m) => And (Ne u v) (Eq A (FullEMC.starOn u v)))))) :=
+  _
+
+theorem FullEMC.csoka :
+  forall {p : Real},
+  Membership.mem (Set.Ioc (OfNat.ofNat 0) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3))) p → (forall {t : Real},
+  Membership.mem (Set.Ioc (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3)) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))) t →
+  And (Eq (FullEMC.piP p t) (HSub.hSub (OfNat.ofNat 1) (HPow.hPow (HSub.hSub (OfNat.ofNat 1) p) (OfNat.ofNat 2))))
+    (Eq
+      (FullEMC.muP p
+        (Finset.filter
+          (fun (S : Finset (Fin (OfNat.ofNat 2))) =>
+          LE.le t
+            (Finset.sum S
+              (fun (i : Fin (OfNat.ofNat 2)) =>
+              Matrix.vecCons (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))
+                (Matrix.vecCons (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) Matrix.vecEmpty) i))) Finset.univ))
+      (HSub.hSub (OfNat.ofNat 1) (HPow.hPow (HSub.hSub (OfNat.ofNat 1) p) (OfNat.ofNat 2))))) :=
+  _
+
+theorem FullEMC.fractional_emc :
+  forall {m : Nat} {p : Real},
+  Membership.mem (Set.Ioc (OfNat.ofNat 0) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3))) p → (forall (A :
+      Finset (Finset (Fin m))),
+  LT.lt (FullEMC.nuStar A) (OfNat.ofNat 3) → LE.le (FullEMC.muP p A)
+    (HSub.hSub (OfNat.ofNat 1) (HPow.hPow (HSub.hSub (OfNat.ofNat 1) p) (OfNat.ofNat 2)))) :=
+  _
+
+def FullEMC.NoThreeDisjoint :
+  forall {m : Nat}, Finset (Finset (Fin m)) → Prop :=
+  fun {m : Nat} (A : Finset (Finset (Fin m))) =>
+  Not
+    (Exists
+      (fun (X : Finset (Fin m)) =>
+      And (Membership.mem A X)
+        (Exists
+          (fun (Y : Finset (Fin m)) =>
+          And (Membership.mem A Y)
+            (Exists
+              (fun (Z : Finset (Fin m)) =>
+              And (Membership.mem A Z)
+                (And (Ne X Y)
+                  (And (Ne X Z) (And (Ne Y Z) (And (Disjoint X Y) (And (Disjoint X Z) (Disjoint Y Z))))))))))))
+
+def FullEMC.muP :
+  forall {m : Nat}, Real → Finset (Finset (Fin m)) → Real :=
+  fun {m : Nat} (p : Real) (A : Finset (Finset (Fin m))) =>
+  Finset.sum A
+    (fun (S : Finset (Fin m)) =>
+    HMul.hMul (HPow.hPow p (Finset.card S)) (HPow.hPow (HSub.hSub (OfNat.ofNat 1) p) (HSub.hSub m (Finset.card S))))
+
+def FullEMC.starOn :
+  forall {m : Nat}, Fin m → Fin m → Finset (Finset (Fin m)) :=
+  fun {m : Nat} (u v : Fin m) =>
+  Finset.filter (fun (S : Finset (Fin m)) => Or (Membership.mem S u) (Membership.mem S v)) Finset.univ
+
+def FullEMC.piP (a._@._internal._hyg.0 a._@._internal._hyg.0 : Real) : Real :=
+  SupSet.sSup
+    (Set.ofPred
+      (fun (q : Real) =>
+      Exists
+        (fun (n : Nat) =>
+        Exists
+          (fun (c : Fin n → Real) =>
+          And (forall (i : Fin n), LE.le (OfNat.ofNat 0) (c i))
+            (And (Eq (Finset.sum Finset.univ (fun (i : Fin n) => c i)) (OfNat.ofNat 1))
+              (Eq q
+                (FullEMC.muP a._@._internal._hyg.0
+                  (Finset.filter
+                    (fun (S : Finset (Fin n)) => LE.le a._@._internal._hyg.0 (Finset.sum S (fun (i : Fin n) => c i)))
+                    Finset.univ))))))))
+
+def FullEMC.nuStar.{u_1} :
+  forall {ι : Type u_1} [inst._@.Corollaries.260590158._hygCtx._hyg.6 : DecidableEq ι],
+  Finset (Finset ι) → ENNReal :=
+  fun {ι : Type u_1} [inst._@.Corollaries.260590158._hygCtx._hyg.6 : DecidableEq ι] (A : Finset (Finset ι)) =>
+  iSup
+    (fun (y : Finset ι → Real) =>
+    iSup
+      (fun (x._@.Corollaries.260590158._hygCtx._hyg.39 : FullEMC.IsFracMatching A y) =>
+      ENNReal.ofReal (Finset.sum A (fun (S : Finset ι) => y S))))
+
+def FullEMC.IsFracMatching.{u_1} :
+  forall {ι : Type u_1} [inst._@.Corollaries.898336024._hygCtx._hyg.6 : DecidableEq ι],
+  Finset (Finset ι) → (Finset ι → Real) → Prop :=
+  fun {ι : Type u_1} [inst._@.Corollaries.898336024._hygCtx._hyg.6 : DecidableEq ι] (A : Finset (Finset ι))
+    (y : Finset ι → Real) =>
+  And (forall (S : Finset ι), Membership.mem A S → LE.le (OfNat.ofNat 0) (y S))
+    (forall (i : ι),
+    LE.le (Finset.sum (Finset.filter (fun (S : Finset ι) => Membership.mem S i) A) (fun (S : Finset ι) => y S))
+      (OfNat.ofNat 1))
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 35170 declarations with no errors
+exit code: 0

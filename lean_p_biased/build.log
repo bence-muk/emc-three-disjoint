@@ -1,0 +1,93 @@
+2026-12-09T10:03:43Z
+Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+mathlib manifest rev: 31ce06eaadf4a200c0e1407c5f10953cf606b8f8
+mathlib git HEAD: 31ce06eaadf4a200c0e1407c5f10953cf606b8f8
+b540486b47d061880c6b13dc8c94b7a1f71c0fef4477371845ce6b1e7f908aeb  BiasedMeasure.lean
+c6b4f45ce6a44fb01ce5f17d14ba1ef89b6344ba3d13918c2ed8a025c71222a2  Shifting.lean
+2bf3d423ce8d733d778d7816f7e07129252891d1dd5a10dc9def75d5b9d83e58  Forms.lean
+675b817962f73e9b73c78b38742f34dedd35a0080bdc44d5820935d172504df8  Certificate.lean
+cd0ca41789b82a51ec157e6604c31ff867ba3d1c425d2acc4d9a4e83f2e358ec  Potential.lean
+835aeaed06c7f9e7b0709c7fa12c3e2b72bf85954cb5ce7128d96f1d6929f31a  SmallStep.lean
+9aa7a0f9d841bb214290125b9f9a5b0b79b3122d2954edb83d3329a555aed8b5  TableStep.lean
+08c0c3a487183e96521a896e0266e314bf73f2c08c46497d29edb4562b6a0127  Induction.lean
+ad51ced8c08384ad2be9def152e9c3bdf9ae48e6143157f59759b180eead0425  Main.lean
+22028e4991ca1ab14038a9a60f98843e9dc07a7be7c0787b5c3dd532d9f57a65  Corollaries.lean
+== lean BiasedMeasure.lean
+exit code: 0   (31 s)
+== lean Shifting.lean
+exit code: 0   (10 s)
+== lean Forms.lean
+exit code: 0   (15 s)
+== lean Certificate.lean
+exit code: 0   (87 s)
+== lean Potential.lean
+exit code: 0   (32 s)
+== lean SmallStep.lean
+exit code: 0   (27 s)
+== lean TableStep.lean
+exit code: 0   (25 s)
+== lean Induction.lean
+exit code: 0   (18 s)
+== lean Main.lean
+'FullEMC.emc_p_le_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullEMC.emc_p_le_third_nu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullEMC.emc_third_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullEMC.emc_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullEMC.emc_setBernoulli' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code: 0   (20 s)
+== lean Corollaries.lean
+'FullEMC.ltf_all_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullEMC.ltf_p13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullEMC.csoka' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullEMC.csoka_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullEMC.piP_eq_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullEMC.fractional_emc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullEMC.fractional_emc_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullEMC.fractional_emc_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullEMC.ltf_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullEMC.csoka_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullEMC.csoka_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code: 0   (20 s)
+== lean Standalone.lean   (Mathlib only, no local .olean files)
+'FullEMC.emc_p_le_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullEMC.emc_p_le_third_nu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullEMC.emc_third_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullEMC.emc_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullEMC.emc_setBernoulli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullEMC.ltf_all_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullEMC.ltf_p13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullEMC.csoka' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullEMC.csoka_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullEMC.piP_eq_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullEMC.fractional_emc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullEMC.fractional_emc_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullEMC.fractional_emc_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullEMC.ltf_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullEMC.csoka_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullEMC.csoka_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code: 0   (118 s)
+== leanchecker BiasedMeasure
+exit code: 0   (22 s)
+== leanchecker Shifting
+exit code: 0   (7 s)
+== leanchecker Forms
+exit code: 0   (8 s)
+== leanchecker Certificate
+exit code: 0   (96 s)
+== leanchecker Potential
+exit code: 0   (17 s)
+== leanchecker SmallStep
+exit code: 0   (7 s)
+== leanchecker TableStep
+exit code: 0   (8 s)
+== leanchecker Induction
+exit code: 0   (7 s)
+== leanchecker Main
+exit code: 0   (7 s)
+== leanchecker Corollaries
+exit code: 0   (7 s)
+words sorry/admit/native_decide/axiom/ofReduceBool/... in the sources (comments, #print lines excluded):
+(end of list)
+distinct axiom sets printed:
+  32 [propext, Classical.choice, Quot.sound]
+overall exit code: 0

@@ -1,0 +1,154 @@
+2026-12-09T10:14:49Z
+Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+mathlib manifest rev: 31ce06eaadf4a200c0e1407c5f10953cf606b8f8
+mathlib git HEAD: 31ce06eaadf4a200c0e1407c5f10953cf606b8f8
+00194ec4eaf85b6a29615111000a81308739be28076e61723c494281215f2732  Slice.lean
+ca04ac74c13637918923b3cda678e1882c84afbf87b0bb477739e158cb5f08b8  Families.lean
+3a370d1819f528f52ce954b55d2a003025ff4f4ed5211ccab9ef7a60e58d0f3d  NearStar.lean
+0c7a594adfcca3271dd5c7ad9955ee675481fbb775f158d5d70c0bc409f7213c  Cube.lean
+b1a995c8daba838bd04c333a59ac9f20bbe858b3df3ed602950f2cbb58e42f2e  Levels.lean
+7f687d7b79d3c939d90a271bc63285ef7353411bbcc3424250d56fd71c74b3df  Tail.lean
+9987bbfe834653f6f762a85919181278179c516c905612dba47dc22540614a48  Forms.lean
+ad49cc51232b019c8f69d616b4552bae007e24cf935ff327277dae90e3d6912a  Certificate.lean
+9f5d3adb8165abfbc0ec6737f32be7d41a6240461195561056001ebe5b718e73  Potential.lean
+04ab97052f733e173dc3e3f57504a44e6e6c25ec1907ee4a34e1468e2fcfb30e  SmallStep.lean
+f345d21f8d34ad6ebc68ce1556866d89720372b34e0b167e79695472247c8228  TableStep.lean
+017611dfddf6b7a919fd5a67cb35562f2738719222aa1f1ed63605a8149f7b71  Functions.lean
+8cc080bc21f9667152ea2b11adc70fa24d61ccdbba09ad3de4856925cf554392  Stability.lean
+c240fa4ded1a4a8e463ac8e74439d7dde9c6b378801959e7548d35f0eab83933  Uniform.lean
+ec53cfe12ea910d8d292757f2eee89f6641570dcdb2b8617a5e867e0d8d19300  EndCertificate.lean
+e10113de953d939f41dc031c66d10a3c22c37bcab621aaf72ee1d44a5f0e47d2  EndPotential.lean
+8afd80f23e7ded588ec0be389c37b93f5edba47060a99ff1936feb2bf5287505  EndLemma.lean
+5b4cb8971620d1da32b051fdded6e92f051ff82ad95c281fca308f69d288c52f  SliceMean.lean
+f0d6c00debdf59937c9ae97b2e02c672b36c1dfd8d059a076aaae924df213c9f  SliceEnd.lean
+06e580d7b7513a57dda2da42bd991c393868a6044f3fa462b46d2407759351a9  Front.lean
+848d8fb4c0f332dbc990bc264071adbf695a2ee0b324bcadd21c10ed4c380d05  Compare.lean
+f1b31b62488dcca0cc7d28888eeb60104935cbe3076df496aa1c8c93cc7034f1  LargeR.lean
+3a2123733d9242a3a126cd3bd447057f21e7f838220507cbffe2e65cf495e567  Main.lean
+== lean Slice.lean
+exit code: 0   (26 s)
+== lean Families.lean
+exit code: 0   (16 s)
+== lean NearStar.lean
+exit code: 0   (34 s)
+== lean Cube.lean
+exit code: 0   (22 s)
+== lean Levels.lean
+exit code: 0   (13 s)
+== lean Tail.lean
+exit code: 0   (9 s)
+== lean Forms.lean
+exit code: 0   (12 s)
+== lean Certificate.lean
+exit code: 0   (88 s)
+== lean Potential.lean
+exit code: 0   (33 s)
+== lean SmallStep.lean
+exit code: 0   (22 s)
+== lean TableStep.lean
+exit code: 0   (25 s)
+== lean Functions.lean
+exit code: 0   (12 s)
+== lean Stability.lean
+exit code: 0   (14 s)
+== lean Uniform.lean
+exit code: 0   (16 s)
+== lean EndCertificate.lean
+exit code: 0   (105 s)
+== lean EndPotential.lean
+exit code: 0   (24 s)
+== lean EndLemma.lean
+exit code: 0   (5 s)
+== lean SliceMean.lean
+exit code: 0   (7 s)
+== lean SliceEnd.lean
+exit code: 0   (17 s)
+== lean Front.lean
+exit code: 0   (11 s)
+== lean Compare.lean
+exit code: 0   (7 s)
+== lean LargeR.lean
+exit code: 0   (18 s)
+== lean Main.lean
+'UniformEMC.U1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformEMC.U2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformEMC.emc_uniform_10sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformEMC.emc_uniform_10sqrt_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformEMC.near_star_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformEMC.stability_S'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformEMC.E0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformEMC.E2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformEMC.E3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformEMC.end_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformEMC.two_sided_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformEMC.slice_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformEMC.emc_large_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformEMC.emc_large_r_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code: 0   (7 s)
+== lean Standalone.lean   (Mathlib only, no local .olean files)
+'UniformEMC.U1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformEMC.U2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformEMC.emc_uniform_10sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformEMC.emc_uniform_10sqrt_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformEMC.near_star_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformEMC.stability_S'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformEMC.E0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformEMC.E2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformEMC.E3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformEMC.end_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformEMC.two_sided_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformEMC.slice_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformEMC.emc_large_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformEMC.emc_large_r_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code: 0   (265 s)
+== leanchecker Slice
+exit code: 0   (20 s)
+== leanchecker Families
+exit code: 0   (6 s)
+== leanchecker NearStar
+exit code: 0   (8 s)
+== leanchecker Cube
+exit code: 0   (7 s)
+== leanchecker Levels
+exit code: 0   (6 s)
+== leanchecker Tail
+exit code: 0   (7 s)
+== leanchecker Forms
+exit code: 0   (6 s)
+== leanchecker Certificate
+exit code: 0   (84 s)
+== leanchecker Potential
+exit code: 0   (8 s)
+== leanchecker SmallStep
+exit code: 0   (7 s)
+== leanchecker TableStep
+exit code: 0   (8 s)
+== leanchecker Functions
+exit code: 0   (7 s)
+== leanchecker Stability
+exit code: 0   (7 s)
+== leanchecker Uniform
+exit code: 0   (7 s)
+== leanchecker EndCertificate
+exit code: 0   (110 s)
+== leanchecker EndPotential
+exit code: 0   (10 s)
+== leanchecker EndLemma
+exit code: 0   (6 s)
+== leanchecker SliceMean
+exit code: 0   (7 s)
+== leanchecker SliceEnd
+exit code: 0   (7 s)
+== leanchecker Front
+exit code: 0   (7 s)
+== leanchecker Compare
+exit code: 0   (7 s)
+== leanchecker LargeR
+exit code: 0   (7 s)
+== leanchecker Main
+exit code: 0   (7 s)
+words sorry/admit/native_decide/axiom/ofReduceBool/... in the sources (comments, #print lines excluded):
+(end of list)
+distinct axiom sets printed:
+  28 [propext, Classical.choice, Quot.sound]
+overall exit code: 0
