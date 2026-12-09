@@ -1,0 +1,31 @@
+{
+  "upload_type": "software",
+  "title": "On the Erdős Matching Conjecture for Families with No Three Pairwise Disjoint Sets",
+  "creators": [
+    {
+      "name": "Bence-Muk, Daniel-Antoniu"
+    }
+  ],
+  "description": "<p>Lean 4 formalization and companion preprint for the s = 2 case of the Erdős Matching Conjecture: families with no three pairwise disjoint sets (ν(F) ≤ 2).</p><p>Main results, each formally verified unconditionally in Lean 4:</p><ul><li><strong>Theorem U1.</strong> For every r ≥ 1 and every n ≥ 3r + 10√r, every r-uniform family F ⊆ ([n] choose r) with ν(F) ≤ 2 satisfies |F| ≤ C(n, r) − C(n−2, r), with equality (for r ≥ 2) if and only if F is a 2-star.</li><li><strong>Theorem U2.</strong> There exists r₀ such that the same bound holds for every r ≥ r₀ and every n ≥ 3r + 1, with equality if and only if F is a 2-star. Together with Kleitman's theorem at n = 3r, this settles the s = 2 case for all sufficiently large r and all n.</li><li><strong>Theorem M.</strong> Every family A ⊆ 2^[m] \\ {∅} with ν(A) ≤ 2 satisfies μ_p(A) ≤ 1 − (1 − p)² for every p ∈ (0, 1/3], with equality if and only if A is a 2-star.</li><li><strong>Corollaries.</strong> Csóka's betting conjecture on the open region p ∈ [1/5, 1/3], t ∈ (1/3, 1/2), for finite and countable sums; and the fractional p-biased bound for ν*(A) &lt; 3 and p ≤ 1/3.</li></ul><p>The formalization uses Lean 4 (v4.37.0-rc1) with Mathlib. It contains no sorry, admit or native_decide and uses only the standard axioms propext, Classical.choice and Quot.sound. It is replayed with leanchecker and checked independently by nanoda, a second Lean 4 kernel written in Rust. Build and cross-check logs are included.</p><p>Contents: <code>paper/</code> (LaTeX source and PDF of the preprint), <code>lean_p_biased/</code> (Theorem M and corollaries), <code>lean_uniform/</code> (Theorems U1 and U2).</p>",
+  "license": "mit",
+  "keywords": [
+    "Erdős Matching Conjecture",
+    "extremal set theory",
+    "p-biased measure",
+    "Csóka's conjecture",
+    "shifting",
+    "stability",
+    "Lean 4",
+    "Mathlib",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24608317",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "language": "eng",
+  "notes": "The Lean 4 code and scripts are licensed under MIT. The preprint in paper/ is licensed under CC BY 4.0. MSC 2020: 05D05 (primary); 05C65, 60E15, 68V20 (secondary)."
+}
