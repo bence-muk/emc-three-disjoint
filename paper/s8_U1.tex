@@ -1,0 +1,100 @@
+\section{Proof of Theorem~\ref{thm:U1}}\label{sec:U1}
+
+\subsection{Binomial tails}
+
+For $N \ge 0$ and an integer $k$ write $P_N(k) = \Prob(\Bin(N, \frac13) < k)$.
+
+\begin{lemma}\label{lem:tails}
+Let $r \ge 2$, $n \ge 3r + 10\sqrt{r}$ and $N = n - 2$. Then
+\[
+  \text{(i)}\ \ P_N(r-1) < \frac{36}{25000}, \qquad \text{(ii)}\ \ N\, P_N(r-1) \le \frac{468}{25000}\, r, \qquad \text{(iii)}\ \ P_N(r) \le \frac12.
+\]
+\end{lemma}
+
+\begin{proof}
+We use two monotonicity properties. First, $P_{N+1}(k) \le P_N(k)$, since $\Bin(N+1,\frac13)$ stochastically dominates $\Bin(N,\frac13)$. Second,
+$N P_N(k)$ is non-increasing in $N$ for $N \ge 3k - 1$: let $b(i) = \Prob(\Bin(N,\frac13) = i)$; for $i \le k-1$ we have
+$b(i-1)/b(i) = 2i/(N-i+1) \le q := 2(k-1)/(N-k+2) < 1$, so $P_N(k) \le b(k-1)/(1-q) = b(k-1)\frac{N-k+2}{N-3k+4} \le \frac{N+1}{3} b(k-1)$, and
+therefore $(N+1)P_{N+1}(k) = (N+1)\bigl(P_N(k) - \frac13 b(k-1)\bigr) \le N P_N(k)$.
+
+Let $n_*$ be the least integer with $n_* \ge 3r + 10\sqrt r$, and $N_* = n_* - 2$. By the monotonicity properties it suffices to prove (i) and (ii) for
+$N = N_*$. For $2 \le r \le 70$, (i) is a finite computation with integers: $25000 \sum_{i < r-1} \binom{N_*}{i} 2^{N_* - i} < 36 \cdot 3^{N_*}$.
+For $r \ge 71$ we use the Chernoff--Hoeffding bound~\cite{Hoeffding1963} $\Prob(\Bin(N,p) \le qN) \le \exp(-N D(q\|p))$ for $q \le p$, together with
+$D(q\|p) \ge (p-q)^2/(2p(1-p))$ for $q \le p \le \frac12$, which gives $\Prob(\Bin(N,\frac13) \le m) \le \exp(-(N-3m)^2/(4N))$ for $3m \le N$. With
+$m = r-2$ and $10\sqrt r + 4 \le N_* - 3m$, $N_* \le 3r + 10\sqrt r - 1$, the exponent is at least
+$(10\sqrt r + 4)^2 / (4(3r + 10\sqrt r - 1))$, which increases with $r$ and exceeds $6.55$ at $r = 71$; and $\exp(-6.55) < 36/25000$. This proves (i).
+For (ii), $N_* \le 3r + 10\sqrt r - 1 \le 13 r$, so $N_* P_{N_*}(r-1) \le 13r \cdot \frac{36}{25000}$. For (iii), note that
+$2(r-1)\, b(r-1) = (N - r + 2)\, b(r-2) \le N P_N(r-1)$, so by (ii) $b(r-1) \le \frac{468}{25000} \cdot \frac{r}{2(r-1)} \le \frac{468}{25000}$, and
+$P_N(r) = P_N(r-1) + b(r-1) < \frac{504}{25000}$.
+\end{proof}
+
+\begin{lemma}\label{lem:KKmeasure}
+Let $2 \le r \le n$, $n \ge 3$, and let $\cF \subseteq \binom{[n]}{r}$ with $|\cF| \ge \binom{n}{r} - \binom{n-2}{r}$. Then
+$\mu(\cF^\uparrow) \ge \frac59 - \frac59 P_{n-2}(r-1)$.
+\end{lemma}
+
+\begin{proof}
+At most $\binom{n-2}{r}$ sets of size $r$ lie outside $\cF^\uparrow$. By Lemma~\ref{lem:KK}, for every $j \ge r$ at most $\binom{n-2}{j}$ sets of size $j$ lie
+outside $\cF^\uparrow$, so $\cF^\uparrow$ contains at least as many $j$-sets as there are $j$-sets meeting $\{1,2\}$. Hence
+\[
+  \mu(\cF^\uparrow) \ge \mu\bigl(\{S : S \cap \{1,2\} \ne \emptyset,\ |S| \ge r\}\bigr) = \tfrac59 - \mu\bigl(\{S : S \cap \{1,2\} \ne \emptyset,\ |S| < r\}\bigr).
+\]
+A set $S$ in the last family satisfies $|S \cap [3,n]| \le r - 2$, and by independence its measure is at most $\frac59 P_{n-2}(r-1)$.
+\end{proof}
+
+\subsection{Shifted families}
+
+\begin{proposition}\label{prop:U1shifted}
+Let $r \ge 2$ and $n \ge 3r + 10\sqrt r$, and let $\cF \subseteq \binom{[n]}{r}$ be shifted with $\nu(\cF) \le 2$ and
+$|\cF| \ge \binom{n}{r} - \binom{n-2}{r}$. Then $\cF$ is the $2$-star on $\{1,2\}$.
+\end{proposition}
+
+\begin{proof}
+Let $\cD$, $\cM_1$, $\cM_2$, $\varphi$, $e$ be as in Section~\ref{sec:nearstar} for the points $1,2$, and suppose that $\cD \ne \emptyset$. Let
+$\cU = \cF^\uparrow$ and $g = \ind_\cU$. Then $\cU$ is a shifted up-set with $\nu(\cU) \le 2$ and $\emptyset \notin \cU$, so $g$ is shifted increasing and
+$(g,g,g)$ is $\hH$-dependent (Lemma~\ref{lem:dep}). Let $N = n - 2$ and $\theta = \frac59 P_N(r-1)$. By Lemmas~\ref{lem:KKmeasure} and~\ref{lem:tails}(i),
+$\E g \ge \frac59 - \theta$ with $\theta < \frac{1}{1250}$, so Corollary~\ref{cor:stab} gives $d \le \frac32\theta$, where $d$ is the $\mu$-measure of the
+up-set $\cU_{00} = \{X \subseteq [3,n] : X \in \cU\}$ on the ground set $[3,n]$. Since $\cU_{00} \supseteq \cD$, inequality~\eqref{eq:LYMmeasure} and
+Lemma~\ref{lem:tails}(iii) give $d \ge \varphi\,(1 - P_N(r)) \ge \varphi/2$. Hence $\varphi \le 3\theta = \frac53 P_N(r-1)$.
+
+By~\eqref{eq:bookkeeping}, $|\cF| \ge \binom{n}{r} - \binom{n-2}{r}$ implies $|\cM_1| + |\cM_2| \le |\cD|$, so
+\[
+  e \le \frac{|\cD|}{\binom{N}{r-1}} = \varphi\, \frac{N-r+1}{r} \le \frac{5}{3} \cdot \frac{N P_N(r-1)}{r} \le \frac53 \cdot \frac{468}{25000} < \frac{2}{25}
+\]
+by Lemma~\ref{lem:tails}(ii). Now the Near-Star Lemma gives $|\cF| < \binom{n}{r} - \binom{n-2}{r}$, a contradiction. Hence $\cD = \emptyset$, so $\cF$ is
+contained in the $2$-star on $\{1,2\}$, and by the bound on $|\cF|$ it equals this $2$-star.
+\end{proof}
+
+\subsection{General families}
+
+\begin{lemma}\label{lem:pullback}
+Let $r \ge 2$, $n \ge 3r$, $i < j$, and let $\cF \subseteq \binom{[n]}{r}$ satisfy $\nu(\cF) \le 2$. If $S_{ij}(\cF)$ is a $2$-star, then $\cF$ is a
+$2$-star.
+\end{lemma}
+
+\begin{proof}
+Let $S_{ij}(\cF) = \mathcal{S}$ be the $2$-star with centres $x \ne y$. For an $r$-set $Z$ containing exactly one of $i, j$, let $Z'$ be the set obtained by
+exchanging $i$ and $j$. The shift does not change the number of members of $\cF$ in each pair $\{Z, Z'\}$, and it does not change membership of sets
+containing both or neither of $i, j$.
+
+If $\{i,j\} = \{x,y\}$ or $\{i,j\} \cap \{x,y\} = \emptyset$, then $\mathcal{S}$ contains both or neither set of each pair, hence so does $\cF$, and
+$\cF = \mathcal{S}$. If $j \in \{x,y\}$ and $i \notin \{x,y\}$, say $j = x$, take an $(r-1)$-set $Q$ avoiding $i, j, y$ (possible as $n \ge r+2$); then
+$Q \cup \{j\} \in \mathcal S$ and $Q \cup \{i\} \notin \mathcal S$, which is impossible, since the family $S_{ij}(\cF)$ is invariant under $S_{ij}$ (if $X \in S_{ij}(\cF)$, $j \in X$ and $i \notin X$, then $S_{ij}(X) \in S_{ij}(\cF)$).
+
+It remains to consider $i = x$ and $j \notin \{x, y\}$ (the case $i = y$ is symmetric). Let $V = [n] \setminus \{i,j,y\}$. Pairs $\{Z, Z'\}$ with $y \in Z$
+lie in $\mathcal S$, hence in $\cF$. For $Q \in \binom{V}{r-1}$ exactly one of $Q \cup \{i\}$, $Q \cup \{j\}$ lies in $\mathcal S$, hence exactly one lies in
+$\cF$; let $\cQ$ be the set of those $Q$ for which it is $Q \cup \{i\}$. Every other $r$-set is in $\cF$ if and only if it is in $\mathcal{S}$. Suppose
+$Q \in \cQ$ and $Q' \in \binom{V}{r-1} \setminus \cQ$ are disjoint. Then $Q \cup \{i\}$ and $Q' \cup \{j\}$ are disjoint members of $\cF$, and since
+$|V \setminus (Q \cup Q')| = n - 2r - 1 \ge r - 1$, there is an $r$-set $R \ni y$ disjoint from both; $R$ avoids $i$ and $j$ and contains $y$, so
+$R \in \mathcal S$ and $R \in \cF$, contradicting $\nu(\cF) \le 2$. So whenever $Q \in \cQ$, every $Q' \in \binom{V}{r-1}$ disjoint from $Q$ lies in $\cQ$.
+Since $|V| = n - 3 \ge 2(r-1) + 1$, the Kneser graph on $\binom{V}{r-1}$ is connected (two sets differing in one element have a common disjoint
+neighbour, as their union has $r$ elements and $|V| - r \ge r - 1$). Hence $\cQ$ is empty or all of $\binom{V}{r-1}$, and $\cF$ is the $2$-star with
+centres $\{j, y\}$ or $\{i, y\}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:U1}]
+For $r = 1$ a family of singletons with $\nu \le 2$ has at most $2 = \binom{n}{1} - \binom{n-2}{1}$ members. Let $r \ge 2$ and let $\cF$ satisfy
+$\nu(\cF) \le 2$ and $|\cF| \ge \binom{n}{r} - \binom{n-2}{r}$. By Lemma~\ref{lem:shift} there are shifts $\cF = \cF_0, \cF_1 = S_{i_1j_1}(\cF_0), \dots,
+\cF_t$ with $\cF_t$ shifted; all $\cF_s$ have the same size and matching number at most $2$. By Proposition~\ref{prop:U1shifted}, $\cF_t$ is a $2$-star,
+so $|\cF| = \binom{n}{r} - \binom{n-2}{r}$, and by Lemma~\ref{lem:pullback}, applied $t$ times, $\cF$ is a $2$-star.
+\end{proof}

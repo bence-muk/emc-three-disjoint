@@ -815,7 +815,7 @@ theorem card_dPart_lt {r : ℕ} (hr : 2 ≤ r) (hn : 3 * r + 1 ≤ n) {F : Finse
     rw [hk, div_le_iff₀ c0] at he
     exact he
 
-/-- **Near-Star Lemma (Lemma 4.1).**  Let `r ≥ 2`, `n ≥ 3r + 1`, and let `F` be a family of `r`-subsets of `[n]` without three pairwise
+/-- **Near-Star Lemma (Lemma 7.1).**  Let `r ≥ 2`, `n ≥ 3r + 1`, and let `F` be a family of `r`-subsets of `[n]` without three pairwise
 disjoint members.  Fix two points `u ≠ v`, and let `e = (|M_u| + |M_v|) / C(n-2, r-1)`.  If `F` has a member that avoids `u` and `v` and
 `e ≤ 2/25`, then `F` is smaller than the 2-star.  (`F` need not be shifted.) -/
 theorem near_star_lemma {r : ℕ} (hr : 2 ≤ r) (hn : 3 * r + 1 ≤ n) {F : Finset (Finset (Fin n))} (hF : ∀ S ∈ F, #S = r)

@@ -1,0 +1,112 @@
+\section{The \texorpdfstring{$p$}{p}-biased theorem}\label{sec:thmM}
+
+\subsection{The bound for \texorpdfstring{$p = 1/3$}{p = 1/3}}
+
+\begin{proposition}\label{prop:third}
+Let $\cA \subseteq 2^{[m]}$ with $\emptyset \notin \cA$ and $\nu(\cA) \le 2$. Then $\mu(\cA) \le 5/9$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:shift} there is a shifted family $\cB$ with the same number of members of each size as $\cA$, so that $\mu(\cB) = \mu(\cA)$,
+$\emptyset \notin \cB$ and $\nu(\cB) \le 2$. Its up-closure $\cB^\uparrow$ is a shifted up-set with $\emptyset \notin \cB^\uparrow$,
+$\nu(\cB^\uparrow) \le 2$ and $\mu(\cB^\uparrow) \ge \mu(\cA)$. The function $g = \ind_{\cB^\uparrow}$ is shifted increasing and $(g,g,g)$ is $H$-dependent
+by Lemma~\ref{lem:dep}(a). By Theorem~\ref{thm:K} and Corollary~\ref{cor:potential}, $Y(\st(g)) \le G(0) = 5/9$, and Lemma~\ref{lem:root} gives
+$\mu(\cB^\uparrow) = \E g \le 5/9$.
+\end{proof}
+
+\subsection{Equality for \texorpdfstring{$p = 1/3$}{p = 1/3}}
+
+The marked bounds of Fact~\ref{fact:seg} also control the equality case.
+
+\begin{fact}\label{fact:diag}
+For each $i \in \{1,2,3,4\}$ the marked bound $(\alpha_i, \beta_i, \gamma_i)$ of Table~\ref{tab:bounds} satisfies $\beta_i > 0$ and
+\[
+  \alpha_i\, G(2t) + \beta_i\, G(-t) + \gamma_i < \tfrac59 \quad (\tfrac18 \le t < \tfrac12), \qquad
+  \alpha_i\, G(1) + \beta_i\, G(-\tfrac12) + \gamma_i \le \tfrac59 .
+\]
+Moreover, for all $t$,
+\begin{multline}\label{eq:plaindiag}
+  15 \cdot 10^6 - 9 \cdot 10^6 \bigl(G(2t) + 2G(-t)\bigr) \\
+  = t^2\bigl(21246 + t\,(8979714 - 11470140\,t^2 - 1201068\,t^3) + 118584\,t^2 + 7998102\,t^5 + 3568914\,t^6\bigr).
+\end{multline}
+\end{fact}
+
+The identity~\eqref{eq:plaindiag} is checked by expanding~\eqref{eq:G}. For $0 < t \le \frac12$ the expression in the inner parentheses is at least
+$8979714 - 11470140/4 - 1201068/8 > 0$, so
+\begin{equation}\label{eq:plaindiag2}
+  G(2t) + 2G(-t) < \tfrac53 \qquad (0 < t \le \tfrac12).
+\end{equation}
+
+\begin{lemma}\label{lem:diag}
+Let $-2 \le s \le 0$ and suppose that $y = 5/9$ lies in $\mathrm{Slot}(\min(1,-2s), s)$. Then $s = 0$ or $s = -\frac12$.
+\end{lemma}
+
+\begin{proof}
+Suppose $s \notin \{0, -\frac12\}$ and put $u = \min(1, -2s)$. We first show $\frac53 > G(u) + 2G(s)$. For $-\frac12 < s < 0$ this is
+\eqref{eq:plaindiag2} with $t = -s$; for $s < -\frac12$ we have $G(1) + 2G(s) < 1 + 2G(-\frac12) < \frac53$. Hence $5/9$ violates the plain bound
+$(\frac13, \frac23, 0) \in \cB_0$, so $5/9$ does not satisfy the list $\cB_0$. If $-\frac18 < s < 0$, then $u = -2s \le s + \frac12$, and
+Lemma~\ref{lem:slotsmall} shows that $5/9$ would satisfy the plain bound, a contradiction. If $s \le -\frac18$, then $5/9$ satisfies the marked bound of
+some $\cB_i$ with $i \ge 1$: $\frac59 \le \alpha_i G(u) + \beta_i G(s) + \gamma_i$. For $-\frac12 < s \le -\frac18$ this contradicts Fact~\ref{fact:diag}
+with $t = -s$. For $s < -\frac12$ we have $u = 1$ and $\beta_i G(s) < \beta_i G(-\frac12)$, which contradicts the second inequality of
+Fact~\ref{fact:diag}.
+\end{proof}
+
+\begin{proposition}\label{prop:shiftedeq}
+Let $\cA \subseteq 2^{[m]}$ be a shifted up-set with $\emptyset \notin \cA$, $\nu(\cA) \le 2$ and $\mu(\cA) = 5/9$. Then $m \ge 2$ and
+$\{1\}, \{2\} \in \cA$.
+\end{proposition}
+
+\begin{proof}
+We prove, by induction on $m$, that such an $\cA$ satisfies $\mu(\cA^1) = 1$ and $\{1\}, \{2\} \in \cA$. For $m = 0$ there is no such family, since
+$\cA \subseteq \{\emptyset\}$ and $\emptyset \notin \cA$ force $\mu(\cA) = 0$. Let $m \ge 1$, $g = \ind_\cA$, and let $(a^1,b^1) = \st(g^1)$,
+$(a^0,b^0) = \st(g^0)$. By Lemma~\ref{lem:dep}(b) the triples $(g^0,g^0,g^0)$ and $(g^1,g^0,g^0)$ are $H$-dependent, so Theorem~\ref{thm:potential}
+gives $s := \Psi(a^0,b^0) \le 0$ and $\Psi(a^1,b^1) \le -2s$. Thus $Y(a^1,b^1) \le G(\min(1,-2s))$ and $Y(a^0,b^0) = G(s)$, and by
+Lemma~\ref{lem:onestep} the value $y = Y(\st(g))$ lies in $\mathrm{Slot}(\min(1,-2s), s)$. Since $\E g = 5/9$, Lemma~\ref{lem:root} gives $y = 5/9$, and
+Lemma~\ref{lem:diag} gives $s \in \{0, -\frac12\}$.
+
+Suppose $s = 0$. Then $Y(a^0,b^0) \le 5/9$ and $Y(a^1,b^1) \le 5/9$, so by Lemma~\ref{lem:root} both $\mu(\cA^1) = (a^1+2b^1)/3$ and
+$\mu(\cA^0) = (a^0 + 2b^0)/3$ are at most $5/9$. As $\frac13\mu(\cA^1) + \frac23\mu(\cA^0) = 5/9$, both equal $5/9$. Now $\cA^0$ is a shifted up-set on
+$m - 1$ points with $\emptyset \notin \cA^0$ and $\nu(\cA^0) \le 2$, so by the induction hypothesis (which for $m = 1$ says that no such family exists, so that this case cannot occur) $m - 1 \ge 1$ and
+$a^0 = \mu((\cA^0)^1) = 1$. The chain
+$1 \ge a^1 \ge b^1 \ge a^0$ then gives $\mu(\cA^1) = 1$, a contradiction.
+
+Hence $s = -\frac12$, that is, $Y(a^0,b^0) = G(-\frac12)$. Put $x^e = (a^e + 2b^e)/3$, so that $x^1 + 2x^0 = 5/3$ and therefore $x^0 \ge 1/3$. If
+$Y(a^0,b^0) = Y_0(a^0,b^0)$, then $x^0 = G(-\frac12) < 0.29$, which is impossible. If $Y(a^0,b^0) = Y_2(a^0,b^0)$, then
+$0.3135\, a^0 + 0.9543\, b^0 = G(-\frac12) - 0.00532$, and maximising $x^0$ under this constraint and $0 \le b^0 \le a^0 \le 1$ gives $x^0 < 0.3 < 1/3$, again
+impossible. So $Y(a^0,b^0) = Y_1(a^0,b^0)$, that is, $0.2437\,(1 - a^0) = 1.1333\, b^0$. Then $x^0 = \frac13(1 - (1.1333/0.2437 - 2)\, b^0) \le \frac13$, so
+$b^0 = 0$, $a^0 = 1$, $x^0 = \frac13$ and $x^1 = 1$, whence $a^1 = b^1 = 1$.
+
+So $\mu(\cA^1) = 1$, which means $\emptyset \in \cA^1$, i.e. $\{1\} \in \cA$. If $m = 1$, then $a^0 = b^0$ by definition of the state, contradicting
+$a^0 = 1$, $b^0 = 0$. So $m \ge 2$, and $a^0 = \mu((\cA^0)^1) = 1$ gives $\emptyset \in (\cA^0)^1$, i.e. $\{2\} \in \cA$.
+\end{proof}
+
+\begin{theorem}\label{thm:third-eq}
+Let $\cA \subseteq 2^{[m]}$ with $\emptyset \notin \cA$, $\nu(\cA) \le 2$ and $\mu(\cA) = 5/9$. Then $\cA$ is a $2$-star.
+\end{theorem}
+
+\begin{proof}
+First, $\cA$ is an up-set: by Proposition~\ref{prop:third}, $\mu(\cA^\uparrow) \le 5/9 = \mu(\cA)$, and every set has positive measure. Let $\cB$ be a
+shifted family obtained from $\cA$ by shifts (Lemma~\ref{lem:shift}). It satisfies the same hypotheses, hence is an up-set by the same argument, and
+Proposition~\ref{prop:shiftedeq} shows that $\cB$ contains two singletons. Shifts preserve the number of members of each size, so $\cA$ contains two
+singletons $\{u\}, \{v\}$. As $\cA$ is an up-set, it contains the $2$-star on $\{u,v\}$, which has measure $5/9$; hence $\cA$ is this $2$-star.
+\end{proof}
+
+\subsection{Smaller \texorpdfstring{$p$}{p}}
+
+We use the inequality of Bollob\'as and Thomason~\cite{BT1987}: for an up-set $\cU \subseteq 2^{[m]}$ and $0 < q_1 \le q_2 < 1$,
+\begin{equation}\label{eq:BT}
+  \mu_{q_1}(\cU) \le \mu_{q_2}(\cU)^{\log q_1 / \log q_2}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:M}]
+The $2$-stars have measure $1-(1-p)^2$ and satisfy the hypotheses, so it suffices to show that $\mu_p(\cA) \le 1 - (1-p)^2$, with equality only for
+$2$-stars. For $p = \frac13$ this is Proposition~\ref{prop:third} and Theorem~\ref{thm:third-eq}. Let $0 < p < \frac13$. Since $\mu_p(\cA^\uparrow) \ge \mu_p(\cA)$,
+with equality only if $\cA = \cA^\uparrow$, we may assume that $\cA$ is an up-set. Its dual $\cU = \{S \subseteq [m] : [m] \setminus S \notin \cA\}$ is an
+up-set with $\mu_{1-q}(\cU) = 1 - \mu_q(\cA)$ for all $q$. Apply~\eqref{eq:BT} with $q_1 = \frac23$, $q_2 = 1-p$ and
+$\theta = \log\frac23 / \log(1-p) > 1$:
+\[
+  1 - \mu_{1/3}(\cA) = \mu_{2/3}(\cU) \le \mu_{1-p}(\cU)^{\theta} = \bigl(1 - \mu_p(\cA)\bigr)^{\theta}.
+\]
+Since $1 - \mu_{1/3}(\cA) \ge \frac49 = (\frac23)^2$, we get $1 - \mu_p(\cA) \ge (\frac23)^{2/\theta} = (1-p)^2$. If $\cA$ is not a $2$-star, then
+$1 - \mu_{1/3}(\cA) > \frac49$ by Theorem~\ref{thm:third-eq}, and the inequality is strict.
+\end{proof}

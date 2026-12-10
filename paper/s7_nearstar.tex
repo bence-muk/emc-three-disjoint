@@ -1,0 +1,127 @@
+\section{The Near-Star Lemma}\label{sec:nearstar}
+
+Let $\cF \subseteq \binom{[n]}{r}$, and fix two points, which after relabelling are $1$ and $2$. Let $W = [3,n]$, $N = n - 2 = |W|$, and
+\[
+  \cD = \Bigl\{S \in \cF : S \cap \{1,2\} = \emptyset\Bigr\}, \qquad
+  \cM_i = \Bigl\{X \in \tbinom{W}{r-1} : X \cup \{i\} \notin \cF\Bigr\} \quad (i = 1,2).
+\]
+The $r$-sets $X \cup \{1\}$ ($X \in \cM_1$) and $X \cup \{2\}$ ($X \in \cM_2$) are distinct and lie outside $\cF$, and the $r$-subsets of $W$ outside $\cD$
+lie outside $\cF$ as well. Hence
+\begin{equation}\label{eq:bookkeeping}
+  |\cF| \le \binom{n}{r} - \binom{n-2}{r} + |\cD| - |\cM_1| - |\cM_2|.
+\end{equation}
+Put $\varphi = |\cD| / \binom{N}{r}$ and $e = (|\cM_1| + |\cM_2|)/\binom{N}{r-1}$.
+
+\begin{lemma}[Near-Star Lemma]\label{lem:nearstar}
+Let $r \ge 2$, $n \ge 3r + 1$, and let $\cF \subseteq \binom{[n]}{r}$ satisfy $\nu(\cF) \le 2$. If $\cD \ne \emptyset$ and $e \le \frac{2}{25}$, then
+$|\cD| < |\cM_1| + |\cM_2|$, and consequently $|\cF| < \binom{n}{r} - \binom{n-2}{r}$.
+\end{lemma}
+
+The lemma needs no shiftedness. Its proof uses two facts about functions on a slice. For a function $f$ on $\binom{W}{k}$ we write $\|f\|^2$ for the mean
+of $f^2$ with respect to the uniform measure, and $\langle \cdot,\cdot \rangle$ for the corresponding inner product. We say that $f$ has \emph{degree at
+least two} if it is orthogonal to the constant function and to all functions $\chi_x(X) = \ind[x \in X]$, $x \in W$. The span of the constants and the
+$\chi_x$ consists of the functions $X \mapsto c_0 + \sum_{x \in X} c_x$.
+
+\subsection{The second singular value}
+
+\begin{lemma}\label{lem:contract}
+Let $1 \le k \le j \le N - 2$, let $f: \binom{W}{k} \to \R$ have degree at least two, and let $Af(Z)$ be the mean of $f$ over $\binom{Z}{k}$, for
+$Z \in \binom{W}{j}$. Then $Af$ has degree at least two and
+\[
+  \|Af\|^2 \le \sigma^2\, \|f\|^2, \qquad \sigma^2 = \frac{k(k-1)(N-j)(N-j-1)}{j(j-1)(N-k)(N-k-1)}
+\]
+(with $\sigma = 0$ if $k = 1$).
+\end{lemma}
+
+\begin{proof}
+In this proof we use unnormalised sums: for functions $g$ on $\binom{W}{i}$ let $|g|^2 = \sum_{|S| = i} g(S)^2$. Define
+$(\mathrm{up}\, g)(Z) = \sum_{z \in Z} g(Z \setminus \{z\})$ for $|Z| = i+1$ and $(\mathrm{dn}\, g)(Y) = \sum_{x \notin Y} g(Y \cup \{x\})$ for $|Y| = i-1$. These
+operators are adjoint to each other, and a direct computation gives the commutation relation
+\[
+  \mathrm{dn}\,\mathrm{up}\, g - \mathrm{up}\,\mathrm{dn}\, g = (N - 2i)\, g \qquad (g \text{ on } \tbinom{W}{i}).
+\]
+Both operators map functions of the form $c_0 + \sum_{x} c_x \chi_x$ to functions of this form, so by adjointness both preserve the property of having degree
+at least two. Let $\Lambda_i$ be the supremum of $|\mathrm{up}\, g|^2 / |g|^2$ over non-zero $g$ on $\binom{W}{i}$ of degree at least two. A function of degree
+at least two on $\binom{W}{1}$ vanishes, so $\Lambda_1 = 0$. For $i \ge 2$ and $g$ of degree at least two,
+\[
+  |\mathrm{dn}\, g|^2 = \langle \mathrm{up}\,\mathrm{dn}\, g, g \rangle \le \sqrt{\Lambda_{i-1}}\, |\mathrm{dn}\, g|\, |g|,
+\]
+so $|\mathrm{dn}\, g|^2 \le \Lambda_{i-1}|g|^2$, and $|\mathrm{up}\, g|^2 = \langle \mathrm{dn}\,\mathrm{up}\, g, g\rangle = |\mathrm{dn}\, g|^2 + (N-2i)|g|^2$. Hence
+$\Lambda_i \le \Lambda_{i-1} + N - 2i$, and by induction $\Lambda_i \le (i-1)(N-i-2)$. Now $Af = \mathrm{up}^{\,j-k} f \,/\, \bigl((j-k)!\binom{j}{k}\bigr)$, so
+\[
+  \|Af\|^2 = \frac{|Af|^2}{\binom{N}{j}} \le \frac{\prod_{i=k}^{j-1} (i-1)(N-i-2)}{(j-k)!^2 \binom{j}{k}^2 \binom{N}{j}}\, |f|^2
+  = \frac{\prod_{i=k}^{j-1} (i-1)(N-i-2)\, \binom{N}{k}}{(j-k)!^2 \binom{j}{k}^2 \binom{N}{j}}\, \|f\|^2,
+\]
+and the factor simplifies to $\sigma^2$.
+\end{proof}
+
+\subsection{A level-one inequality}
+
+\begin{lemma}\label{lem:level1}
+Let $1 \le k \le N-1$ and let $f: \binom{W}{k} \to [0,2]$ have mean $e \in (0, 2)$. Let $f_1$ be the orthogonal projection of $f$ onto the space of functions
+$X \mapsto \sum_{x \in X} c_x$ with $\sum_x c_x = 0$. Then
+\[
+  \|f_1\|^2 \le e^2 \log(2/e)\, \frac{N(N-1)}{k(N-k)}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $f_1(X) = \ell(X) = \sum_{x \in X} c_x$ with $\sum c_x = 0$, and let $Q = \sum c_x^2$; we may assume $Q > 0$. Expanding the square gives
+$\|\ell\|^2 = Q\,\frac{k(N-k)}{N(N-1)}$. Let $\rho = f/e$, a probability density with respect to the uniform measure, with $\rho \le 2/e$. For every
+function $Z$, Jensen's inequality gives $\E[\rho Z] - \E[\rho\log\rho] \le \log \E[\exp(Z)]$, and $\E[\rho\log\rho] \le \log(2/e)$. With $Z = t\ell$,
+$t > 0$, and Lemma~\ref{lem:mgf},
+\[
+  t\, \E[f \ell] \le e\bigl(\log(2/e) + t^2 Q/4\bigr).
+\]
+Choosing $t = 2\sqrt{\log(2/e)/Q}$ gives $\E[f\ell] \le e\sqrt{Q \log(2/e)}$. Since $\|f_1\|^2 = \langle f, f_1 \rangle = \E[f\ell]$ and
+$Q = \|f_1\|^2 N(N-1)/(k(N-k))$, the claim follows.
+\end{proof}
+
+\subsection{Proof of the Near-Star Lemma}
+
+Let $k = r - 1$ and $f = \ind_{\cM_1} + \ind_{\cM_2}$ on $\binom{W}{k}$; then $0 \le f \le 2$ and the mean of $f$ is $e$. For $E \in \binom{W}{r}$ let
+$(Tf)(E)$ be the mean of $f$ over the $k$-subsets of $W \setminus E$, a set of size $N - r \ge 2r - 1$.
+
+\emph{Step 1: $Tf \ge 1$ on $\cD$.} Let $E \in \cD$, and let $X, Y$ be uniformly random disjoint $k$-subsets of $W \setminus E$; they exist since
+$N - r \ge 2k$. The sets $E$, $X \cup \{1\}$, $Y \cup \{2\}$ are pairwise disjoint, $E \in \cF$ and $\nu(\cF) \le 2$, so $X \in \cM_1$ or $Y \in \cM_2$. As
+$X$ and $Y$ are both uniform on the $k$-subsets of $W \setminus E$, taking expectations gives $(Tf)(E) \ge 1$. In particular $e > 0$, as $\cD \ne \emptyset$.
+
+\emph{Step 2: Chebyshev.} For a uniformly random $E \in \binom{W}{r}$ we have $\E\,Tf(E) = e$, so
+\begin{equation}\label{eq:cheb}
+  \varphi \le \Prob\bigl(Tf(E) \ge 1\bigr) \le \frac{\Var(Tf)}{(1-e)^2}.
+\end{equation}
+
+\emph{Step 3: the variance.} Write $f = e + f_1 + f_2$ with $f_1$ as in Lemma~\ref{lem:level1} and $f_2$ of degree at least two. The operator $T$ is the
+composition of the averaging operator $A$ of Lemma~\ref{lem:contract} (with $j = N - r$) and the map $Z \mapsto W \setminus Z$, which preserves norms and
+the space $\{c_0 + \sum c_x \chi_x\}$ and its orthogonal complement. Hence $Tf_2$ has degree at least two, while
+$(Tf_1)(E) = \frac{k}{N-r}\sum_{x \notin E} c_x = -\frac{k}{N-r}\sum_{x \in E} c_x$ is linear. So $\Var(Tf) = \|Tf_1\|^2 + \|Tf_2\|^2$. The formula for
+$\|\ell\|^2$ in the proof of Lemma~\ref{lem:level1}, on the slices of size $k$ and $r$, gives $\|Tf_1\|^2 = \sigma_1^2 \|f_1\|^2$ with
+$\sigma_1^2 = \frac{r(r-1)}{(N-r)(N-r+1)}$. Lemma~\ref{lem:contract} with $j = N - r \le N - 2$ gives $\|Tf_2\|^2 \le \sigma_2^2 \|f_2\|^2$ with
+\[
+  \sigma_2^2 = \frac{r(r-1)^2(r-2)}{(N-r)^2(N-r-1)(N-r+1)},
+\]
+and $\|f_2\|^2 \le \|f - e\|^2 \le \E f^2 \le 2e$. With Lemma~\ref{lem:level1} we obtain
+\[
+  \Var(Tf) \le \sigma_1^2\, e^2\log(2/e)\, \frac{N(N-1)}{(r-1)(N-r+1)} + 2\sigma_2^2\, e .
+\]
+
+\emph{Step 4: conclusion.} Since $\binom{N}{r} / \binom{N}{r-1} = (N-r+1)/r$, we have
+$|\cD| / (|\cM_1| + |\cM_2|) = (\varphi/e)(N-r+1)/r$. Combining with~\eqref{eq:cheb} and Step~3,
+\[
+  \frac{|\cD|}{|\cM_1| + |\cM_2|} \le \frac{a_1\, e \log(2/e) + a_2}{(1-e)^2}, \qquad a_1 = \frac{N(N-1)}{(N-r)(N-r+1)}, \quad
+  a_2 = \frac{2(r-1)^2(r-2)}{(N-r)^2(N-r-1)}.
+\]
+Both $a_1$ and $a_2$ decrease in $N$, and $N \ge 3r - 1$. At $N = 3r-1$ we have $a_1 = \frac{9r^2 - 9r + 2}{4r^2 - 2r} < \frac94$ and
+$a_2 = \frac{(r-1)(r-2)}{(2r-1)^2} < \frac14$. Hence $|\cD| < \Gamma(e) (|\cM_1| + |\cM_2|)$ with
+\[
+  \Gamma(e) = \frac{\frac14 + \frac94\, e\log(2/e)}{(1-e)^2}.
+\]
+The function $e \mapsto e\log(2/e)$ is increasing on $(0, 2\exp(-1)]$, so $\Gamma$ is increasing on $(0, \frac{2}{25}]$, and
+$\Gamma(\frac2{25}) = (0.25 + 0.18\log 25)/0.8464 < 0.98$. Thus $|\cD| < |\cM_1| + |\cM_2|$, and~\eqref{eq:bookkeeping} gives the claim.
+\qed
+
+\begin{remark}
+Using only the first singular value $\sigma_1$, which equals $1/2 + o(1)$ near $n = 3r$, the same argument proves the lemma only for $e$ very small, and the
+resulting version of Theorem~\ref{thm:U1} needs $n \ge 3r + C\sqrt{r\log r}$. The level-one inequality shows that a function concentrated on a set of
+density $e$ has only an $O(e^2\log(1/e))$ fraction of its mass on level one; the remaining mass is contracted by $\sigma_2^2 \approx \frac{1}{16}$.
+\end{remark}

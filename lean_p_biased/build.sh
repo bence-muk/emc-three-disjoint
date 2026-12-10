@@ -20,7 +20,7 @@ fi
 
 ML="$LV/mathlib/.lake/build/lib/lean:$LV/batteries/.lake/build/lib/lean:$LV/aesop/.lake/build/lib/lean:$LV/Qq/.lake/build/lib/lean:$LV/proofwidgets/.lake/build/lib/lean:$LV/plausible/.lake/build/lib/lean:$LV/importGraph/.lake/build/lib/lean:$LV/LeanSearchClient/.lake/build/lib/lean:$LV/Cli/.lake/build/lib/lean"
 
-files=(BiasedMeasure Shifting Forms Certificate Potential SmallStep TableStep Induction Main Corollaries)
+files=(BiasedMeasure Shifting Forms Certificate Potential SmallStep TableStep Induction Main Corollaries Remarks)
 mkdir -p build
 rm -f build/*.olean build/*.ilean
 

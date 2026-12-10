@@ -132,7 +132,7 @@ lemma G_h_bijOn : BijOn G_h (Icc (-2) 1) (Icc 0 1) := by
   have h := intermediate_value_Icc (by norm_num : (-2 : ℝ) ≤ 1) continuous_G_h.continuousOn
   rwa [G_h_neg_two, G_h_one] at h
 
-/-- **The inverse** `h_end = G_h⁻¹ : [0, 1] → [-2, 1]` (denoted `h` in the paper). -/
+/-- **The inverse** `h_end = G_h⁻¹ : [0, 1] → [-2, 1]` (denoted `h̃` in the paper, where `G_h` is `G̃`). -/
 noncomputable def h_end : ℝ → ℝ := Function.invFunOn G_h (Icc (-2) 1)
 
 lemma h_end_mem {y : ℝ} (hy : y ∈ Icc (0 : ℝ) 1) : h_end y ∈ Icc (-2 : ℝ) 1 := Function.invFunOn_mem (G_h_bijOn.surjOn hy)

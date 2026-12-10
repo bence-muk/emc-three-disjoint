@@ -1,25 +1,35 @@
 \documentclass[11pt]{amsart}
 
-\usepackage[margin=1.06in]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{enumitem}
-\usepackage[hidelinks]{hyperref}
+\usepackage{alltt}
+\usepackage{graphicx}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={On the Erd\H{o}s Matching Conjecture for families with no three pairwise disjoint sets}, pdfauthor={Daniel-Antoniu Bence-Muk}}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{fact}[theorem]{Fact}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
-\newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
+\numberwithin{equation}{section}
 \raggedbottom
+\emergencystretch=3em
+
 \newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cD}{\mathcal{D}}
 \newcommand{\cF}{\mathcal{F}}
 \newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
 \newcommand{\cQ}{\mathcal{Q}}
 \newcommand{\cU}{\mathcal{U}}
 \newcommand{\E}{\mathbb{E}}
@@ -28,372 +38,64 @@
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\ind}{\mathbf{1}}
-\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Av}{\operatorname{Av}}
+\newcommand{\st}{\operatorname{st}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\hG}{\widehat G}
+\newcommand{\hH}{\widehat H}
+\newcommand{\hY}{\widehat Y}
+\newcommand{\hPsi}{\widehat \Psi}
+\newcommand{\tG}{\widetilde G}
+\newcommand{\eh}{\tilde h}
+\newcommand{\Dom}{\Delta}
 
-\title[Erd\H{o}s Matching Conjecture with No Three Disjoint Sets]{On the Erd\H{o}s Matching Conjecture for Families\\ with No Three Pairwise Disjoint Sets}
+\title[No three pairwise disjoint sets]{On the Erd\H{o}s Matching Conjecture for families\\ with no three pairwise disjoint sets}
 
 \author{Daniel-Antoniu Bence-Muk}
 \email{bencemukdaniel@gmail.com}
 
-\date{December 9, 2026}
+\date{\today}
+
+\subjclass[2020]{05D05 (primary); 05C65, 60C05, 68V20 (secondary)}
+\keywords{Erd\H{o}s Matching Conjecture, matching number, $p$-biased measure, shifting, stability, computer-assisted proof}
 
 \begin{document}
 
-\subjclass[2020]{05D05 (primary); 05C65, 60E15, 68V20 (secondary)}
-\keywords{Erd\H{o}s Matching Conjecture, $p$-biased measure, Cs\'oka's conjecture, shifting, stability, Lean 4 formalization}
-
 \begin{abstract}
-The Erd\H{o}s Matching Conjecture (1965) asks for the maximum size of an $r$-uniform family $\cF \subseteq \binom{[n]}{r}$ with no $s + 1$ pairwise disjoint members. We study the first open case beyond Erd\H{o}s--Ko--Rado, namely $s = 2$ (no three pairwise disjoint sets, $\nu(\cF) \le 2$), where previously the best general-$r$ bound was Frankl's theorem $n \ge 5r - 2$ (corresponding to $p \le 1/5$ in the $p$-biased limit). We establish three main results:
-\begin{enumerate}[label=(\roman*)]
-\item \emph{Exact uniform bound for every $r \ge 1$ and $n \ge 3r + 10\sqrt{r}$:} Every $\cF \subseteq \binom{[n]}{r}$ with $\nu(\cF) \le 2$ satisfies $|\cF| \le \binom{n}{r} - \binom{n-2}{r}$, with equality (for $r \ge 2$) if and only if $\cF$ is a $2$-star $\{S : S \cap \{u, v\} \neq \emptyset\}$. There is no $r_0$, no logarithmic factor, and no reliance on Frankl's theorem.
-\item \emph{Exact uniform bound for all large $r \ge r_0$ and every $n \ge 3r + 1$:} There exists $r_0 \in \N$ such that for every $r \ge r_0$ and every $n \ge 3r + 1$, every $\cF \subseteq \binom{[n]}{r}$ with $\nu(\cF) \le 2$ satisfies $|\cF| \le \binom{n}{r} - \binom{n-2}{r}$, with equality if and only if $\cF$ is a $2$-star. Together with Kleitman's theorem for $n = 3r$, this resolves the $s = 2$ Erd\H{o}s Matching Conjecture for all sufficiently large uniformities $r \ge r_0$ and every $n$.
-\item \emph{Full $p$-biased bound for all $p \in (0, 1/3]$:} Every family $\cA \subseteq 2^{[m]} \setminus \{\emptyset\}$ with $\nu(\cA) \le 2$ satisfies $\mu_p(\cA) \le 1 - (1-p)^2$ for every $p \in (0, 1/3]$, with equality if and only if $\cA$ is a $2$-star. As immediate corollaries, this resolves Cs\'oka's betting conjecture on the open region $p \in [1/5, 1/3]$, $t \in (1/3, 1/2)$ (completing all $p \in (0, 1/3]$ and $t \in (1/3, 1/2]$ for finite and countable sums) and yields the fractional $p$-biased bound for $\nu^*(\cA) < 3$ and $p \le 1/3$.
-\end{enumerate}
-
-The core conceptual idea is that for a shifted family $\cL$, the inclusion $\cL^{10} \supseteq \cL^{01}$ makes coordinate influence a supermartingale along coordinate splitting; tracking the pair $(\mu(\cL^1), \mu(\cL^0))$ instead of $\mu(\cL)$ alone closes the induction using a single degree-$8$ polynomial and three affine planes. For uniform families, we pair quantitative stability at the $2$-star with an elementary \emph{Near-Star Lemma} (combining the second singular value of the Johnson-scheme disjointness operator with a martingale level-$1$ inequality on the slice) and a purely discrete \emph{Slice End Lemma} (using a degree-$10$ polynomial potential). All main theorems and corollaries are formally verified \emph{unconditionally} in Lean~4 (zero external verifiers, zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms only), replayed via \texttt{leanchecker}, and independently verified by the Rust Lean kernel \texttt{nanoda}.
+Let $\cF$ be a family of $r$-element subsets of an $n$-element set with no three pairwise disjoint members. We prove that
+$|\cF| \le \binom{n}{r} - \binom{n-2}{r}$ for every $r$ and every $n \ge 3r + 10\sqrt{r}$, and for every $n \ge 3r+1$ provided $r$ is sufficiently large; in both
+cases equality holds only for the families of all $r$-sets meeting a fixed pair of points. Together with Kleitman's theorem for $n=3r$, this settles the
+case of matching number two of the Erd\H{o}s Matching Conjecture for all sufficiently large $r$. The previous best range for general $r$ was $n \ge 5r-2$, due
+to Frankl. We also prove the $p$-biased version on its full range: if $\cA$ is a family of non-empty subsets of a finite set with no three pairwise disjoint
+members, then $\mu_p(\cA) \le 1-(1-p)^2$ for all $0<p\le 1/3$, with equality only for the analogous two-point families. This settles a case of a conjecture of
+Cs\'oka on optimal stakes in simultaneous bets. The proofs are based on an induction over coordinates in which a shifted family is
+described by the measures of its link and its deletion at the first coordinate; the inclusion between the two halves forced by shifting turns the influence
+of the next coordinate into a supermartingale. The induction is closed by explicit polynomial potentials, and the near-extremal range is handled by a
+spectral argument on the Johnson scheme together with a discrete induction on slices. The finitely many numerical inequalities on which the proofs rely
+are verified in exact integer arithmetic; the proofs of the main theorems have in addition been formalised in the Lean~4 proof assistant.
 \end{abstract}
 
 \maketitle
 
-\section{Introduction and Main Results}
-
-In 1965, Erd\H{o}s~\cite{Erdos1965} posed the following fundamental problem in extremal set theory, known as the \emph{Erd\H{o}s Matching Conjecture}: for integers $n, r, s \ge 1$ with $n \ge (s+1)r$, what is the maximum cardinality of an $r$-uniform family $\cF \subseteq \binom{[n]}{r}$ with matching number $\nu(\cF) \le s$ (no $s + 1$ pairwise disjoint members)? Erd\H{o}s conjectured that the maximum is always achieved by one of two extremal families:
-\[
-  |\cF| \le \max\!\left\{\binom{(s+1)r - 1}{r},\; \binom{n}{r} - \binom{n - s}{r}\right\},
-\]
-namely the clique $\binom{[(s+1)r - 1]}{r}$ or the $s$-star $\{S \in \binom{[n]}{r} : S \cap [s] \neq \emptyset\}$. For $s = 1$ (intersecting families), this is the classical Erd\H{o}s--Ko--Rado theorem ($n \ge 2r$).
-
-In this paper we resolve the first open matching number beyond Erd\H{o}s--Ko--Rado, namely $s = 2$ (families with no three pairwise disjoint sets, $\nu(\cF) \le 2$), for all sufficiently large uniformities $r \ge r_0$ and every $n$, as well as for every $r \ge 1$ whenever $n \ge 3r + 10\sqrt{r}$, and in full generality in the $p$-biased setting up to the critical phase transition $p = 1/3$.
-
-\subsection{Background and prior art}
-
-For $s = 2$, Kleitman~\cite{Kleitman1968} proved the exact clique bound $|\cF| \le \binom{3r-1}{r}$ at $n = 3r$. For $n \ge 3r + 1$ and $r \ge 2$, the $2$-star bound $\binom{n}{r} - \binom{n-2}{r}$ is strictly larger than $\binom{3r-1}{r}$. For small fixed uniformities, Erd\H{o}s and Gallai~\cite{EG1959} settled $r = 2$, Frankl~\cite{Frankl2017} settled $r = 3$ for all $s$ and all $n$, and the author recently proved and formally verified the $s = 2$ cases $r \in \{4, 5, 6\}$ for all $n \ge 3r - 1$~\cite{BenceMuk2026r456}. For general $r$ and $s = 2$, however, the sharpest known general threshold remained Frankl's theorem $n \ge (2s+1)r - s$~\cite{Frankl2013}, which for $s = 2$ gives $n \ge 5r - 2$ (and in the $p$-biased product space $(2^{[m]}, \mu_p)$, yields $\mu_p(\cA) \le 1 - (1-p)^2$ only for $p \le 1/5$; see Ellis, Keller, and Lifshitz~\cite{EKL2019}). The breakthrough bound $n \ge \frac{5}{3}sr - \frac{2}{3}s$ of Frankl and Kupavskii~\cite{FK2022} requires $s \ge s_0$ to be sufficiently large and does not apply to $s = 2$. Likewise, recent 2026 preprints address large-matching ($s \ge s_0$) or complementary regimes~\cite{CSW2026,CLZ2026,KS2026}, leaving the entire range $3r + 1 \le n \le 5r - 3$ for $s = 2$ and general $r$, as well as $p \in [1/5, 1/3]$ in Cs\'oka's conjecture and $p \in (1/5, 1/3]$ in the $p$-biased limit, open.
-
-\subsection{Main results}
-
-Call a family $\cF \subseteq \binom{[n]}{r}$ a \emph{$2$-star} if $\cF = \{S \in \binom{[n]}{r} : S \cap \{u, v\} \neq \emptyset\}$ for some distinct $u, v \in [n]$; similarly, in $2^{[m]}$, a $2$-star is $\{S \subseteq [m] : S \cap \{u, v\} \neq \emptyset\}$. Our first two main theorems resolve the uniform $s = 2$ Erd\H{o}s Matching Conjecture down to $n \ge 3r + 10\sqrt{r}$ for every $r \ge 1$, and all the way to the sharp threshold $n \ge 3r + 1$ for all sufficiently large $r$.
-
-\begin{theorem}[Theorem U1: exact uniform bound for every $r \ge 1$ and $n \ge 3r + 10\sqrt{r}$]\label{thm:U1}
-For every integer $r \ge 1$, every integer $n \ge 3r + 10\sqrt{r}$, and every family $\cF \subseteq \binom{[n]}{r}$ with no three pairwise disjoint members ($\nu(\cF) \le 2$),
-\[
-  |\cF| \le \binom{n}{r} - \binom{n - 2}{r}.
-\]
-For $r \ge 2$, equality holds if and only if $\cF$ is a $2$-star.
-\end{theorem}
-
-\begin{theorem}[Theorem U2: exact uniform bound for all large $r \ge r_0$ and every $n \ge 3r + 1$]\label{thm:U2}
-There exists an integer $r_0 \ge 1$ such that for every $r \ge r_0$, every $n \ge 3r + 1$, and every family $\cF \subseteq \binom{[n]}{r}$ with $\nu(\cF) \le 2$,
-\[
-  |\cF| \le \binom{n}{r} - \binom{n - 2}{r},
-\]
-with equality if and only if $\cF$ is a $2$-star.
-\end{theorem}
-
-Together with Kleitman's theorem~\cite{Kleitman1968} for $n = 3r$ (where $\binom{3r-1}{r}$ exceeds the $2$-star bound, showing that $n \ge 3r + 1$ in Theorem~\ref{thm:U2} is sharp), Theorem~\ref{thm:U2} settles the $s = 2$ Erd\H{o}s Matching Conjecture for all $r \ge r_0$ and all $n$.
-
-In the $p$-biased setting, equip $2^{[m]}$ with $\mu_p(S) = p^{|S|}(1-p)^{m - |S|}$ (we write $\mu := \mu_{1/3}$). Our third main theorem settles the $p$-biased $s = 2$ Erd\H{o}s Matching Conjecture on its entire maximal range $p \in (0, 1/3]$.
-
-\begin{theorem}[{Theorem M: full $p$-biased bound for all $p \in (0, 1/3]$}]\label{thm:M}
-For every integer $m \ge 1$, every family $\cA \subseteq 2^{[m]} \setminus \{\emptyset\}$ with $\nu(\cA) \le 2$, and every $p \in (0, 1/3]$,
-\[
-  \mu_p(\cA) \le 1 - (1 - p)^2,
-\]
-with equality if and only if $\cA$ is a $2$-star.
-\end{theorem}
-
-Notice that $p = 1/3$ is the exact phase-transition cliff: for any $p > 1/3$, the threshold family $\{S \subseteq [m] : |S| > m/3\}$ satisfies $\nu \le 2$ while $\mu_p \to 1$ as $m \to \infty$.
-
-Theorem~\ref{thm:M} immediately yields two sharp corollaries in probability and fractional combinatorics. Define Cs\'oka's betting function~\cite{Csoka2015,FMP2023} by
-\[
-  \pi(p, t) := \sup\left\{\Prob_p\!\left(\sum_{i=1}^n c_i \xi_i \ge t\right) : n \ge 1,\; c_i \ge 0,\; \sum_{i=1}^n c_i = 1\right\},
-\]
-where $\xi_i$ are i.i.d.\ $\mathrm{Bernoulli}(p)$. Fokkink, Meester, and Pelekis~\cite{FMP2023} settled $t = 1/2$ for all $p \le 1/2$ and used Frankl's $n \ge 5r - 2$ theorem to show $\pi(p, t) = 1 - (1-p)^2$ on $t \in (1/3, 1/2)$ for $p < 1/5$. Theorem~\ref{thm:M} closes the remaining $p \in [1/5, 1/3]$, $t \in (1/3, 1/2)$ region (completing all $p \in (0, 1/3]$ and $t \in (1/3, 1/2]$). The triangle $1/3 < p < t < 1/2$ remains open; indeed bold play is not optimal at $(p, t) = (0.38, 0.40)$, where five equal stakes of $1/5$ achieve $\Prob(\mathrm{Bin}(5, 0.38) \ge 2) = 0.627636 > 0.6156 = 1 - (1 - 0.38)^2$. For recent independent progress on Samuels' and Feige's related tail-probability conjectures for sums of nonnegative random variables (which do not imply Corollary~\ref{cor:csoka}), see~\cite{Ling2026}.
-
-\begin{corollary}[{Cs\'oka's conjecture for $p \in (0, 1/3]$ and $t \in (1/3, 1/2]$}]\label{cor:csoka}
-For every $p \in (0, 1/3]$ and every $t \in (1/3, 1/2]$, $\pi(p, t) = 1 - (1 - p)^2$, with equality for a finite stake vector $c$ if and only if two coordinates of $c$ are at least $t$. The same upper bound holds for countable sums $\sum_{i=1}^\infty c_i \xi_i$ with $c_i \ge 0$, $\sum_{i=1}^\infty c_i = 1$.
-\end{corollary}
-
-\begin{proof}
-For any finite stake vector summing to $1$ and $t > 1/3$, the family $\cA := \{S \subseteq [n] : \sum_{i \in S} c_i \ge t\}$ contains no $\emptyset$ and no three pairwise disjoint members (their weights would sum to $\ge 3t > 1$). Theorem~\ref{thm:M} gives $\mu_p(\cA) \le 1 - (1-p)^2$, with equality iff $\cA$ is a $2$-star $\{S : S \cap \{u, v\} \neq \emptyset\}$, i.e.\ $c_u, c_v \ge t$. For countable sums, choose $N$ with $\sum_{i > N} c_i < t - 1/3$; then $\sum_{i=1}^\infty c_i \xi_i \ge t$ implies $\sum_{i=1}^N c_i \xi_i > 1/3 \ge \frac{1}{3}\sum_{i=1}^N c_i$, reducing to the finite case.
-\end{proof}
-
-\begin{corollary}[Fractional $p$-biased Erd\H{o}s Matching Conjecture for $\nu^* < 3$]\label{cor:frac}
-For every family $\cA \subseteq 2^{[m]}$ with fractional matching number $\nu^*(\cA) < 3$ and every $p \in (0, 1/3]$, $\mu_p(\cA) \le 1 - (1 - p)^2$, with equality attained by every $2$-star (which has $\nu^* = 2 < 3$).
-\end{corollary}
-
-\begin{proof}
-Every integer matching is a fractional matching, so $\nu(\cA) \le \nu^*(\cA) < 3$ forces $\nu(\cA) \le 2$ (and $\emptyset \notin \cA$ since $\emptyset$ could receive arbitrary weight). Apply Theorem~\ref{thm:M}. (The threshold $3$ cannot be relaxed: the $3$-star has $\nu^* = 3$ and measure $1 - (1 - p)^3 > 1 - (1 - p)^2$.)
-\end{proof}
-
-\subsection{Key proof ideas and unconditional Lean~4 verification}
-
-A one-variable coordinate-splitting induction on cross-dependent triples $(\cL_1, \cL_2, \cL_3)$ carrying only the scalar measures $\mu(\cL_j)$ cannot separate the $2$-star from fictitious splitting trajectories with tiny splits near the root and star-like splits deep down. Our approach rests on three ideas:
-\begin{enumerate}[label=(\arabic*)]
-\item \emph{Shifted-influence supermartingale (Sections~\ref{sec:p13}--\ref{sec:stab}):} For a shifted up-set $\cL$, the link and deletion halves $\cL^1, \cL^0$ satisfy $\cL^{11} \supseteq \cL^{10} \supseteq \cL^{01} \supseteq \cL^{00}$ (the middle inclusion by shifting!). Consequently, coordinate influence $i(\cL) = \mu(\cL^1) - \mu(\cL^0)$ is a supermartingale along coordinate splitting: $i(\cL) \ge \frac{1}{3}i(\cL^1) + \frac{2}{3}i(\cL^0)$. Carrying the pair $(\mu(\cL^1), \mu(\cL^0))$ closes the induction with a single degree-$8$ polynomial $G$ and three affine planes, yielding both Theorem~\ref{thm:M} (with $G(0) = 5/9$) and quantitative linear stability at the $2$-star (with a gapped degree-$8$ polynomial $G_{\mathrm{stab}}$ having $G_{\mathrm{stab}}(0) \approx 0.5531$).
-\item \emph{Near-Star Lemma via the second singular value (Section~\ref{sec:near-star}):} To turn stability into exact uniform bounds without losing a logarithmic factor or failing near $n = 3r + 1$, we bound the disjointness operator on the slice using its \emph{second} singular value $\sigma_2 \approx 1/4$ together with an elementary martingale level-$1$ inequality, proving that any family with $n \ge 3r + 1$, $D \neq \emptyset$, and missing star density $e \le 2/25$ strictly obeys $|\cF| < \binom{n}{r} - \binom{n-2}{r}$. Paired with Kruskal--Katona at the $2$-star complement, this proves Theorem~\ref{thm:U1} for every $r \ge 1$.
-\item \emph{Discrete Slice End Lemma (Section~\ref{sec:U2}):} Near $n = 3r + 1$, taking the up-closure loses the levels below $r$. Instead, we split $[n]$ into a front block of $m$ points and a remainder of $N$ points (where fixed-size families are \emph{decreasing} in the last coordinate) and run an error-non-amplifying induction directly on slices $\binom{[N]}{k}$ using a degree-$10$ polynomial end potential $G_h$. This avoids Brownian-bridge and Ehrhard--Borell limits and yields an elementary discrete proof of Theorem~\ref{thm:U2}.
-\end{enumerate}
-
-Every main theorem and corollary in this paper---Theorems~\ref{thm:U1}, \ref{thm:U2}, \ref{thm:M}, Corollaries~\ref{cor:csoka}--\ref{cor:frac}, Proposition~\ref{prop:stab}, Lemma~\ref{lem:near-star}, and the Slice End Lemma---has been formally verified \emph{unconditionally} in Lean~4 (\texttt{v4.37.0-rc1} + Mathlib) with zero external C++/Python verifiers, zero \texttt{sorry}, zero \texttt{native\_decide}, and standard axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\} only, replayed through \texttt{leanchecker}, and independently verified by the Rust Lean kernel \texttt{nanoda} (Section~\ref{sec:lean}).
-
-\section{Shifted-Influence Induction and Theorem~\ref{thm:M}}\label{sec:p13}
-
-Recall standard left-shifting $S_{ij}$ ($1 \le i < j \le m$): for $\cA \subseteq 2^{[m]}$, replace $S \in \cA$ by $(S \setminus \{j\}) \cup \{i\}$ whenever $j \in S$, $i \notin S$, and the new set is not already in $\cA$. Passing to the up-closure $\cA^\uparrow$ preserves $\emptyset \notin \cA$ and $\nu(\cA) \le 2$ while never decreasing $\mu_p(\cA)$, and repeatedly applying $S_{ij}$ preserves $\emptyset \notin \cA$, $\nu(\cA) \le 2$, and $|S|$ for every set (hence preserves $\mu_p$ identically), terminating at a \emph{shifted up-set} (closed under adding elements and replacing any $j \in S$ by $i < j$).
-
-For a shifted up-set $\cL \subseteq 2^{[m]}$ ($m \ge 1$), write $\cL^1 := \{X \subseteq [2..m] : X \cup \{1\} \in \cL\}$ and $\cL^0 := \{X \subseteq [2..m] : X \in \cL\}$ for its link and deletion at coordinate $1$, and define its \emph{state} $(a, b) := (\mu(\cL^1), \mu(\cL^0)) \in D := \{0 \le b \le a \le 1\}$ (for $m = 0$, put state $(0, 0)$ for $\emptyset$ and $(1, 1)$ for $\{\emptyset\}$). Note that $\mu(\cL) = (a + 2b)/3$ and the coordinate influence is $i(\cL) = a - b$. Call a triple $(\cL_1, \cL_2, \cL_3)$ \emph{cross-dependent} if there are no pairwise disjoint $X_j \in \cL_j$.
-
-\subsection{The degree-$8$ polynomial potential}
-
-Define the degree-$8$ polynomial $G : [-2, 1] \to [0, 1]$ by setting $x = s + 2 \in [0, 3]$ and
-\begin{align}\label{eq:G-exact}
-  9 \cdot 10^6\, G(x - 2) &= 269394x + 466349x^2 + 179541x^3 - 457488x^4 \notag\\
-  &\quad + 1029078x^5 - 642420x^6 + 157851x^7 - 13833x^8.
-\end{align}
-All Bernstein coefficients of $G'$ on $[-2, 1]$ are strictly positive, so $G$ is a strictly increasing bijection $[-2, 1] \to [0, 1]$ with $G(-2) = 0$, $G(1) = 1$, and $G(0) = 5/9$ \emph{exactly}. Let $H := G^{-1} : [0, 1] \to [-2, 1]$, and define the piecewise-affine concave function $Y : D \to [0, 1]$ by
-\begin{equation}\label{eq:Y-exact}
-  Y(a, b) := \min\!\Bigl(\frac{a + 2b}{3},\; G(-\tfrac{1}{2}) - 0.2437(1 - a) + 1.1333b,\; 0.00532 + 0.3135a + 0.9543b\Bigr),
-\end{equation}
-where $G(-1/2) = 73466241 / 256000000$. Put $\Psi(a, b) := H(Y(a, b)) \in [-2, 1]$. The second and third planes fall below $(a + 2b)/3$ only near the $1$-star state $(1, 0)$ and the pair state $(1/3, 0)$ respectively.
-
-\begin{lemma}[Closure inequality \textup{(K)}]\label{lem:K-exact}
-Let $1 \ge a_j^1 \ge b_j^1 \ge a_j^0 \ge b_j^0 \ge 0$ ($j = 1, 2, 3$), $s_j := \Psi(a_j^0, b_j^0)$, $r := -(s_1 + s_2 + s_3) \ge 0$, and suppose $\Psi(a_j^1, b_j^1) \le \min(1, s_j + r)$ for each $j$. Then
-\[
-  \sum_{j=1}^3 \Psi\!\left(\frac{a_j^1 + 2b_j^1}{3},\; \frac{a_j^0 + 2b_j^0}{3}\right) \le 0.
-\]
-\end{lemma}
-
-\begin{proof}[Proof outline (formally verified in \texttt{lean\_p\_biased/})]
-Put $u_j := \min(1, s_j + r)$. For a single slot, $Y(\text{parent})$ is bounded above by a linear combination of $Y(a^1, b^1) \le G(u)$ and $Y(a^0, b^0) \le G(s)$, depending on which of the three terms of~\eqref{eq:Y-exact} attains the minimum at each child. Because $b^1 \ge a^0$, both children cannot simultaneously lie in the special-plane regimes (where $b$ is tiny and $a$ is near $1$ or $1/3$), leaving only five active child-type pairs, each verified by linear arithmetic.
-\begin{itemize}
-\item \emph{Small steps ($0 \le r \le 1/2$):} Special children cannot improve on the plain bound, and $G(s+r) + 2G(s) \le 3G(\lambda(r)(s + r/3))$ holds with $\lambda(r) = 1 - kr^2$ ($k = 77/400$ for $r \le 1/4$, $k = 19/100$ for $1/4 \le r \le 1/2$), verified via exact integer Bernstein coefficients on $13$ rectangles. Since $\sum_j \lambda(r)(s_j + r/3) = 0$, the sum is $\le 0$.
-\item \emph{Large steps ($r > 1/2$, reduced to $r \le 3$):} A piecewise-linear function $\varphi$ on the lattice $(\frac{1}{8}\Z)^2$ ($235$ integer values) satisfies $Y(\text{parent}_j) \le G(\varphi(s_j, u_j))$ on $400$ triangles (verified by exact Bernstein coefficients) and $\sum_{j=1}^3 \varphi(s_j, u_j) \le 0$ at all $4{,}044$ vertices of the induced subdivision.
-\end{itemize}
-Every inequality is verified in exact integer arithmetic inside Lean's kernel (see \texttt{Certificate.lean}, about $90$~s).
-\end{proof}
-
-\begin{lemma}[Shifted-influence induction]\label{lem:ind-p13}
-For every cross-dependent triple $(\cL_1, \cL_2, \cL_3)$ of shifted up-sets on $[m]$, $\sum_{j=1}^3 \Psi(\mu(\cL_j^1), \mu(\cL_j^0)) \le 0$.
-\end{lemma}
-
-\begin{proof}
-Induct on $m$. For $m = 0$, each $\cL_j \in \{\emptyset, \{\emptyset\}\}$ has potential $-2$ or $1$; not all three are $\{\emptyset\}$, so the sum is $\le 1 + 1 - 2 = 0$. For $m \ge 1$, the halves $\cL_j^1, \cL_j^0$ are shifted up-sets on $m - 1$ points whose states $(a_j^1, b_j^1) = (\mu(\cL_j^{11}), \mu(\cL_j^{10}))$ and $(a_j^0, b_j^0) = (\mu(\cL_j^{01}), \mu(\cL_j^{00}))$ satisfy
-\[
-  \cL_j^{11} \supseteq \cL_j^{10} \supseteq \cL_j^{01} \supseteq \cL_j^{00},
-\]
-where the outer inclusions hold because $\cL_j$ is an up-set and \emph{the middle inclusion holds because $\cL_j$ is shifted} ($X \cup \{2\} \in \cL_j \implies X \cup \{1\} \in \cL_j$). Hence $1 \ge a_j^1 \ge b_j^1 \ge a_j^0 \ge b_j^0 \ge 0$ (for $m = 1$, $a_j^e = b_j^e \in \{0, 1\}$ and the chain still holds). The triples $(\cL_1^0, \cL_2^0, \cL_3^0)$ and $(\cL_j^1 \text{ in slot } j,\, \cL_\ell^0 \text{ elsewhere})$ are cross-dependent, so the induction hypothesis gives $r = -\sum s_j \ge 0$ and $\Psi(\cL_j^1) \le \min(1, s_j + r)$. Applying Lemma~\ref{lem:K-exact} completes the induction.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{thm:M}]
-First fix $p = 1/3$. Passing to the up-closure and shifting reduces to a shifted up-set $\cA$ with $\nu(\cA) \le 2$. Applying Lemma~\ref{lem:ind-p13} to $(\cA, \cA, \cA)$ gives $\Psi(a, b) \le 0$, so $Y(a, b) \le G(0) = 5/9$. Hence at least one of the three affine terms of~\eqref{eq:Y-exact} is $\le 5/9$; checking each of the three cases against $0 \le b \le a \le 1$ forces $(a + 2b)/3 \le 5/9$, giving $\mu(\cA) \le 5/9$.
-
-For equality at $p = 1/3$, if an original family $\cA$ achieves $\mu(\cA) = 5/9$, then $5/9 = \mu(\cA) \le \mu(\cA^\uparrow) \le 5/9$ forces $\cA = \cA^\uparrow$ (every subset has positive $\mu$-weight), so $\cA$ is already an up-set. After shifting to a shifted up-set, examining the tight points of Lemma~\ref{lem:K-exact} forces $s = 0$ or $s = -1/2$ for the deletion $\cA^0$: if $s = 0$, both link and deletion achieve $5/9$, contradicting $b^1 \ge a^0$ by induction; if $s = -1/2$, then $\{1\}, \{2\} \in \cA$. Since shifting preserves the number of singletons, the original up-set $\cA$ contains two singletons $\{u\}, \{v\}$ and hence equals the $2$-star on $\{u, v\}$.
-
-For $0 < p < 1/3$, apply Bollob\'as--Thomason~\cite{BT1987} to the dual up-set $\cU := \{[m] \setminus S : S \notin \cA\}$ (so $\mu_{1-s}(\cU) = 1 - \mu_s(\cA)$). Setting $r_1 := 2/3 < r_2 := 1 - p$ and $\kappa := \frac{\ln r_1}{\ln r_2} > 1$, induction on $m$ via $r^\kappa + (1-r^\kappa)x^\kappa \le (r + (1-r)x)^\kappa$ (strict for $r, x \in (0, 1)$) gives $(2/3)^2 \le 1 - \mu(\cA) = \mu_{r_1}(\cU) \le \mu_{r_2}(\cU)^\kappa = (1 - \mu_p(\cA))^\kappa$, hence $\mu_p(\cA) \le 1 - (1-p)^2$, with equality iff $\mu(\cA) = 5/9$, i.e., iff $\cA$ is a $2$-star.
-\end{proof}
-
-\section{Quantitative Stability for Shifted-Increasing Functions}\label{sec:stab}
-
-For the uniform theorems, we need a strict stability gap away from $2$-stars and a functional version of Lemma~\ref{lem:ind-p13}. Call a function $g : 2^{[m]} \to [0, 1]$ \emph{shifted increasing} if $g(S)$ never decreases when an element is added or replaced by a smaller element. Given an increasing bijection $G_{\mathrm{stab}} : [-2, 1] \to [0, 1]$ with inverse $H_{\mathrm{stab}}$, call $(g_1, g_2, g_3)$ \emph{$H_{\mathrm{stab}}$-dependent} if $\sum_{j=1}^3 H_{\mathrm{stab}}(g_j(S_j)) \le 0$ for all pairwise disjoint $S_1, S_2, S_3 \subseteq [m]$. (Indicators of cross-dependent families are $H_{\mathrm{stab}}$-dependent since $1 + 1 - 2 = 0$.)
-
-Define the gapped degree-$8$ polynomial $G_{\mathrm{stab}} : [-2, 1] \to [0, 1]$ by setting $x = s + 2$ and
-\begin{align}\label{eq:G-stab}
-  3 \cdot 10^6\, G_{\mathrm{stab}}(x - 2) &= 71188x + 117679x^2 + 186735x^3 - 317583x^4 \notag\\
-  &\quad + 459124x^5 - 258681x^6 + 61360x^7 - 5300x^8,
-\end{align}
-which satisfies $G_{\mathrm{stab}}(0) = 1659308 / 3000000 \approx 0.553103 < 5/9$, together with $Y_{\mathrm{stab}}(a, b) := \min(Y_0, Y_1, Y_2)$ where $Y_0(a, b) = \frac{a+2b}{3} - 0.0101(a - b)$, $Y_1(a, b) = 0.0349 + 0.247a + 1.1436b$, and $Y_2(a, b) = 0.003 + 0.31a + 0.951b$, and $\Psi_{\mathrm{stab}} := H_{\mathrm{stab}} \circ Y_{\mathrm{stab}}$.
-
-\begin{proposition}[Functional induction and quantitative stability \textup{S$'$}]\label{prop:stab}
-\begin{enumerate}[label=(\alph*)]
-\item For every $H_{\mathrm{stab}}$-dependent triple $(g_1, g_2, g_3)$ of shifted-increasing functions on $[m]$ ($m \ge 1$), one has $\sum_{j=1}^3 \Psi_{\mathrm{stab}}(\E[g_j \mid 1 \in S], \E[g_j \mid 1 \notin S]) \le 0$.
-\item Let $g : 2^{[m]} \to [0, 1]$ ($m \ge 2$) be shifted increasing with $(g, g, g)$ $H_{\mathrm{stab}}$-dependent. Write $g_{12}, g_1, g_2, d$ for the conditional expectations of $g$ on $S \cap \{1, 2\} = \{1, 2\}, \{1\}, \{2\}, \emptyset$, and set $u := 2 - g_1 - g_2$. Then
-\[
-  u \le \frac{3}{20} \implies d \le \frac{u}{5}, \qquad\text{and}\qquad
-  u \ge \frac{3}{20} \implies \E_\mu[g] \le \frac{5}{9} - \frac{1}{1250}.
-\]
-In particular, if $\E_\mu[g] \ge \frac{5}{9} - \theta$ with $\theta < \frac{1}{1250}$, then $d \le \frac{3}{2}\theta$.
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}[Proof outline (formally verified in \texttt{lean\_uniform/Stability.lean})]
-Part~(a) follows by the exact same induction on $m$ as Lemma~\ref{lem:ind-p13}, since $g(S \cup \{1, 2\}) \ge g(S \cup \{1\}) \ge g(S \cup \{2\}) \ge g(S)$ gives $a^1 \ge b^1 \ge a^0 \ge b^0$ and the closure inequality for $(G_{\mathrm{stab}}, Y_{\mathrm{stab}})$ is checked identically in exact integer Bernstein arithmetic (\texttt{Certificate.lean}, $79$~s). Part~(b) follows from~(a) applied to the $H_{\mathrm{stab}}$-dependent triple $(g(\cdot \cup \{1\}), g(\cdot \cup \{2\}), g)$ on $[3..m]$ for $u \le 1/2$ (giving linear stability $d \le u/5$ on $u \le 3/20$ and a gap $> 1/90$ on $3/20 \le u \le 1/2$), and to $(g^1, g^0, g^0)$ on $[2..m]$ for $u > 1/2$ (where $G_{\mathrm{stab}}(0) \approx 0.5531$ provides the margin $1/1250 = 8 \times 10^{-4}$). Finally, if $u \le 3/20$ and $\E_\mu[g] \ge 5/9 - \theta$, then $\frac{5 - 2u + 4d}{9} \ge \frac{5}{9} - \theta$ and $d \le u/5$ imply $\frac{6}{9}d \le \frac{2u - 4d}{9} \le \theta$, so $d \le \frac{3}{2}\theta$.
-\end{proof}
-
-\section{The Near-Star Lemma and Theorem~\ref{thm:U1} ($n \ge 3r + 10\sqrt{r}$)}\label{sec:near-star}
-
-For a family $\cF \subseteq \binom{[n]}{r}$ (not necessarily shifted) with $N := n - 2$ and distinct $u, v \in [n]$ (taking $\{u, v\} = \{1, 2\}$ after relabelling), put
-\[
-  D := \{S \in \cF : S \cap \{1, 2\} = \emptyset\}, \qquad
-  M_i := \Bigl\{X \in \binom{[3..n]}{r - 1} : X \cup \{i\} \notin \cF\Bigr\}\quad (i = 1, 2),
-\]
-$\varphi := |D|/\binom{N}{r}$, $h_i := |M_i|/\binom{N}{r - 1}$, and $e := h_1 + h_2$. Then $|\cF| \le \binom{n}{r} - \binom{n-2}{r} + |D| - |M_1| - |M_2|$.
-
-\begin{lemma}[Near-Star Lemma]\label{lem:near-star}
-Let $r \ge 2$, $n \ge 3r + 1$, and $\cF \subseteq \binom{[n]}{r}$ satisfy $\nu(\cF) \le 2$. If $D \neq \emptyset$ and $e \le 2/25$, then $|D| < |M_1| + |M_2|$ and hence $|\cF| < \binom{n}{r} - \binom{n - 2}{r}$.
-\end{lemma}
-
-\begin{proof}
-Let $f := \ind_{M_1} + \ind_{M_2}$ on $\binom{[3..n]}{r-1}$ (uniform measure), and let $(Tf)(E)$ be the mean of $f$ over $(r-1)$-subsets of $[3..n] \setminus E$ for $E \in \binom{[3..n]}{r}$. For any $E \in D$, since $|[3..n] \setminus E| = n - 2 - r \ge 2r - 1 \ge 2(r - 1)$, pick two uniformly random disjoint $(r-1)$-subsets $X, Y \subseteq [3..n] \setminus E$. Because $\nu(\cF) \le 2$, $X \cup \{1\}$ and $Y \cup \{2\}$ cannot both belong to $\cF$, so $X \in M_1$ or $Y \in M_2$. Averaging gives $(Tf)(E) \ge 1$ for every $E \in D$ (so $e = \E[Tf] > 0$). By Chebyshev's inequality, $\varphi \le \Var(Tf)/(1 - e)^2$.
-
-In the Johnson scheme on $\binom{[N]}{r-1}$, $T$ acts on the $j$-th harmonic component $f_j$ with singular value $\sigma_j$, where $\sigma_j^2 = \prod_{i=0}^{j-1}\frac{(r-i)(r-1-i)}{(N-r-i)(N-r+1-i)}$ decreases in $j$. Since $0 \le f \le 2$, $\|f\|_2^2 \le 2e$, so
-\[
-  \Var(Tf) \le \sigma_1^2 \|f_1\|_2^2 + 2\sigma_2^2 e.
-\]
-(This bound is proved directly by elementary counting in \texttt{Slice.lean}, without invoking representation theory.)
-
-To bound $\|f_1\|_2^2$, we prove the \emph{slice level-$1$ inequality}: for any $M \subseteq \binom{[N]}{k}$ of density $h > 0$, $\|(\ind_M)_1\|_2^2 \le h^2 \ln(1/h)\,\frac{N(N-1)}{k(N-k)}$. Indeed, for any linear function $\ell(X) = \sum_{i \in X} c_i$ with $\sum c_i = 0$ and $Q = \sum c_i^2$, we have $\Var(\ell) = Q\frac{k(N-k)}{N(N-1)}$. Revealing $\ind_{i \in X}$ sequentially gives martingale differences $(\ind_{i \in X} - p_i)(c_i - m_i)$ ($m_i$ the mean of $c_{i+1}, \dots, c_N$), so Hoeffding's lemma gives $\ln\E[e^{t\ell}] \le \frac{t^2}{8}\sum_{i<N}(c_i - m_i)^2 \le \frac{t^2 Q}{4}$ (using $\sum_{i<N}\frac{N-i}{N-i+1}(c_i - m_i)^2 = Q$). Hence $\E[\ell \mid X \in M] \le \frac{tQ}{4} + \frac{\ln(1/h)}{t} = \sqrt{Q\ln(1/h)}$, and taking the supremum of $h\E[\ell \mid X \in M]/\sqrt{\Var(\ell)}$ gives the claim.
-
-By concavity of $x\sqrt{\ln(1/x)}$, $\|f_1\|_2^2 \le e^2\ln(2/e)\,\frac{N(N-1)}{(r-1)(N-r+1)}$. Using $\frac{|D|}{|M_1|+|M_2|} = \frac{\varphi}{e}\frac{N-r+1}{r}$ gives $|D| \le \Lambda(e)(|M_1| + |M_2|)$ where $\Lambda(e) := \frac{\frac{1}{4} + \frac{9}{4}e\ln(2/e)}{(1 - e)^2}$, with coefficients $a_1 = \frac{N(N-1)}{(N-r)(N-r+1)} < \frac{9}{4}$ and $a_2 = \frac{2(r-1)^2(r-2)}{(N-r)^2(N-r-1)} < \frac{1}{4}$ (both decreasing in $N$, evaluated at $N = 3r - 1$). Finally, $\Lambda$ increases on $(0, 2/25]$ with $\Lambda(2/25) \approx 0.9799 < 1$.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{thm:U1}]
-The case $r = 1$ is trivial. Let $r \ge 2$, $n \ge 3r + 10\sqrt{r}$, $N := n - 2$, and shift $\cF$ to a shifted family with $|\cF| \ge \binom{n}{r} - \binom{n-2}{r}$. Suppose $D \neq \emptyset$, and let $\cA \subseteq 2^{[n]}$ be the up-closure of $\cF$ (shifted up-set, $\nu(\cA) \le 2$). Put $P := \Prob(\mathrm{Bin}(N, 1/3) < r - 1)$.
-\begin{enumerate}[label=\arabic*.]
-\item \emph{Kruskal--Katona at the $2$-star complement:} After relabelling, the complement of the $2$-star slice $\{T \in \binom{[n]}{r} : T \cap \{1, 2\} = \emptyset\}$ is an initial segment of colexicographic order. By Kruskal--Katona, $|\cA \cap \binom{[n]}{j}| \ge \binom{n}{j} - \binom{n-2}{j}$ for every $j \ge r$, so $\mu(\cA) \ge \mu(|S| \ge r,\, S \cap \{1, 2\} \neq \emptyset) \ge \frac{5}{9} - \theta$, where $\theta := \frac{5}{9} P$.
-\item \emph{Tail bounds (\texttt{Tail.lean}):} At the least integer $n_0(r) \ge 3r + 10\sqrt{r}$, we prove $P < 36/25000$ by exact integer arithmetic inside Lean's kernel for $2 \le r \le 70$, and via Chernoff's bound $P \le e^{-131/20} < 36/25000$ for $r \ge 71$; monotonicity in $n$ extends this to all $n \ge n_0(r)$. Hence $\theta = \frac{5}{9}P < \frac{1}{1250}$. Moreover, monotonicity of $N \mapsto N \cdot \Prob(\mathrm{Bin}(N, 1/3) < r - 1)$ yields $N P \le \frac{468}{25000}\,r$, and $\Prob(\mathrm{Bin}(N, 1/3) \ge r) \ge 1/2$.
-\item \emph{Stability and Near-Star contradiction:} By Proposition~\ref{prop:stab}(b), $d \le \frac{3}{2}\theta = \frac{5}{6}P$. Since the trace-$\emptyset$ part of $\cA$ contains the up-closure of $D$ in $[3..n]$, local LYM gives $\frac{1}{2}\varphi \le \varphi\,\Prob(\mathrm{Bin}(N, 1/3) \ge r) \le d \le \frac{5}{6}P$, so $\varphi \le \frac{5}{3}P$. Because $|\cF| \ge \binom{n}{r} - \binom{n-2}{r}$ forces $|M_1| + |M_2| \le |D|$, we obtain
-\[
-  e \;\le\; \varphi\,\frac{N}{r} \;\le\; \frac{5}{3} \cdot \frac{N P}{r} \;\le\; \frac{5}{3} \cdot \frac{468}{25000} \;=\; \frac{780}{25000} \;<\; \frac{2}{25}.
-\]
-Lemma~\ref{lem:near-star} then yields $|\cF| < \binom{n}{r} - \binom{n-2}{r}$, a contradiction.
-\end{enumerate}
-Hence $D = \emptyset$, so shifted $\cF$ is contained in the $2$-star on $\{1, 2\}$.
-
-\emph{Equality without shifting ($n \ge 3r$, $r \ge 2$).} If $S_{ij}(\cF)$ is a $2$-star on $\{x, y\}$ and $\nu(\cF) \le 2$, the only non-trivial case is $i = x, j \notin \{x, y\}$. Then for every $Q \in \binom{[n] \setminus \{i, j, y\}}{r-1}$ exactly one of $Q \cup \{i\}, Q \cup \{j\}$ lies in $\cF$. Let $\cQ := \{Q : Q \cup \{i\} \in \cF\}$. Disjoint $Q \in \cQ$ and $Q' \notin \cQ$ would form a $3$-matching with any $r$-set containing $y$ in the complement (possible since $n - 3 - 2(r - 1) \ge r - 1 \iff n \ge 3r$). Because $n - 3 \ge 3r - 3 > 2(r - 1)$ for $r \ge 2$, the Kneser graph on $\binom{[n]\setminus\{i, j, y\}}{r-1}$ is connected, so $\cQ$ is empty or complete and $\cF$ is a $2$-star.
-\end{proof}
-
-\section{The Discrete Slice End Lemma and Theorem~\ref{thm:U2} ($n \ge 3r + 1$, $r \ge r_0$)}\label{sec:U2}
-
-To close the narrow window $3r + 1 \le n < 3r + 10\sqrt{r}$ for all large $r \ge r_0$, we replace up-closures (which lose the levels below $r$) with an elementary discrete induction directly on slices $\binom{[N]}{k}$.
-
-\subsection{The degree-$10$ polynomial end potential}
-
-Define the degree-$10$ polynomial $G_h : [-2, 1] \to [0, 1]$ via $x = t + 2 \in [0, 3]$ by
-\begin{align}\label{eq:Gh}
-  3 \cdot 10^9\, G_h(x - 2) &= 19229857x + 87378808x^2 - 1041110761x^3 \notag\\
-  &\quad + 4049570330x^4 - 7400330333x^5 + 7344881598x^6 - 4021127419x^7 \notag\\
-  &\quad + 1220819090x^8 - 193670278x^9 + 12574912x^{10},
-\end{align}
-an increasing bijection $[-2, 1] \to [0, 1]$ with $G_h(0) \approx 0.5523$ and inverse $h := G_h^{-1}$. Exact integer Bernstein verification inside Lean's kernel (\texttt{EndCertificate.lean}, $32$ rectangles and two $25$-entry tables) establishes for all $t_1, t_2, t_3 \in [-2, 1]$:
-\begin{itemize}
-\item[\textup{(E0)}] $t_1 + t_2 + t_3 \le 0 \implies \sum_{j=1}^3 G_h(t_j) \le 2$;
-\item[\textup{(E2)}] If $\rho := t_1 + t_2 + t_3 > 0$ and $\sum_{j=1}^3 G_h(t_j) \le 2$, then there exist $k, \nu \ge 0$ such that
-\[
-  h\!\left(\frac{G_h(t_j - \rho) + 2G_h(t_j)}{3}\right) \le (1 - k\rho^2)\Bigl(t_j - \frac{\rho}{3}\Bigr) + \nu\Bigl(G_h(t_j) - \frac{2}{3}\Bigr) - \frac{\rho^2}{1000},
-\]
-summing to $\le -3\rho^2/1000$ (with strict margin $3\rho^2/1000$ and no error amplification when $\sum(t_j - \rho/3) = E$);
-\item[\textup{(E3)}] $t_1 + t_2 + t_3 \le 0 \implies \sum_{j=1}^3 H_{\mathrm{stab}}(G_h(t_j)) \le 0$, i.e., $\sum h(x_j) \le 0 \implies \sum H_{\mathrm{stab}}(x_j) \le 0$.
-\end{itemize}
-
-\subsection{The Slice End Lemma and proof of Theorem~\ref{thm:U2}}
-
-\begin{lemma}[Slice End Lemma]\label{lem:slice-end}
-There exists $\kappa < 1/3$ such that for every $\varepsilon > 0$ there exists $N_1 \in \N$ with the following property. Whenever $N \ge N_0 \ge N_1$, $k_1 + k_2 + k_3 = N - c$ with $c \in \{1, 2, 3\}$ and $k_j \ge \kappa N$, and $f_1, f_2, f_3 : 2^{[N]} \to [0, 1]$ are shifted (non-decreasing whenever an element $j \in Z$ is replaced by $i < j$, $i \notin Z$), invariant under permutations of the first $N_0$ coordinates ($N_0$-blind), and satisfy $\sum_{j=1}^3 h(f_j(Z_j)) \le 0$ for all pairwise disjoint $Z_j \in \binom{[N]}{k_j}$, their slice means $\overline{f}_j := \E_{Z \in \binom{[N]}{k_j}}[f_j(Z)]$ satisfy $\sum_{j=1}^3 h(\overline{f}_j) \le \varepsilon$.
-\end{lemma}
-
-\begin{proof}[Proof outline of Lemma~\ref{lem:slice-end} and Theorem~\ref{thm:U2} (verified in \texttt{lean\_uniform/})]
-For Lemma~\ref{lem:slice-end}, discard the exponentially small fraction of sets with fewer than $\kappa M$ elements in some initial segment $[M]$ ($M \ge N_0$), and induct downward from $N$ to $N_0$ by removing the last coordinate:
-\begin{itemize}
-\item At step $N$, let $x_j^0, x_j^1$ be the slice densities without and with the last point ($x_j^1 \le x_j^0$ by shifting), $t_j = h(x_j^0)$, and $E$ the accumulated error. Put $\rho := \sum t_j - E$.
-\item If $\rho \le 0$, nothing is lost since $x_j^1 \le x_j^0$. If $\rho > 0$, induction gives $x_j^1 \le G_h(t_j - \rho)$, and averaging over random partitions of $[N - 1]$ into sizes $(k_1, k_2, k_3)$ (valid since $\sum k_j \le N - 1$) gives $\sum x_j^0 \le 2$.
-\item At exact weights $1/3$, \textup{(E2)} keeps the error from amplifying and gains $-3\rho^2/1000$. The true slice weights $p_j = k_j / N$ differ from $1/3$, costing $O(\rho/N + \sum|p_j - 1/3|\rho^2)$; the $3\rho^2/1000$ margin absorbs this up to $O(1/N^2)$ while $p_j$ stays near $1/3$.
-\item At $N = N_0$, the $N_0$-blind functions are constant, so $\sum h \le 0$ holds with error $0$. Telescoping $O(1/N^2)$ from $N$ to $N_0$ yields $\sum_{j=1}^3 h(\overline{f}_j) \le 1500/N_0 + o_{N_0}(1)$.
-\end{itemize}
-
-For Theorem~\ref{thm:U2}, let $\cF \subseteq \binom{[n]}{r}$ be shifted with $\nu(\cF) \le 2$, $|\cF| \ge \binom{n}{r} - \binom{n-2}{r}$, and $D \neq \emptyset$. Theorem~\ref{thm:U1} handles $n \ge 3r + 10\sqrt{r}$, so assume $3r + 1 \le n < 3r + 10\sqrt{r}$ ($r/n = 1/3 + O(r^{-1/2})$).
-\begin{enumerate}[label=\arabic*.]
-\item \emph{Macroscopic avoiding density:} Since $|M_1| + |M_2| \le |D|$, Lemma~\ref{lem:near-star} forces $e > 2/25$, hence $\varphi \ge \frac{r}{n-r-1}e \ge \frac{1}{30}$ for large $r$. We will show $\varphi \le \frac{1}{40}$, a contradiction.
-\item \emph{Reduction to $n = 3r' + c$ ($c \in \{1, 2, 3\}$):} Intersect the up-closure of $\cF$ with $\binom{[n]}{r'}$ where $r' := \lfloor (n-1)/3 \rfloor \ge r$. By local LYM, neither density drops, while $n = 3r' + c$ with $c \in \{1, 2, 3\}$.
-\item \emph{Front, remainder, and stability contradiction:} Split $[n] = [m] \sqcup [N]$ with $N_0 \ll m \ll r$. For $S \subseteq [m]$, let $g(S)$ be the slice density of $Z \in \binom{[m+1..n]}{r' - |S|}$ such that $S \cup Z$ stays in the family under every permutation of the first $N_0$ remainder points; $g$ is shifted increasing and $N_0$-blindness costs $O(N_0/\sqrt{m})$ in $\E_\mu[g]$. For any partition $S_1 \sqcup S_2 \sqcup S_3 = [m]$, Lemma~\ref{lem:slice-end} gives $\sum h(g(S_j)) \le \varepsilon$. Shrinking $g$ by $O(\varepsilon)$ and applying~\textup{(E3)} makes $(g^-, g^-, g^-)$ $H_{\mathrm{stab}}$-dependent on $[m]$ with $\E_\mu[g^-] \ge 5/9 - O(N_0/\sqrt{m} + \varepsilon) - o(1)$; choosing $N_0$, then $m$, then $r$ large makes $\theta < 1/1250$, so Proposition~\ref{prop:stab}(b) forces $\varphi \le \frac{1}{40}$, contradicting $\varphi \ge \frac{1}{30}$.
-\end{enumerate}
-Hence $D = \emptyset$ for all $r \ge r_0$, and equality without shifting follows as in Theorem~\ref{thm:U1}.
-\end{proof}
-
-\begin{remark}[The threshold $r_0$ and the sharpness of $n \ge 3r + 1$]
-In the Lean~4 formalization, Theorem~\ref{thm:U2} proves the existence of $r_0$ (using compactness on $[0, 3]$ in \texttt{SliceEnd.lean} and \texttt{LargeR.lean} to extract Lipschitz bounds for $G_h$ and $G_h'$), so $r_0$ is not given explicitly in the formalized theorem. Obtaining a small explicit $r_0$ remains an open problem. Note where $n \ge 3r + 1$ is essential in the Slice End Lemma: at $n = 3r$, $\sum k_j = N$, so the deletion triple on $[N - 1]$ has $\sum k_j > N - 1$, $\sum x_j^0 \le 2$ fails, and the clique density $2/3$ survives.
-\end{remark}
-
-\section{Unconditional Lean~4 Verification and Concluding Remarks}\label{sec:lean}
-
-Every main theorem, proposition, lemma, and corollary in this paper---Theorems~\ref{thm:U1}--\ref{thm:M}, Corollaries~\ref{cor:csoka}--\ref{cor:frac}, Proposition~\ref{prop:stab}, Lemma~\ref{lem:near-star}, and Lemma~\ref{lem:slice-end}---is formally machine-checked in Lean~4 (\texttt{v4.37.0-rc1} + Mathlib) with \emph{zero} external C++/Python verifier hypotheses, \emph{zero} \texttt{sorry}, \emph{zero} \texttt{admit}, \emph{zero} \texttt{native\_decide}, and \emph{only} the standard axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}:
-
-\begin{center}
-\small
-\begin{tabular}{@{}lp{7.6cm}rr@{}}
-\toprule
-Artifact & Paper results $\to$ unconditional Lean~4 declarations & Mod. & \texttt{nanoda} decls \\
-\midrule
-\texttt{lean\_p\_biased/} & Thm.~\ref{thm:M} (\texttt{emc\_p\_le\_third}, \texttt{emc\_eq\_iff}), Cor.~\ref{cor:csoka} (\texttt{csoka}, \texttt{csoka\_countable}), Cor.~\ref{cor:frac} (\texttt{fractional\_emc}) & $10$ & $35{,}170$ \\
-\texttt{lean\_uniform/} & Thm.~\ref{thm:U1} (\texttt{U1}), Thm.~\ref{thm:U2} (\texttt{U2}), Prop.~\ref{prop:stab} (\texttt{stability\_S'}), Lem.~\ref{lem:near-star} (\texttt{near\_star\_lemma}), Lem.~\ref{lem:slice-end} (\texttt{slice\_end}) & $23$ & $52{,}463$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-For each package, the individual modules are compiled and replayed through \texttt{leanchecker} (Lean's built-in kernel replayer), a single Mathlib-only \texttt{Standalone.lean} file is compiled from scratch, and the exported main theorems pass independent verification in \texttt{nanoda} (a second Lean~4 kernel written in Rust) with exit code~$0$. In particular, \texttt{UniformEMC.U1} and \texttt{UniformEMC.U2} are stated solely in terms of standard Mathlib primitives (\texttt{Finset}, \texttt{Nat.choose}, \texttt{Real.sqrt}, \texttt{Disjoint}), \texttt{FullEMC.muP\_eq\_setBernoulli} verifies that $\mu_p$ coincides with Mathlib's product Bernoulli law, and \texttt{FullEMC.emc\_setBernoulli} states Theorem~\ref{thm:M} directly for that law.
-
-\subsection{Code availability and open problems}
-
-All Lean~4 proofs, certificates, build/crosscheck scripts, and verification logs are publicly available at:
-\begin{center}
-\url{https://github.com/bence-muk/emc-three-disjoint}
-\end{center}
-
-Two clean problems remain open:
-\begin{enumerate}[label=(\arabic*)]
-\item \emph{Closing the finite window for $s = 2$:} Settling the finite set of pairs $(n, r)$ with $7 \le r < r_0$ and $3r + 1 \le n < 3r + 10\sqrt{r}$---which by the shifted Pascal cascade $f(n; r) \le f(n - 1; r) + f(n - 1; r - 1)$ for $n \ge 3r$ reduces inductively to the single line $n = 3r + 1$ for $7 \le r < r_0$ (recall $r = 2$ is Erd\H{o}s--Gallai~\cite{EG1959}, $r = 3$ is Frankl~\cite{Frankl2017}, and $r \in \{4, 5, 6\}$ is~\cite{BenceMuk2026r456})---would complete the $s = 2$ Erd\H{o}s Matching Conjecture for every $r \ge 1$ and every $n$.
-\item \emph{Higher matching numbers $s \ge 3$:} Extending the shifted-influence supermartingale and Slice End Lemma to $s \ge 3$ (beginning with $s = 3$, $p \le 1/4$, and uniform $n \ge (s+1)r + O(s)$) remains an exciting direction.
-\end{enumerate}
-
-\section*{Acknowledgments and Transparency Note}
-
-All Lean~4 proofs, certificates, and single-command build scripts are open-source (MIT license for code; CC-BY-4.0 for this preprint). The mathematical discovery, polynomial certificate search, adversarial audits, and Lean~4 formalizations were carried out through a human-steered AI research workflow. Because every main theorem and corollary in this paper is formally verified unconditionally inside Lean~4, replayed by \texttt{leanchecker}, and independently verified by the Rust kernel \texttt{nanoda}, correctness does not rely on trusting any AI-generated script or C++/Python computation.
-
-\begin{thebibliography}{99}
-
-\bibitem{BenceMuk2026r456}
-D.-A. Bence-Muk, \emph{The Erd\H{o}s Matching Conjecture for families with no three pairwise disjoint edges: the cases $r = 4, 5$ and $6$}, Zenodo preprint, \texttt{doi:10.5281/zenodo.24608317}, 2026.
-
-\bibitem{BT1987}
-B. Bollob\'as and A. Thomason, \emph{Threshold functions}, Combinatorica \textbf{7} (1987), 35--38.
-
-\bibitem{CLZ2026}
-M. Cao, H. Liu, and H. Zhang, \emph{A near-optimal linear range for the Erd\H{o}s matching conjecture}, arXiv:2608.19118, 2026.
-
-\bibitem{CSW2026}
-C. Chi, S. Sun, and Y. Wang, \emph{A proof of the Erd\H{o}s matching conjecture for large matchings via sharp tail probability for sums of i.i.d.\ nonnegative random variables}, arXiv:2610.16203, 2026.
-
-\bibitem{Csoka2015}
-E. Cs\'oka, \emph{Limit theory of discrete mathematics problems}, arXiv:1505.06984, 2015.
-
-\bibitem{EKL2019}
-D. Ellis, N. Keller, and N. Lifshitz, \emph{Stability versions of Erd\H{o}s--Ko--Rado type theorems, via isoperimetry}, J. Eur. Math. Soc. (JEMS) \textbf{21} (2019), 3857--3902, \texttt{doi:10.4171/JEMS/915}.
-
-\bibitem{Erdos1965}
-P. Erd\H{o}s, \emph{A problem on independent $r$-tuples}, Ann. Univ. Sci. Budapest. E\"otv\"os Sect. Math. \textbf{8} (1965), 93--95.
-
-\bibitem{EG1959}
-P. Erd\H{o}s and T. Gallai, \emph{On maximal paths and circuits of graphs}, Acta Math. Acad. Sci. Hungar. \textbf{10} (1959), 337--356.
-
-\bibitem{FMP2023}
-R. Fokkink, L. Meester, and C. Pelekis, \emph{Optimizing stakes in simultaneous bets}, ALEA Lat. Am. J. Probab. Math. Stat. \textbf{20} (2023), 153--165, \texttt{doi:10.30757/ALEA.v20-07}.
-
-\bibitem{Frankl2013}
-P. Frankl, \emph{Improved bounds for Erd\H{o}s' matching conjecture}, J. Combin. Theory Ser. A \textbf{120} (2013), 1068--1072.
-
-\bibitem{Frankl2017}
-P. Frankl, \emph{On the maximum number of edges in a hypergraph with given matching number}, Discrete Appl. Math. \textbf{216} (2017), 562--581.
-
-\bibitem{FK2022}
-P. Frankl and A. Kupavskii, \emph{The Erd\H{o}s matching conjecture and concentration inequalities}, J. Combin. Theory Ser. B \textbf{157} (2022), 366--400.
-
-\bibitem{Kleitman1968}
-D. J. Kleitman, \emph{Maximal number of subsets of a finite set no $k$ of which are pairwise disjoint}, J. Combin. Theory \textbf{5} (1968), 157--163.
-
-\bibitem{KS2026}
-A. Kupavskii and G. Sokolov, \emph{Families without $s$-matchings: the other end}, arXiv:2605.00996, 2026.
-
-\bibitem{Ling2026}
-Z. Ling, \emph{On Samuels' conjecture}, arXiv:2608.18392, 2026.
-
-\end{thebibliography}
+\input{s1_intro}
+\input{s2_prelim}
+\input{s3_potential}
+\input{s4_closure}
+\input{s5_thmM}
+\input{s6_stability}
+\input{s7_nearstar}
+\input{s8_U1}
+\input{s9_sliceend}
+\input{s10_U2}
+\input{s11_remarks}
+
+\appendix
+\input{appA_data}
+\input{appB_lean}
+
+\input{declarations}
+
+\input{refs}
 
 \end{document}

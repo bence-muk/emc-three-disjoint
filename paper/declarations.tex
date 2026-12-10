@@ -1,0 +1,15 @@
+\section*{Statements and declarations}
+
+\emph{Use of AI tools.} The research leading to this paper was carried out with substantial use of AI systems (our internal kogaion harness
+running on Opus 5.5 and Fable 5.2 (Anthropic) and Gemini 4 Neon (Google)) under the direction of the author. They were used to search for the numerical certificates, to develop and check proofs, to
+write the Lean formalisation and the scripts in the ancillary files, and in drafting the text. Theorems~\ref{thm:U1}, \ref{thm:U2} and~\ref{thm:M}, Corollaries~\ref{cor:EMC2}, \ref{cor:csoka} and~\ref{cor:frac}, the lemmas and
+propositions on which their proofs rely, the remark after the Slice End Lemma, and the reduction and the counterexample in
+Section~\ref{sec:remarks}, have been verified in the Lean~4 proof assistant as described in Appendix~\ref{app:lean} (the effectivity of $r_0$ and a
+few side remarks are not formalised; see Section~\ref{sec:intro}); the correctness of these results therefore does not
+depend on trusting AI-generated proofs, provided that the formal statements, listed in Appendix~\ref{app:lean}, are checked to express the
+theorems, and given the soundness of the Lean kernel and of Mathlib. The author takes full responsibility for the content of the paper.
+
+\emph{Data and code availability.} The Lean~4 formalisation is available at \url{https://github.com/bence-muk/emc-three-disjoint}. The certificate
+data, the scripts \texttt{check\_onestep.py} and \texttt{make\_tables.py}, and a copy of the formalisation are provided as ancillary files of this
+submission.
+

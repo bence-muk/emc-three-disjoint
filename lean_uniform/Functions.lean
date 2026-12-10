@@ -1,5 +1,5 @@
 /-
-  Functions.lean — Functional shifted-influence induction (Proposition 3.1(a)): the induction on the number of points.
+  Functions.lean — Functional shifted-influence induction (Theorem 3.2, for functions): the induction on the number of points.
 
   g : 2^[m] → [0, 1] shifted increasing.  Its state is (a, b) = (E lk g, E dl g), for m = 0 both numbers are g(∅).  Its potential is
   pot g = Ψ(a, b) (`Potential.lean`).  Three functions are H-dependent (`HDep`) if H(g₁(S₁)) + H(g₂(S₂)) + H(g₃(S₃)) ≤ 0 for all pairwise
@@ -132,7 +132,7 @@ lemma HDep.sec {g₁ g₂ g₃ : Finset (Fin (m + 1)) → ℝ} (h : HDep g₁ g�
 lemma HDep.del {g₁ g₂ g₃ : Finset (Fin (m + 1)) → ℝ} (h : HDep g₁ g₂ g₃) : HDep (dl g₁) (dl g₂) (dl g₃) :=
   fun _ _ _ d₁ d₂ d₃ => h _ _ _ (disjoint_map_succ d₁) (disjoint_map_succ d₂) (disjoint_map_succ d₃)
 
-/-- **Functional shifted-influence induction (Proposition 3.1(a)).**  For H-dependent shifted increasing functions `g₁, g₂, g₃ : 2^[m] → [0, 1]` the sum of the three potentials
+/-- **Functional shifted-influence induction (Theorem 3.2, for functions).**  For H-dependent shifted increasing functions `g₁, g₂, g₃ : 2^[m] → [0, 1]` the sum of the three potentials
 is at most 0. -/
 theorem lemma1_fun : ∀ {m : ℕ} (g₁ g₂ g₃ : Finset (Fin m) → ℝ), Unit01 g₁ → Unit01 g₂ → Unit01 g₃ → SI g₁ → SI g₂ → SI g₃ →
     HDep g₁ g₂ g₃ → pot g₁ + pot g₂ + pot g₃ ≤ 0 := by

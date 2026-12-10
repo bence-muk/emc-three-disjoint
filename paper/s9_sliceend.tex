@@ -1,0 +1,189 @@
+\section{The Slice End Lemma}\label{sec:sliceend}
+
+Close to $n = 3r$, the up-closure of a uniform family loses too much measure, and we work with uniform families directly. The potential method of
+Section~\ref{sec:potential} removes the \emph{first} point at each step, and for an up-set the link at the first point is the larger half. For a family of
+sets of a fixed size the situation at the \emph{last} point is reversed: a shifted family on a slice prefers sets that do \emph{not} contain the last point.
+In this section we run an induction that removes the last point. It needs a third potential and a hypothesis that is available only for $n \ge 3r+1$.
+
+\subsection{The end potential}
+
+Put $x = t + 2$ and
+\begin{align*}
+  3 \cdot 10^9\, \tG(t) ={}& 19229857\,x + 87378808\,x^2 - 1041110761\,x^3 + 4049570330\,x^4 \\
+  & - 7400330333\,x^5 + 7344881598\,x^6 - 4021127419\,x^7 \\
+  & + 1220819090\,x^8 - 193670278\,x^9 + 12574912\,x^{10}.
+\end{align*}
+
+\begin{fact}\label{fact:Gend}
+$\tG(-2) = 0$, $\tG(1) = 1$, and $\tG' \ge \frac1{400}$ on $[-2,1]$. Moreover $t \le 1.83\,(\tG(t) - \frac23) + 0.4$ for $-2 \le t \le 1$.
+\end{fact}
+
+Thus $\tG$ is an increasing bijection $[-2,1] \to [0,1]$; let $\eh = \tG^{-1}$. Then $\eh(y) \le \eh(x) + 400(y-x)$ for $0 \le x \le y \le 1$. Let $L_0$ be a
+Lipschitz constant of $\tG$ and $L_1$ a Lipschitz constant of $\tG'$ on $[-2,1]$ (both exist since $\tG$ is a polynomial). We have $\tG(0) = 0.5523\ldots$.
+
+\begin{proposition}\label{prop:E}
+Let $t_1, t_2, t_3 \in [-2,1]$.
+\begin{enumerate}[label=\textup{(E\arabic*)}, start=0]
+\item If $t_1 + t_2 + t_3 \le 0$, then $\tG(t_1) + \tG(t_2) + \tG(t_3) \le 2$.
+\item[\textup{(E2)}] Let $\rho, E \ge 0$ with $t_1 + t_2 + t_3 = \rho + E$, $t_j - \rho \ge -2$ for all $j$, and $\tG(t_1) + \tG(t_2) + \tG(t_3) \le 2$. Then
+\[
+  \sum_{j=1}^3 \eh\Bigl(\frac{\tG(t_j - \rho) + 2\tG(t_j)}{3}\Bigr) \le E - \frac{3\rho^2}{1000}.
+\]
+\item[\textup{(E3)}] If $t_1 + t_2 + t_3 \le 0$, then $\hH(\tG(t_1)) + \hH(\tG(t_2)) + \hH(\tG(t_3)) \le 0$. Equivalently: if $x_1, x_2, x_3 \in [0,1]$
+satisfy $\sum_j \eh(x_j) \le 0$, then $\sum_j \hH(x_j) \le 0$.
+\end{enumerate}
+\end{proposition}
+
+(We keep the labels used in the formalisation; there is no (E1).) (E0) says that functions that are dependent for $\eh$ have total mean at most $2$; (E3) compares $\eh$ with the potential $\hH$ of the stability
+theorem; (E2) is the closure inequality for the induction below. The important feature of (E2) is that an error $E$ already present is not amplified,
+and a gain of order $\rho^2$ is made.
+
+\begin{proof}
+(E0) and (E3) rest on two tables of $25$ integers, $Z_0, \dots, Z_{24}$ and $X_0, \dots, X_{24}$ (Appendix~\ref{app:data}), on the mesh $\frac18$. For
+$T \in [0,24]$ let $\bar Z(T)$ and $\bar X(T)$ be the piecewise linear interpolations with $\bar Z(i) = 2^{-18} Z_i$ and
+$\bar X(i) = 2^{-18}X_i - 2$. The certificate asserts:
+\begin{enumerate}[label=(\alph*)]
+\item $\tG(t) \le \bar Z(8(t+2))$ and $\tG(t) \le \hG(\bar X(8(t+2)))$ for $-2 \le t \le 1$, and $\bar X \in [-2,1]$;
+\item $Z_i + Z_j + Z_k \le 2 \cdot 2^{18}$ and $X_i + X_j + X_k \le 6 \cdot 2^{18}$ for all integers $0 \le i,j,k \le 24$ with $i+j+k = 48$.
+\end{enumerate}
+Part (a) consists of one-variable polynomial inequalities on the $24$ cells of the mesh, and (b) of integer inequalities. Given $t_j$ with
+$\sum t_j \le 0$, we may increase two of them so that $\sum t_j = 0$, since $\tG$ and $\hH \circ \tG$ are increasing. Put $T_j = 8(t_j + 2)$, so
+$\sum T_j = 48$, and write $T_j = i_j + f_j$ with integers $0 \le i_j \le 23$ and $f_j \in [0,1]$ (taking $i_j = 23$, $f_j = 1$ if $T_j = 24$). Then
+$\sigma = \sum_j f_j = 48 - \sum_j i_j$ is an integer, and the function $(f_1,f_2,f_3) \mapsto \sum_j \bigl((1-f_j)\bar Z(i_j) + f_j \bar Z(i_j+1)\bigr)$,
+which at our point equals $\sum_j \bar Z(T_j)$, is affine on the polytope $\{f \in [0,1]^3 : \sum_j f_j = \sigma\}$, whose vertices are $0/1$-vectors. At a
+vertex the numbers $i_j + f_j$ are integers in $[0,24]$ with sum $48$, so (b) gives
+$\sum_j \bar Z(T_j) \le 2$, and (a) gives (E0). In the same way $\sum_j \bar X(T_j) \le 0$, and (a) gives $\hH(\tG(t_j)) \le \bar X(T_j)$, whence (E3).
+The equivalent form follows with $t_j = \eh(x_j)$.
+
+(E2) By Fact~\ref{fact:Gend}, $\rho + E = \sum t_j \le 1.83(\sum_j \tG(t_j) - 2) + 1.2 \le 1.2$, so $0 \le \rho \le \frac65$. The certificate provides,
+for each $\rho \in [0, \frac65]$, numbers $k, \nu \ge 0$ with the following property: for every $t \in [-2,1]$ with $t - \rho \ge -2$ there is a number
+$\ell \le \tG(t) - \frac23$ such that
+\begin{equation}\label{eq:good}
+  \psi := (1 - k\rho^2)\Bigl(t - \frac{\rho}{3}\Bigr) + \nu\ell - \frac{\rho^2}{1000} \ \ge\ -2 \qquad\text{and}\qquad \tG(t-\rho) + 2\tG(t) \le 3\tG(\psi),
+\end{equation}
+where $\tG$ denotes the polynomial, also beyond $1$. Then $\eh\bigl((\tG(t-\rho) + 2\tG(t))/3\bigr) \le \psi$: if $\psi \le 1$ this follows from the
+monotonicity of $\tG$ on $[-2,1]$, and if $\psi > 1$ it is trivial. Apply this to $t_1, t_2, t_3$ with the same $k, \nu$ and the
+corresponding $\ell_j$, $\psi_j$. Since $\sum_j \ell_j \le \sum_j \tG(t_j) - 2 \le 0$,
+\[
+  \sum_j \psi_j = (1 - k\rho^2)\Bigl(\sum_j t_j - \rho\Bigr) + \nu\sum_j \ell_j - \frac{3\rho^2}{1000} \le (1 - k\rho^2) E - \frac{3\rho^2}{1000}
+  \le E - \frac{3\rho^2}{1000}.
+\]
+The data are as follows. The interval $[0, \frac65]$ is divided into six slabs; on each slab $k$ is constant and $\nu$ is a quadratic polynomial in $\rho$
+(Table~\ref{tab:E2}). In each slab the region $\{(\rho, t) : t - \rho \ge -2,\ t \le 1\}$ is covered by finitely many boxes, which are rectangles in the
+coordinates $(\rho, t)$ or $(\rho, t - \rho)$, and on each box $\ell$ is an explicit affine function of $t$. On each box the certificate checks that
+$\ell \le \tG - \frac23$ (a one-variable polynomial inequality), that $\psi \ge -2$, and that $3\tG(\psi) - \tG(t-\rho) - 2\tG(t) \ge 0$ (a two-variable
+polynomial inequality).
+\end{proof}
+
+\subsection{Changing the weights}
+
+In the induction the weights of the two halves are $k_j/(N+1)$ and $1 - k_j/(N+1)$ instead of $\frac13$ and $\frac23$.
+
+\begin{lemma}\label{lem:weights}
+Let $C = 400L_1$. For all $t \le 1$, $\rho \ge 0$ with $t - \rho \ge -2$, and all $\delta$ with $0 \le \frac13 + \delta \le 1$,
+\[
+  \eh\Bigl(\bigl(\tfrac13 + \delta\bigr)\tG(t-\rho) + \bigl(\tfrac23 - \delta\bigr)\tG(t)\Bigr) \le \eh\Bigl(\frac{\tG(t-\rho) + 2\tG(t)}{3}\Bigr) - \delta\rho + C|\delta|\rho^2.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $z$ and $z_0$ be the left-hand side and the first term on the right; both lie in $[t-\rho, t]$. Then
+$\tG(z) - \tG(z_0) = -\delta\,(\tG(t) - \tG(t-\rho))$. By the mean value theorem there are $\xi, \zeta \in [t - \rho, t]$ with
+$\tG'(\xi)(z - z_0) = -\delta\rho\, \tG'(\zeta)$, that is,
+$\tG'(\xi)(z - z_0 + \delta\rho) = \delta\rho\,(\tG'(\xi) - \tG'(\zeta)) \le L_1|\delta|\rho^2$. As $\tG'(\xi) \ge \frac1{400}$, the claim follows.
+\end{proof}
+
+\begin{lemma}[One step]\label{lem:onestep-slice}
+Let $x_j, y_j \in [0,1]$ with $y_j \le x_j$ ($j = 1,2,3$) and $x_1 + x_2 + x_3 \le 2$. Let $p_j \in [0,1]$ with $p_1 + p_2 + p_3 = 1 - a$ and
+$C\sum_j |p_j - \frac13| \le \frac{3}{2000}$, and let $E \ge 0$ with
+\begin{equation}\label{eq:stepIH}
+  \eh(y_j) + \sum_{i \ne j} \eh(x_i) \le E \qquad (j = 1,2,3).
+\end{equation}
+Then $\sum_j \eh\bigl(p_j y_j + (1 - p_j)x_j\bigr) \le E + \frac{500}{3}a^2$.
+\end{lemma}
+
+\begin{proof}
+Let $t_j = \eh(x_j)$ and $\rho = t_1 + t_2 + t_3 - E$. If $\rho \le 0$, then each term is at most $\eh(x_j) = t_j$ (as $y_j \le x_j$), and the sum is at
+most $\rho + E \le E$. Let $\rho > 0$. By~\eqref{eq:stepIH}, $\eh(y_j) \le t_j - \rho$, so $t_j - \rho \ge -2$ and $y_j \le \tG(t_j - \rho)$. With
+$\delta_j = p_j - \frac13$, Lemma~\ref{lem:weights} gives
+\[
+  \eh\bigl(p_j y_j + (1-p_j)x_j\bigr) \le \eh\bigl(p_j\tG(t_j-\rho) + (1-p_j)\tG(t_j)\bigr)
+  \le \eh\Bigl(\frac{\tG(t_j - \rho) + 2\tG(t_j)}{3}\Bigr) - \delta_j\rho + C|\delta_j|\rho^2 .
+\]
+Summing, using (E2) (note $\sum \tG(t_j) = \sum x_j \le 2$) and $\sum_j \delta_j = -a$,
+\[
+  \sum_j \eh\bigl(p_j y_j + (1-p_j)x_j\bigr) \le E - \frac{3\rho^2}{1000} + a\rho + \frac{3}{2000}\rho^2 = E + a\rho - \frac{3}{2000}\rho^2
+  \le E + \frac{500}{3}a^2. \qedhere
+\]
+\end{proof}
+
+\subsection{The lemma}
+
+Let $N_0 \le N$. A function $f : 2^{[N]} \to [0,1]$ is \emph{shifted} if $f(Z) \le f((Z \setminus \{j\}) \cup \{i\})$ whenever $i < j$, $j \in Z$ and
+$i \notin Z$; it is \emph{blind on $[N_0]$} if $f(Z) = f(Z')$ whenever $|Z| = |Z'|$ and $Z \cap [N_0+1, N] = Z' \cap [N_0 + 1, N]$. For integers
+$k_1, k_2, k_3 \ge 0$, a triple $(f_1,f_2,f_3)$ is \emph{$(k_1,k_2,k_3)$-dependent} if
+\[
+  \eh(f_1(Z_1)) + \eh(f_2(Z_2)) + \eh(f_3(Z_3)) \le 0 \qquad \text{for all pairwise disjoint } Z_j \in \tbinom{[N]}{k_j}.
+\]
+
+\begin{lemma}[Slice End Lemma]\label{lem:sliceend}
+There is $\omega < \frac13$ such that for every $\varepsilon > 0$ there is $N_1$ with the following property. Let $N \ge N_0 \ge N_1$, $c \in \{1,2,3\}$,
+and let $k_1 + k_2 + k_3 = N - c$ with $k_j \ge \omega N$. If $f_1, f_2, f_3: 2^{[N]} \to [0,1]$ are shifted, blind on $[N_0]$, and $(f_1,f_2,f_3)$ is
+$(k_1,k_2,k_3)$-dependent, then
+\[
+  \eh(\Av_{k_1} f_1) + \eh(\Av_{k_2} f_2) + \eh(\Av_{k_3} f_3) \le \varepsilon.
+\]
+\end{lemma}
+
+The hypothesis $c \ge 1$, that is $k_1 + k_2 + k_3 < N$, is essential: it allows pairwise disjoint sets of sizes $k_1, k_2, k_3$ that avoid the last
+point. For $c = 0$ the lemma is false: the functions $f_j(Z) = \ind[N \notin Z]$ are $(k_1,k_2,k_3)$-dependent when $k_1+k_2+k_3 = N$, and their means
+are close to $\frac23$.
+
+\begin{proof}
+Let $C$ be as in Lemma~\ref{lem:weights}, $\delta = 1/(4000(C+1))$ and $\omega_0 = \frac13 - \delta$; then $6C\delta \le \frac3{2000}$. Call
+$Z \subseteq [N]$ \emph{typical} if $|Z \cap [M]| \ge \omega_0 M$ for all $M$ with $N_0 \le M \le N$, and call $f: 2^{[N]} \to [0,1]$ \emph{admissible} if it is
+shifted, blind on $[N_0]$, and vanishes on all sets that are not typical.
+
+\emph{Claim.} Let $N_0 \ge 1$, $N \ge N_0$, $c \in \{1,2,3\}$ and $k_1 + k_2 + k_3 + c = N$. If $f_1, f_2, f_3$ are admissible and
+$(f_1,f_2,f_3)$ is $(k_1,k_2,k_3)$-dependent, then $\sum_j \eh(\Av_{k_j} f_j) \le E_N := 1500\,(\frac1{N_0} - \frac1N)$.
+
+We prove the claim by induction on $N$. For $N = N_0$ the functions are blind on all points, so each $f_j$ is constant on $\binom{[N]}{k_j}$. Choosing
+pairwise disjoint $Z_j \in \binom{[N]}{k_j}$ we get $\sum_j \eh(\Av_{k_j}f_j) = \sum_j \eh(f_j(Z_j)) \le 0$.
+
+Let $N \ge N_0$, and let $f_1,f_2,f_3$ on $2^{[N+1]}$ satisfy the hypotheses with $k_1 + k_2 + k_3 + c = N+1$. For $Z \subseteq [N]$ put
+$f_j^1(Z) = f_j(Z \cup \{N+1\})$ and $f_j^0(Z) = f_j(Z)$. These functions on $2^{[N]}$ are admissible: shiftedness and blindness are inherited, and a set
+$Z \subseteq [N]$ that is not typical in $[N]$ has $|Z \cap [M]| < \omega_0 M$ for some $N_0 \le M \le N$, so neither $Z$ nor $Z \cup \{N+1\}$ is typical in
+$[N+1]$.
+
+If $k_j < \omega_0(N+1)$ for some $j$, then no set of size $k_j$ is typical in $[N+1]$ (take $M = N+1$), so $\Av_{k_j} f_j = 0$, $\eh(\Av_{k_j}f_j) = -2$, and
+the sum is at most $-2 + 1 + 1 = 0 \le E_{N+1}$. Otherwise $k_j \ge \omega_0(N+1) > 0$ for all $j$, hence
+$k_j \le N + 1 - 2\omega_0(N+1) = (\frac13 + 2\delta)(N+1)$, so $p_j = k_j/(N+1)$ satisfies $|p_j - \frac13| \le 2\delta$ and
+$C \sum_j |p_j - \frac13| \le 6C\delta \le \frac{3}{2000}$. Also $\sum_j p_j = 1 - a$ with $a = c/(N+1)$. By Lemma~\ref{lem:slice}(a) at the point $N+1$,
+\[
+  \Av_{k_j} f_j = p_j\, y_j + (1 - p_j)\, x_j, \qquad y_j = \Av_{k_j - 1} f_j^1, \quad x_j = \Av_{k_j} f_j^0 .
+\]
+We verify the hypotheses of Lemma~\ref{lem:onestep-slice} with $E = E_N \ge 0$.
+\begin{itemize}
+\item $y_j \le x_j$: if $Y \subseteq Z \subseteq [N]$ with $Z = Y \cup \{z\}$, then $f_j(Y \cup \{N+1\}) \le f_j(Y \cup \{z\})$ because $f_j$ is shifted and
+$z < N+1$; apply Lemma~\ref{lem:slice}(c).
+\item $x_1 + x_2 + x_3 \le 2$: the triple $(f_1^0, f_2^0, f_3^0)$ is $(k_1,k_2,k_3)$-dependent on $[N]$, and $k_1 + k_2 + k_3 = N + 1 - c \le N$. By (E0),
+$\sum_j f_j^0(Z_j) \le 2$ for pairwise disjoint $Z_j \in \binom{[N]}{k_j}$, and Lemma~\ref{lem:slice}(b) gives the claim. \emph{This is the only place where
+$c \ge 1$ is used.}
+\item \eqref{eq:stepIH}: the triple $(f_1^1, f_2^0, f_3^0)$ is $(k_1 - 1, k_2, k_3)$-dependent on $[N]$, because $Z_1 \cup \{N+1\}, Z_2, Z_3$ are pairwise
+disjoint if $Z_1, Z_2, Z_3 \subseteq [N]$ are. The sizes satisfy $(k_1 - 1) + k_2 + k_3 + c = N$, so the induction hypothesis gives
+$\eh(y_1) + \eh(x_2) + \eh(x_3) \le E_N$; similarly for $j = 2, 3$.
+\end{itemize}
+Lemma~\ref{lem:onestep-slice} gives $\sum_j \eh(\Av_{k_j}f_j) \le E_N + \frac{500}{3}\frac{c^2}{(N+1)^2} \le E_N + \frac{1500}{(N+1)^2} \le E_{N+1}$,
+since $\frac{1}{(N+1)^2} \le \frac1N - \frac1{N+1}$. This proves the claim.
+
+\emph{Removing the typicality condition.} Let $\beta = \delta/2$ and $\omega = \omega_0 + \beta < \frac13$, let $q = e^{-\beta^2}$, and choose
+$N_1 \ge 1$ such that $1500/N_1 + 1200\, q^{N_1}/(1-q) < \varepsilon$. Let $f_1, f_2, f_3$ be as in the lemma, and let $\bar f_j = f_j \cdot \ind[\text{typical}]$.
+The functions $\bar f_j$ are admissible: typicality is preserved when an element of a set is replaced by a smaller one, and it depends only on $|Z|$ and
+$Z \cap [N_0+1,N]$. Since $\bar f_j \le f_j$ and $\eh$ is increasing, $(\bar f_1, \bar f_2, \bar f_3)$ is $(k_1,k_2,k_3)$-dependent. By the claim,
+$\sum_j \eh(\Av_{k_j}\bar f_j) \le 1500/N_0$. On the other hand, $k_j/N \ge \omega_0 + \beta$, so by Corollary~\ref{cor:segtail} a uniformly random
+$k_j$-subset of $[N]$ is not typical with probability at most $\sum_{M \ge N_0} e^{-\beta^2 M} \le q^{N_0}/(1-q)$. Hence
+$\Av_{k_j} f_j \le \Av_{k_j}\bar f_j + q^{N_0}/(1-q)$, and as $\eh$ is $400$-Lipschitz,
+\[
+  \sum_j \eh(\Av_{k_j} f_j) \le \frac{1500}{N_0} + 1200\,\frac{q^{N_0}}{1-q} < \varepsilon. \qedhere
+\]
+\end{proof}

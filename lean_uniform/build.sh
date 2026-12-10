@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Compiles all 23 modules of lean_uniform/ against Mathlib (v4.37.0-rc1), compiles Standalone.lean,
+# Compiles all 24 modules of lean_uniform/ against Mathlib (v4.37.0-rc1), compiles Standalone.lean,
 # replays every module through leanchecker, hard-checks forbidden keywords and axioms, and writes build.log.
 #
 # Optional: set MATHLIB_PACKAGES=/path/to/.lake/packages to reuse an existing Mathlib build.
@@ -21,7 +21,7 @@ fi
 ML="$LV/mathlib/.lake/build/lib/lean:$LV/batteries/.lake/build/lib/lean:$LV/aesop/.lake/build/lib/lean:$LV/Qq/.lake/build/lib/lean:$LV/proofwidgets/.lake/build/lib/lean:$LV/plausible/.lake/build/lib/lean:$LV/importGraph/.lake/build/lib/lean:$LV/LeanSearchClient/.lake/build/lib/lean:$LV/Cli/.lake/build/lib/lean"
 
 files=(Slice Families NearStar Cube Levels Tail Forms Certificate Potential SmallStep TableStep Functions Stability Uniform
-  EndCertificate EndPotential EndLemma SliceMean SliceEnd Front Compare LargeR Main)
+  EndCertificate EndPotential EndLemma SliceMean SliceEnd Front Compare LargeR Main Corollary)
 mkdir -p build
 rm -f build/*.olean build/*.ilean
 

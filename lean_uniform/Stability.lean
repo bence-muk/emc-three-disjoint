@@ -1,5 +1,5 @@
 /-
-  Stability.lean — Proposition 3.1 (statement S′): quantitative stability at the 2-star, for functions.
+  Stability.lean — Proposition 6.1 (statement S′): quantitative stability at the 2-star, for functions.
 
   g : 2^[m+2] → [0, 1] shifted increasing, (g, g, g) H-dependent.  Let g₁₂, g₁, g₂, d be the means of g(S) given S ∩ {1, 2} = {1,2}, {1}, {2}, ∅,
   and u = 2 - g₁ - g₂.  Then E g = (g₁₂ + 2g₁ + 2g₂ + 4d)/9, and
@@ -241,7 +241,7 @@ theorem stability_b {g : Finset (Fin (m + 2)) → ℝ} (h01 : Unit01 g) (hs : SI
 
 /-! ### The theorem -/
 
-/-- **Proposition 3.1(b) (S′): quantitative stability at the 2-star, for functions.**  Let `g : 2^[m+2] → [0, 1]` be shifted increasing and
+/-- **Proposition 6.1 (S′): quantitative stability at the 2-star, for functions.**  Let `g : 2^[m+2] → [0, 1]` be shifted increasing and
 `(g, g, g)` H-dependent.  Put `g₁ = E[g(S) | S ∩ {1,2} = {1}]`, `g₂ = E[g(S) | S ∩ {1,2} = {2}]`, `d = E[g(S) | S ∩ {1,2} = ∅]` and
 `u = 2 - g₁ - g₂`.  Then
 (a) `u ≤ 3/20` implies `d ≤ u/5`  (`c₁ = 1/5`, `η₀ = 3/20`);

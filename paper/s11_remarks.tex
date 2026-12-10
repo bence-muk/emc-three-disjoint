@@ -1,0 +1,21 @@
+\section{Concluding remarks}\label{sec:remarks}
+
+\emph{Small and medium $r$.} Theorems~\ref{thm:U1} and~\ref{thm:U2} leave open the window $3r + 1 \le n < 3r + 10\sqrt r$ for $r < r_0$; the cases
+$r \le 3$ are classical~\cite{EG1959,Frankl2017} and $r \in \{4,5,6\}$ are covered by~\cite{BenceMuk2026r456}. The window reduces to the single values
+$n = 3r+1$. Indeed, let $m(n,r)$ be the largest size of a family in $\binom{[n]}{r}$ with $\nu \le 2$, and let $\cF$ be an extremal family, which we may
+take shifted. The families $\{S \in \cF : n \notin S\}$ and $\{S \setminus \{n\} : n \in S \in \cF\}$ have matching number at most $2$; for the second
+one this uses $n \ge 3r$: if it had three pairwise disjoint members, one of them could keep the point $n$ and the other two could receive two of the
+$n - 1 - 3(r-1) \ge 2$ unused points, which by shiftedness gives three pairwise disjoint members of $\cF$. Hence $m(n,r) \le m(n-1,r) + m(n-1,r-1)$,
+and since the star bound satisfies the same recursion with equality, \eqref{eq:EMC2} for $(n-1,r)$ and $(n-1,r-1)$ implies \eqref{eq:EMC2} for $(n,r)$ when
+$r \ge 2$ and $n \ge 3r + 2$ (for $r = 1$, \eqref{eq:EMC2} holds trivially, since three distinct singletons are pairwise disjoint). By induction, \eqref{eq:EMC2} for all $r$ and $n$ follows from the cases $n = 3r+1$. An explicit, moderate value of $r_0$ would reduce the
+conjecture for $s = 2$ to a finite (if large) computation.
+
+\emph{The near-diagonal region of Cs\'oka's problem.} For $\frac13 < p < t < \frac12$ the bound $1 - (1-p)^2$ is false in general: at $(p,t) = (0.38, 0.4)$,
+five stakes of $\frac15$ win with probability $\Prob(\Bin(5, 0.38) \ge 2) > 0.6276$, while $1 - 0.62^2 = 0.6156$.
+
+\emph{More disjoint sets.} The potential lemma (Theorem~\ref{thm:potential}) extends verbatim to families without $s+1$ pairwise disjoint members, with
+$s+1$ slots instead of three and $H: [0,1] \to [-s,1]$. Whether suitable potentials exist up to the sharp threshold $p = 1/(s+1)$ for $s \ge 3$ is open.
+
+\emph{The role of the computer.} The numerical content of the proofs consists of the three potentials and the tables; all of them were found by numerical
+optimisation and then rounded to rationals. We do not know a conceptual reason why a polynomial of degree~$8$ suffices for the closure inequality, nor
+a hand proof of (K). It would be interesting to find one.

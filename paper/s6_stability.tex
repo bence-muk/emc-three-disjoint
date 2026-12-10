@@ -1,0 +1,117 @@
+\section{Stability}\label{sec:stability}
+
+In this section we use the gapped potential $(\hG,\hY)$. Since $\hG(0) < 5/9$, Corollary~\ref{cor:potential} applied to it gives a bound below $5/9$
+for every state at which $\hY$ is close to the measure. The $2$-star escapes because its state $(1,\frac13)$ has large influence: the penalty
+$w(a-b) = \frac23 w$ in $\hY_0$ exceeds $\frac59 - \hG(0)$. Quantifying this yields the following stability statement for functions.
+
+For $g: 2^{[m]} \to [0,1]$ with $m \ge 2$ and a $\mu$-random $X \subseteq [3,m]$ write
+\[
+  g_{12} = \E g(X \cup \{1,2\}), \quad g_1 = \E g(X \cup \{1\}), \quad g_2 = \E g(X \cup \{2\}), \quad d = \E g(X),
+\]
+so that $\E g = (g_{12} + 2g_1 + 2g_2 + 4d)/9$, and put $u = 2 - g_1 - g_2$. For the $2$-star on $\{1,2\}$ we have $u = 0$ and $d = 0$.
+
+\begin{proposition}\label{prop:stab}
+Let $g: 2^{[m]} \to [0,1]$, $m \ge 2$, be shifted increasing with $(g,g,g)$ $\hH$-dependent.
+\begin{enumerate}[label=(\alph*)]
+\item If $u \le \frac{3}{20}$, then $d \le u/5$.
+\item If $u \ge \frac{3}{20}$, then $\E g \le \frac59 - \frac{1}{1250}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{corollary}\label{cor:stab}
+Under the hypotheses of Proposition~\ref{prop:stab}, if $\E g \ge \frac59 - \theta$ with $0 \le \theta < \frac{1}{1250}$, then $d \le \frac32 \theta$.
+\end{corollary}
+
+\begin{proof}
+By (b), $u < \frac3{20}$, so $d \le u/5$ by (a). Since $g_{12} \le 1$, $\frac59 - \theta \le \E g \le (5 - 2u + 4d)/9$, so $2u - 4d \le 9\theta$, and with
+$u \ge 5d$ we get $6d \le 9\theta$.
+\end{proof}
+
+\subsection{Ingredients}
+
+Let $c_+ = 1 + \frac32 w = \frac{20303}{20000}$ and $c_- = 1 - 3w = \frac{9697}{10000}$.
+
+\begin{lemma}\label{lem:Ybounds}
+Let $(a,b) \in \Dom$ and $x = (a+2b)/3$.
+\begin{enumerate}[label=(\roman*)]
+\item If $x \ge \frac{17}{20}$, then $\hY(a,b) \ge 1 - c_+(1-x)$.
+\item If $0 \le v \le \frac1{30}$ and $x \ge v$, then $\hY(a,b) \ge c_- v$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Substituting $a = 3x - 2b$ gives $a - b = \frac32(a - x) \le \frac32(1-x)$, $\hY_1 = 0.0349 + 0.741\,x + 0.6496\,b$ and
+$\hY_2 = 0.003 + 0.93\,x + 0.331\,b$.
+(i) We have $\hY_0 = x - w(a-b) \ge x - \frac32 w (1-x) = 1 - c_+(1-x)$. Since $a \le 1$ we have $b \ge (3x-1)/2$, hence
+$\hY_1 \ge -0.2899 + 1.7154\,x$ and $\hY_2 \ge -0.1625 + 1.4265\,x$, and both exceed $1 - c_+(1-x) = -0.01515 + 1.01515\,x$ for $x \ge 0.4$.
+(ii) Since $b \ge 0$ we have $a \le 3x$, so $\hY_0 \ge x - wa \ge c_- x \ge c_- v$. Further $\hY_1 \ge 0.0349 > c_-/30$ and
+$\hY_2 \ge 0.003 + 0.93\, v \ge c_- v$ because $v \le \frac1{30}$.
+\end{proof}
+
+\begin{fact}\label{fact:stab}
+\begin{enumerate}[label=(\roman*)]
+\item $\hG'' \le 0$ on $[0,1]$; equivalently, with $x = s+2$, the polynomial
+$296800x^6 - 2577120x^5 + 7760430x^4 - 9182480x^3 + 3810996x^2 - 1120410x - 235358$ is non-negative on $[2,3]$.
+\item $101515\, \hG(-2 + 2t) \le 38788\, \bigl(1 - \hG(1-t)\bigr)$ for $0 \le t \le \frac{17}{64}$.
+\item $\hG(\frac{47}{64}) < 1 - \frac{3}{40}c_+$.
+\item For each of the five triples $(A,B,K)$ of Table~\ref{tab:root} and all $0 \le x \le \frac12$:
+$A\,\hG(2x) + B\,\hG(-x) + K \le \frac59 - \frac1{1250}$.
+\end{enumerate}
+\end{fact}
+
+Note that $\frac{38788}{101515} \cdot \frac{c_+}{2} = \frac{c_-}{5}$ exactly.
+
+\begin{lemma}[Root bounds]\label{lem:rootbounds}
+Let $1 \ge a^1 \ge b^1 \ge a^0 \ge b^0 \ge 0$ with $b^1 + a^0 \le 2 - \frac3{20}$, and let $(\kappa^1,\kappa^0)$ be the kind of this chain
+(Section~\ref{sec:closure}), taken with respect to the planes $\hY_0, \hY_1, \hY_2$; it is one of $\kappa_0, \dots, \kappa_4$. Then the triple $(A,B,K)$ of Table~\ref{tab:root} for this kind satisfies $A,B \ge 0$
+and
+\[
+  \frac13 \cdot \frac{a^1 + 2b^1}{3} + \frac23 \cdot \frac{a^0 + 2b^0}{3} \le A\, \hY(a^1,b^1) + B\, \hY(a^0,b^0) + K.
+\]
+\end{lemma}
+
+\begin{proof}
+As in the proof of Lemma~\ref{lem:onestep}: on the polytope of the kind, intersected with the half-space $b^1 + a^0 \le \frac{37}{20}$, both sides are affine
+with $\hY(a^e,b^e) = \hY_{\kappa^e}(a^e,b^e)$, and the inequality is checked at the vertices of this polytope (at most nine) in rational arithmetic.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:stab}}
+
+\begin{proof}[Proof of (a)]
+Let $g', g'', g''' : 2^{[3,m]} \to [0,1]$ be $g'(X) = g(X \cup \{1\})$, $g''(X) = g(X \cup \{2\})$ and $g'''(X) = g(X)$. They are shifted increasing, and
+$(g',g'',g''')$ is $\hH$-dependent, because $X_1 \cup \{1\}$, $X_2 \cup \{2\}$, $X_3$ are pairwise disjoint whenever $X_1, X_2, X_3 \subseteq [3,m]$ are.
+By Theorem~\ref{thm:potential} (with $m - 2 \ge 0$ points),
+\begin{equation}\label{eq:pqc}
+  p + q + c \le 0, \qquad p = \hPsi(\st(g')),\ q = \hPsi(\st(g'')),\ c = \hPsi(\st(g''')).
+\end{equation}
+Suppose $d > u/5$, and let $v = \min(\frac1{30}, d)$; then $v > u/5$, because $u/5 \le \frac{3}{100}$. As $u \le \frac3{20}$ we have
+$\E g' = g_1 \ge \frac{17}{20}$ and $\E g'' = g_2 \ge \frac{17}{20}$, so Lemma~\ref{lem:Ybounds} gives
+\[
+  \hG(p) \ge 1 - c_+(1 - g_1), \qquad \hG(q) \ge 1 - c_+(1 - g_2), \qquad \hG(c) \ge c_- v.
+\]
+In particular $\hG(p), \hG(q) \ge 1 - \frac3{20}c_+ > \frac45 > \hG(0)$, so $p, q \in (0,1]$. Write $\frac{p+q}{2} = 1 - \tau$ with $\tau \ge 0$. By
+Fact~\ref{fact:stab}(i), $\hG$ is concave on $[0,1]$, so $2\hG(1-\tau) \ge \hG(p) + \hG(q) \ge 2 - c_+ u$, that is,
+\begin{equation}\label{eq:tipbound}
+  1 - \hG(1-\tau) \le \tfrac12 c_+ u \le \tfrac3{40} c_+.
+\end{equation}
+By Fact~\ref{fact:stab}(iii) this forces $1 - \tau > \frac{47}{64}$, so $\tau \le \frac{17}{64}$. By~\eqref{eq:pqc}, $c \le -p-q = -2 + 2\tau$. Using
+Fact~\ref{fact:stab}(ii) and~\eqref{eq:tipbound},
+\[
+  c_- \frac{u}{5} < c_- v \le \hG(c) \le \hG(-2+2\tau) \le \frac{38788}{101515}\bigl(1 - \hG(1-\tau)\bigr) \le \frac{38788}{101515}\cdot\frac{c_+ u}{2}
+  = c_-\frac{u}{5},
+\]
+a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of (b)]
+Let $(a^1,b^1) = \st(g^1)$ and $(a^0,b^0) = \st(g^0)$, where $g^1, g^0$ are the halves of $g$ at the point $1$. Then $a^1 = g_{12}$, $b^1 = g_1$,
+$a^0 = g_2$, $b^0 = d$, so $b^1 + a^0 = 2 - u \le \frac{37}{20}$, and $\E g = \frac13\cdot\frac{a^1+2b^1}{3} + \frac23 \cdot \frac{a^0+2b^0}{3}$. By
+Lemma~\ref{lem:dep}(b) and Theorem~\ref{thm:potential} applied to $(g^0,g^0,g^0)$ and $(g^1,g^0,g^0)$, the number $s = \hPsi(a^0,b^0)$ satisfies
+$s \le 0$ and $\hPsi(a^1,b^1) \le -2s$, so that
+\[
+  \hY(a^1,b^1) \le \hG\bigl(\min(1,-2s)\bigr), \qquad \hY(a^0,b^0) = \hG(s).
+\]
+By Lemma~\ref{lem:rootbounds}, $\E g \le A\,\hG(\min(1,-2s)) + B\, \hG(s) + K$ for the triple $(A,B,K)$ of the kind of the chain. If
+$-\frac12 \le s \le 0$, Fact~\ref{fact:stab}(iv) with $x = -s$ gives $\E g \le \frac59 - \frac1{1250}$. If $s < -\frac12$, then
+$\E g \le A\,\hG(1) + B\,\hG(-\frac12) + K$, and Fact~\ref{fact:stab}(iv) with $x = \frac12$ gives the same bound.
+\end{proof}

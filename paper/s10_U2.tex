@@ -1,0 +1,186 @@
+\section{Proof of Theorem~\ref{thm:U2}}\label{sec:U2}
+
+\subsection{Two comparisons}
+
+\begin{lemma}\label{lem:Exshift}
+Let $m \ge 1$, $i \ge 0$, and let $u, v: 2^{[m]} \to [0,1]$ satisfy $u(S) \le v(T)$ whenever $S \subseteq T$ and $|T| = |S| + i$. Then
+$\E u \le \E v + 3i/\sqrt{2m}$.
+\end{lemma}
+
+\begin{proof}
+For $i = 0$ we have $u \le v$, and there is nothing to prove. Let $i = 1$. Let $w(S) = 3^{-|S|}(2/3)^{m-|S|}$, so that $w(S \cup \{x\}) = w(S)/2$
+for $x \notin S$. Counting the pairs $(S, S \cup \{x\})$,
+\begin{align*}
+  \sum_S w(S)\,\frac{m - |S|}{2}\, u(S) &= \sum_S \sum_{x \notin S} w(S \cup \{x\})\, u(S) \\
+  &\le \sum_S \sum_{x \notin S} w(S \cup \{x\})\, v(S \cup \{x\}) = \sum_T w(T)\, |T|\, v(T),
+\end{align*}
+that is, $\E[\frac{m - |S|}{2} u] \le \E[|S| v]$. Write $\frac{m-|S|}{2} = \frac m3 + \frac{m - 3|S|}{6}$ and $|S| = \frac m3 - \frac{m - 3|S|}{3}$. Since
+$0 \le u, v \le 1$, we get $\frac m3 \E u \le \frac m3 \E v + \frac12 \E|m - 3|S||$, and $\E|m - 3|S|| \le (\E(m - 3|S|)^2)^{1/2} = \sqrt{2m}$. This is the
+case $i = 1$. For $i \ge 2$ let $u'(T) = \max\{u(S) : S \subseteq T,\ |S| = |T| - i + 1\}$ (and $u'(T) = 0$ if $|T| < i - 1$). Then $u$ and $u'$ satisfy
+the hypothesis with $i - 1$, and $u'(T) \le v(T \cup \{x\})$ for $x \notin T$; induction on $i$ completes the proof.
+\end{proof}
+
+For the second comparison let $M, N, r$ be integers with $0 \le M \le r \le N$, and identify $[N+M]$ with the disjoint union of a \emph{front} $[M]$ and a
+\emph{rest}, the points $M+1, \dots, M+N$, which we identify with $[N]$. For $S \subseteq [M]$ and $Z \subseteq [N]$ let
+$J(S,Z) = S \cup \{M + z : z \in Z\}$. For $a: 2^{[N+M]} \to [0,1]$ let
+\[
+  a_S(Z) = a(J(S,Z)), \qquad d_a(S) = \Av_{r - |S|}\, a_S \qquad (S \subseteq [M]),
+\]
+the mean of $a$ over the $r$-sets with trace $S$ on the front.
+
+\begin{lemma}\label{lem:AvEx}
+Let $\eta' \ge 0$ and suppose that $\bigl|\frac{r-j}{N+i} - \frac13\bigr| \le \eta'$ for all integers $1 \le i \le M$ and $0 \le j \le M$. Then
+$\Av_r a \le \E d_a + M\eta'$, where $\Av_r$ is taken over $\binom{[N+M]}{r}$ and $\E$ over $S \subseteq [M]$.
+\end{lemma}
+
+\begin{proof}
+Induction on $M$; for $M = 0$ both sides are equal. For $M \ge 1$, split at the point $1$. By Lemma~\ref{lem:slice}(a),
+$\Av_r a = p\, x + (1-p)\, y$ with $p = r/(N+M)$, $x = \Av_{r-1} a^1$ and $y = \Av_r a^0$, where $a^1, a^0$ are the link and the deletion of $a$ at
+the point $1$, functions on a ground set with front $[2,M]$ of size $M - 1$. By~\eqref{eq:Esplit}, $\E d_a = \frac13 \E d_{a^1} + \frac23 \E d_{a^0}$,
+where $d_{a^1}$ is formed with $r - 1$ in place of $r$. The hypothesis holds for $a^1$ (with $r - 1$) and for $a^0$, so by induction
+$x \le \E d_{a^1} + (M-1)\eta'$ and $y \le \E d_{a^0} + (M-1)\eta'$. Finally $|p - \frac13| \le \eta'$ (take $i = M$, $j = 0$) and $|x - y| \le 1$, so
+$px + (1-p)y \le \frac13 x + \frac23 y + \eta'$.
+\end{proof}
+
+\subsection{Blind functions on the front}
+
+Let $a: 2^{[N+M]} \to \{0,1\}$ be the indicator function of a shifted up-set, and let $N_0 \le N$. For $Z, Z' \subseteq [N]$ write $Z' \sim Z$ if
+$|Z'| = |Z|$ and $Z' \cap [N_0+1,N] = Z \cap [N_0+1,N]$, i.e.\ if $Z'$ arises from $Z$ by rearranging its points inside $[N_0]$. Define
+\[
+  \mathrm{bl}(S,Z) = \min_{Z' \sim Z} a(J(S,Z')), \qquad g(S) = \Av_{r - |S|}\, \mathrm{bl}(S, \cdot) \qquad (S \subseteq [M],\ Z \subseteq [N]).
+\]
+
+\begin{lemma}\label{lem:blind}
+\begin{enumerate}[label=(\alph*)]
+\item If $S \subseteq T \subseteq [M]$, $Y \subseteq Z \subseteq [N]$ and $|S| + |Z| = |T| + |Y|$, then $\mathrm{bl}(S,Z) \le \mathrm{bl}(T,Y)$.
+\item If moreover $|T| = |S| + N_0$, then $a(J(S,Z)) \le \mathrm{bl}(T,Y)$.
+\item For every $S$, the function $Z \mapsto \mathrm{bl}(S,Z)$ on $2^{[N]}$ is shifted and blind on $[N_0]$.
+\item $g$ is shifted increasing on $2^{[M]}$.
+\item If $S \subseteq T \subseteq [M]$ and $|T| = |S| + N_0$, then $d_a(S) \le g(T)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We use Lemma~\ref{lem:dominate}: $a(R) \le a(R')$ whenever every initial segment $[x]$ of $[N+M]$ contains at least as many points of $R'$ as of $R$.
+
+(a) Let $Y' \sim Y$. Choose $Z' \sim Z$ with $Y' \subseteq Z'$: put $Z' \cap [N_0+1, N] = Z \cap [N_0+1, N]$, and let $Z' \cap [N_0]$ be any set of size
+$|Z \cap [N_0]| \ge |Y' \cap [N_0]|$ containing $Y' \cap [N_0]$. Initial segments inside the front contain at least as many points of $J(T,Y')$ as of
+$J(S,Z')$, because $S \subseteq T$. For $x = M + z$ the difference is
+$(|T| + |Y' \cap [z]|) - (|S| + |Z' \cap [z]|) \ge |T| - |S| - |Z' \setminus Y'| = 0$. Hence $\mathrm{bl}(S,Z) \le a(J(S,Z')) \le a(J(T,Y'))$, and taking the
+minimum over $Y'$ gives (a).
+
+(b) Let $Y' \sim Y$. Again initial segments inside the front are fine. For $x = M + z$ we compare $|S| + |Z \cap [z]|$ with
+$|T| + |Y' \cap [z]| = |S| + N_0 + |Y' \cap [z]|$. If $z \le N_0$, then $|Z \cap [z]| \le N_0$. If $z > N_0$, then $|Y' \cap [z]| = |Y \cap [z]|$ and
+$|Z \cap [z]| \le |Y \cap [z]| + |Z \setminus Y| = |Y \cap [z]| + N_0$. So $a(J(S,Z)) \le a(J(T,Y'))$ for all $Y' \sim Y$.
+
+(c) Blindness holds because $\sim$ is an equivalence relation. Let $Z \subseteq [N]$, $z' \in Z$, $z \notin Z$, $z < z'$, and $W = (Z \setminus \{z'\}) \cup \{z\}$.
+For $W' \sim W$ we find $Z' \sim Z$ with $a(J(S,Z')) \le a(J(S,W'))$: if $z' \le N_0$, then $W' \sim Z$ and we take $Z' = W'$; in the other two
+cases $W'$ arises from $Z'$ by replacing a point by a smaller one, and shiftedness gives the inequality: if $z \le N_0 < z'$, then $W' \cap [N_0] \ne \emptyset$, and we take
+$Z' = (W' \setminus \{w\}) \cup \{z'\}$ for some $w \in W' \cap [N_0]$; if $N_0 < z$, then $z \in W'$ and we take $Z' = (W' \setminus \{z\}) \cup \{z'\}$.
+Hence $\mathrm{bl}(S,Z) \le \mathrm{bl}(S,W)$.
+
+(d) If $j \in S$, $i \notin S$ and $i < j$, then $J(S,Z')$ is dominated by $J((S \setminus \{j\}) \cup \{i\}, Z')$ for every $Z'$, so
+$\mathrm{bl}(S,\cdot) \le \mathrm{bl}((S \setminus\{j\}) \cup \{i\}, \cdot)$ and $g(S) \le g((S \setminus\{j\}) \cup \{i\})$. If $x \notin S$, then by (a)
+$\mathrm{bl}(S,Z) \le \mathrm{bl}(S \cup \{x\}, Y)$ whenever $Y \subseteq Z$ and $|Z| = |Y| + 1$, and Lemma~\ref{lem:slice}(c) gives
+$g(S) \le g(S \cup \{x\})$.
+
+(e) This follows from (b) and Lemma~\ref{lem:slice}(c), since $|Z| - |Y| = N_0$ for $|Z| = r - |S|$ and $|Y| = r - |T|$.
+\end{proof}
+
+\subsection{The core of the proof}
+
+\begin{proposition}\label{prop:core}
+For every $\eta > 0$ there are $\theta > 0$ and $r_1$ with the following property. Let $r \ge r_1$, $c \in \{1,2,3\}$, $n = 3r + c$, and let
+$\cU \subseteq 2^{[n]}$ be a shifted up-set with $\emptyset \notin \cU$ and $\nu(\cU) \le 2$. If $|\cU \cap \binom{[n]}{r}| \ge (\frac59 - \theta)\binom{n}{r}$,
+then $|\cU \cap \binom{[3,n]}{r}| \le \eta \binom{n-2}{r}$.
+\end{proposition}
+
+\begin{proof}
+\emph{Constants.} Let $t = \min(\frac{1}{20000}, \frac{\eta}{9})$, $\theta = t$, and $\varepsilon = t/L_0$, where $L_0$ is the Lipschitz constant of
+$\tG$ from Section~\ref{sec:sliceend}. Let $\omega < \frac13$ be the constant of Lemma~\ref{lem:sliceend}, and let $N_0 = N_1$ be given by
+Lemma~\ref{lem:sliceend} for $3\varepsilon$ in place of $\varepsilon$. Choose an integer $m \ge 1$ with $3N_0/\sqrt{2m} \le t$, and put $M = m + 2$.
+Finally choose $r_1$ so large that every $r \ge r_1$ satisfies
+\[
+  r \ge M + N_0, \qquad 4M + 3 \le 6rt/M, \qquad M + 1 \le r(1 - 3\omega).
+\]
+
+\emph{Set-up.} Let $r \ge r_1$, $n = 3r + c$ and $N = n - M$; then $N \ge 2r \ge r$. Split $[n]$ into the front $[M]$ and the rest $[M+1,n] \cong [N]$, and
+let $a = \ind_\cU$, $\mathrm{bl}$, $g$ and $d_a$ be as above. For $1 \le i \le M$ and $0 \le j \le M$,
+\[
+  \Bigl|\frac{r-j}{N+i} - \frac13\Bigr| = \frac{|M - c - i - 3j|}{3(N+i)} \le \frac{4M + 3}{6r} \le \frac{t}{M},
+\]
+so Lemma~\ref{lem:AvEx} applies with $\eta' = t/M$.
+
+\emph{Dependence.} Let $(S_1,S_2,S_3)$ be a partition of $[M]$ and $k_j = r - |S_j|$, so $k_1 + k_2 + k_3 = 3r - M = N - c$. The functions
+$f_j = \mathrm{bl}(S_j, \cdot)$ are shifted and blind on $[N_0]$ by Lemma~\ref{lem:blind}(c). They are $(k_1,k_2,k_3)$-dependent: for pairwise disjoint
+$Z_j \in \binom{[N]}{k_j}$ the sets $J(S_j, Z_j)$ are pairwise disjoint non-empty members of $2^{[n]}$, so one of them is not in $\cU$, and the
+corresponding $f_j(Z_j) = 0$ contributes $\eh(0) = -2$. Moreover $k_j \ge r - M \ge \omega N$, because $N \le 3r + 3$ and $r(1 - 3\omega) \ge M + 1 > M + 3\omega$.
+Since $N \ge N_0$, Lemma~\ref{lem:sliceend} gives
+\begin{equation}\label{eq:partition}
+  \eh(g(S_1)) + \eh(g(S_2)) + \eh(g(S_3)) \le 3\varepsilon .
+\end{equation}
+
+\emph{Lowering the potential.} Let $g^-(S) = \tG\bigl(\max(-2, \eh(g(S)) - \varepsilon)\bigr)$. Then $g^-$ is shifted increasing with values in $[0,1]$,
+and $g \le g^- + L_0\varepsilon = g^- + t$. We claim that $(g^-,g^-,g^-)$ is $\hH$-dependent. Let $S_1,S_2,S_3 \subseteq [M]$ be pairwise disjoint and
+$S_1' = [M] \setminus (S_2 \cup S_3) \supseteq S_1$. By~\eqref{eq:partition} for the partition $(S_1', S_2, S_3)$, the three numbers
+$\max(-2, \eh(g(\cdot)) - \varepsilon)$ have sum at most $0$ (if one of them is $-2$, because each is at most $1$). By (E3),
+$\hH(g^-(S_1')) + \hH(g^-(S_2)) + \hH(g^-(S_3)) \le 0$, and $g^-(S_1) \le g^-(S_1')$.
+
+\emph{The mean.} By Lemma~\ref{lem:AvEx}, Lemma~\ref{lem:blind}(e) with Lemma~\ref{lem:Exshift} (for $i = N_0$ on $2^{[M]}$), and $g \le g^- + t$,
+\[
+  \tfrac59 - t \le \Av_r a \le \E d_a + t \le \E g + \frac{3N_0}{\sqrt{2M}} + t \le \E g^- + 3t .
+\]
+So $\E g^- \ge \frac59 - 4t$ with $4t < \frac{1}{1250}$, and Corollary~\ref{cor:stab} gives $\E[g^-(X)] \le 6t$ for a $\mu$-random $X \subseteq [3,M]$.
+
+\emph{The part avoiding $\{1,2\}$.} Let $a_{00}$ be the restriction of $a$ to $2^{[3,n]}$, a function on a ground set with front $[3,M]$ of size $m$ and the
+same rest. Then $\Av_r a_{00} = |\cU \cap \binom{[3,n]}{r}| / \binom{n-2}{r}$, and $d_{a_{00}}(S) = d_a(S)$ for $S \subseteq [3,M]$. Lemma~\ref{lem:AvEx}
+(the ratios are those for $i \le m$), Lemma~\ref{lem:blind}(e) with Lemma~\ref{lem:Exshift} on $2^{[3,M]}$, and $g \le g^- + t$ give
+\[
+  \Av_r a_{00} \le \E_{X \subseteq [3,M]} d_a(X) + t \le \E_X g(X) + \frac{3N_0}{\sqrt{2m}} + t \le \E_X g^-(X) + 3t \le 9t \le \eta. \qedhere
+\]
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:U2}}
+
+Let $\theta$ and $r_1$ be given by Proposition~\ref{prop:core} for $\eta = \frac{1}{40}$, let $\delta = \min(\frac13, \frac\theta2)$, and let
+$r_0 \ge \max(625, r_1, (10/(9\delta))^2)$.
+
+\begin{proposition}\label{prop:U2shifted}
+Let $r \ge r_0$ and $n \ge 3r + 1$, and let $\cF \subseteq \binom{[n]}{r}$ be shifted with $\nu(\cF) \le 2$ and $|\cF| \ge \binom{n}{r} - \binom{n-2}{r}$.
+Then $\cF$ is the $2$-star on $\{1,2\}$.
+\end{proposition}
+
+\begin{proof}
+If $n \ge 3r + 10\sqrt r$, this is Proposition~\ref{prop:U1shifted}. Let $3r + 1 \le n < 3r + 10\sqrt r$, define $\cD$, $\cM_i$, $\varphi$, $e$ as in
+Section~\ref{sec:nearstar}, and suppose $\cD \ne \emptyset$.
+
+\emph{Many members avoid $\{1,2\}$.} By~\eqref{eq:bookkeeping}, $|\cM_1| + |\cM_2| \le |\cD|$, and by the Near-Star Lemma, $e > \frac{2}{25}$. With $N = n-2$,
+\[
+  \tfrac{2}{25} < e \le \frac{|\cD|}{\binom{N}{r-1}} = \varphi\,\frac{n - r - 1}{r} \le \frac{12}{5}\,\varphi,
+\]
+since $n - r - 1 < 2r + 10\sqrt r \le \frac{12}{5} r$ for $r \ge 625$. Hence $\varphi > \frac1{30}$.
+
+\emph{Raising the level.} Let $r' = \lfloor (n-1)/3 \rfloor \ge r$ and $c = n - 3r' \in \{1,2,3\}$, and let $\cU = \cF^\uparrow$, a shifted up-set with
+$\emptyset \notin \cU$ and $\nu(\cU) \le 2$. By local LYM (Lemma~\ref{lem:slice}(c)) applied to $\cU$ and to the up-set $\{X \subseteq [3,n] : X \in \cU\}$,
+\[
+  \frac{|\cU \cap \binom{[n]}{r'}|}{\binom{n}{r'}} \ge \frac{|\cF|}{\binom{n}{r}} \ge 1 - \frac{\binom{n-2}{r}}{\binom{n}{r}}, \qquad
+  \frac{|\cU \cap \binom{[3,n]}{r'}|}{\binom{n-2}{r'}} \ge \frac{|\cD|}{\binom{n-2}{r}} = \varphi > \frac1{30}.
+\]
+Since $10\sqrt r \le 9\delta r$, we have $n \le 3r(1 + 3\delta)$, hence $r/n \ge \frac13 - \delta$, and
+$\binom{n-2}{r}/\binom{n}{r} = \frac{(n-r)(n-r-1)}{n(n-1)} \le (\frac23 + \delta)^2 \le \frac49 + 2\delta$. So the first density is at least
+$\frac59 - 2\delta \ge \frac59 - \theta$. Since $r' \ge r \ge r_1$ and $n = 3r' + c$, Proposition~\ref{prop:core} shows that the second density is at most
+$\frac1{40}$, a contradiction. Hence $\cD = \emptyset$, and $\cF$ is the $2$-star on $\{1,2\}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:U2}]
+As in the proof of Theorem~\ref{thm:U1}, with Proposition~\ref{prop:U2shifted} in place of Proposition~\ref{prop:U1shifted}; Lemma~\ref{lem:pullback}
+applies since $n \ge 3r$.
+\end{proof}
+
+\begin{remark}
+The constants above are computable in principle: $L_0$ and $L_1$ can be taken to be explicit bounds for $|\tG'|$ and $|\tG''|$ on $[-2,1]$ (for
+instance, the sum of the absolute values of the coefficients of these polynomials in the variable $x = t + 2 \in [0,3]$, weighted by the powers of $3$),
+and then $C$, $\omega$, $N_1$, $m$, $r_1$ and $r_0$ are determined by the explicit inequalities in the proofs. Hence $r_0$ is effective, but the resulting
+value is far beyond any range where a direct verification could be attempted. Effectivity is not part of the formal statement: the formalisation obtains
+these constants by compactness and limit arguments, and \texttt{UniformEMC.U2} asserts only the existence of $r_0$.
+\end{remark}

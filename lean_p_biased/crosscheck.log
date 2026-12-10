@@ -1,4 +1,4 @@
-2026-12-09T10:14:24Z
+2026-12-10T09:47:49Z
 Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
 mathlib manifest rev: 31ce06eaadf4a200c0e1407c5f10953cf606b8f8
 b540486b47d061880c6b13dc8c94b7a1f71c0fef4477371845ce6b1e7f908aeb  BiasedMeasure.lean
@@ -8,10 +8,11 @@ c6b4f45ce6a44fb01ce5f17d14ba1ef89b6344ba3d13918c2ed8a025c71222a2  Shifting.lean
 cd0ca41789b82a51ec157e6604c31ff867ba3d1c425d2acc4d9a4e83f2e358ec  Potential.lean
 835aeaed06c7f9e7b0709c7fa12c3e2b72bf85954cb5ce7128d96f1d6929f31a  SmallStep.lean
 9aa7a0f9d841bb214290125b9f9a5b0b79b3122d2954edb83d3329a555aed8b5  TableStep.lean
-08c0c3a487183e96521a896e0266e314bf73f2c08c46497d29edb4562b6a0127  Induction.lean
+1fbf26e2d4defabbe8df16257adf6ff53f1b5d51eb5f63497932ab9ae4948d2b  Induction.lean
 ad51ced8c08384ad2be9def152e9c3bdf9ae48e6143157f59759b180eead0425  Main.lean
 22028e4991ca1ab14038a9a60f98843e9dc07a7be7c0787b5c3dd532d9f57a65  Corollaries.lean
-export sha256: 0390bbf387b85f7fb26ca839b70032ef664c8420cc7b00b87a2d13276c6437bd
+a1fe04234e6bcaa8fb3b12821b01e1c8806d939de76bb5c29731a150b2be2482  Remarks.lean
+export sha256: e512e78781d1f716edda498fb597b59ec9955776a8f316ecfb28d26da751831e
 --- nanoda output ---
 theorem FullEMC.emc_p_le_third (m : Nat) (A : Finset (Finset (Fin m)))
   (a._@._internal._hyg.0 : Not (Membership.mem A EmptyCollection.emptyCollection))
@@ -124,11 +125,18 @@ def FullEMC.IsFracMatching.{u_1} :
     LE.le (Finset.sum (Finset.filter (fun (S : Finset ι) => Membership.mem S i) A) (fun (S : Finset ι) => y S))
       (OfNat.ofNat 1))
 
+theorem FullEMC.csoka_near_diagonal :
+  LT.lt
+    (HSub.hSub (OfNat.ofNat 1)
+      (HPow.hPow (HSub.hSub (OfNat.ofNat 1) (OfScientific.ofScientific 38 Bool.true 2)) (OfNat.ofNat 2)))
+    (FullEMC.piP (OfScientific.ofScientific 38 Bool.true 2) (OfScientific.ofScientific 4 Bool.true 1)) :=
+  _
+
 axiom propext {a b : Prop} : Iff a b → Eq a b
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
 
 axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
 
-Checked 35170 declarations with no errors
+Checked 35296 declarations with no errors
 exit code: 0

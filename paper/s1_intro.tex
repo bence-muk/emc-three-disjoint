@@ -1,0 +1,161 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}
+
+For a family $\cF$ of sets, the \emph{matching number} $\nu(\cF)$ is the largest number of pairwise disjoint members of $\cF$. In 1965
+Erd\H{o}s~\cite{Erdos1965} asked for the largest size of a family $\cF \subseteq \binom{[n]}{r}$ with $\nu(\cF) \le s$, and conjectured that for
+$n \ge (s+1)r$
+\begin{equation}\label{eq:EMC}
+  |\cF| \le \max\left\{ \binom{(s+1)r-1}{r},\; \binom{n}{r} - \binom{n-s}{r} \right\}.
+\end{equation}
+Both bounds are attained: by all $r$-subsets of a fixed $((s+1)r-1)$-set, and by the \emph{$s$-star}, the family of all $r$-sets meeting a fixed $s$-set.
+This is the \emph{Erd\H{o}s Matching Conjecture}. For $s = 1$ it is the Erd\H{o}s--Ko--Rado theorem~\cite{EKR1961}. Erd\H{o}s~\cite{Erdos1965} proved
+\eqref{eq:EMC} for $n \ge n_0(r,s)$, and the range was improved to $n \ge 2r^3 s$ by Bollob\'as, Daykin and Erd\H{o}s~\cite{BDE1976}, to $n \ge 3r^2 s$ by
+Huang, Loh and Sudakov~\cite{HLS2012}, and to $n \ge (2s+1)r - s$ by Frankl~\cite{Frankl2013}. Frankl and Kupavskii~\cite{FK2022} proved it for
+$n \ge \frac53 sr - \frac23 s$ when $s$ is sufficiently large. Recent preprints prove~\eqref{eq:EMC} for $n \ge (r+1)s$ when $s \ge s_0(r)$~\cite{CLZ2026},
+and for every fixed $r \ge 3$, all sufficiently large $s$ and all $n \ge (s+1)r$~\cite{CSW2026}; see also~\cite{KS2026} for a complementary regime.
+These results require $s$ to be large and do not apply to $s = 2$. For $r \le 3$ the conjecture is known for all $n$: the case $r=2$ is due to Erd\H{o}s and
+Gallai~\cite{EG1959} and the case $r=3$ to Frankl~\cite{Frankl2017}.
+
+The first open case beyond the Erd\H{o}s--Ko--Rado theorem is $s = 2$: families with no three pairwise disjoint members. Here Kleitman~\cite{Kleitman1968}
+proved \eqref{eq:EMC} for $n = 3r$, where the first term of the maximum is the larger one. For $n \ge 3r+1$ and $r \ge 2$ the second term is the larger one,
+and the conjecture asserts that
+\begin{equation}\label{eq:EMC2}
+  \nu(\cF) \le 2 \implies |\cF| \le \binom{n}{r} - \binom{n-2}{r} \qquad (\cF \subseteq \tbinom{[n]}{r},\ n \ge 3r+1).
+\end{equation}
+For general $r$, the best range known so far was Frankl's $n \ge 5r - 2$. Recently, \eqref{eq:EMC2} was verified for $r \in \{4,5,6\}$ and all $n$ with the
+help of a computer~\cite{BenceMuk2026r456}.
+
+\subsection{Main results}
+
+A \emph{$2$-star} in $\binom{[n]}{r}$ is a family $\{S \in \binom{[n]}{r} : S \cap \{u,v\} \ne \emptyset\}$ with $u \ne v$; it has
+$\binom{n}{r} - \binom{n-2}{r}$ members and no three pairwise disjoint ones.
+
+\begin{theorem}\label{thm:U1}
+Let $r \ge 1$ and $n \ge 3r + 10\sqrt{r}$. Every family $\cF \subseteq \binom{[n]}{r}$ with $\nu(\cF) \le 2$ satisfies
+$|\cF| \le \binom{n}{r} - \binom{n-2}{r}$. For $r \ge 2$, equality holds if and only if $\cF$ is a $2$-star.
+\end{theorem}
+
+For $r = 1$ the equality statement holds trivially: a family of singletons with $\nu(\cF) \le 2$ has at most two members, and two singletons form a
+$2$-star.
+
+\begin{theorem}\label{thm:U2}
+There is an integer $r_0$ such that for all $r \ge r_0$ and $n \ge 3r+1$, every family $\cF \subseteq \binom{[n]}{r}$ with $\nu(\cF) \le 2$ satisfies
+$|\cF| \le \binom{n}{r} - \binom{n-2}{r}$, with equality if and only if $\cF$ is a $2$-star.
+\end{theorem}
+
+The constants in the proof of Theorem~\ref{thm:U2} are computable in principle, so $r_0$ is effective (see the remark at the end of
+Section~\ref{sec:U2}); but its value is astronomically large, and we make no attempt to compute it. For $n \le 3r-1$ the condition $\nu(\cF) \le 2$ is void, and for $n = 3r$ Kleitman's theorem applies. Hence:
+
+\begin{corollary}\label{cor:EMC2}
+The Erd\H{o}s Matching Conjecture holds for $s = 2$ and all $r \ge r_0$, for every $n$.
+\end{corollary}
+
+The range $n \ge 3r+1$ in Theorem~\ref{thm:U2} is best possible, since for $n = 3r$ and $r \ge 2$ the family $\binom{[3r-1]}{r}$ is larger than the $2$-star.
+
+Theorems~\ref{thm:U1} and~\ref{thm:U2} are proved by way of the $p$-biased version of the problem. For $0 < p < 1$ let $\mu_p$ be the product measure on
+$2^{[m]}$, $\mu_p(\cA) = \sum_{S \in \cA} p^{|S|}(1-p)^{m-|S|}$. A $2$-star in $2^{[m]}$ is a family $\{S \subseteq [m] : S \cap \{u,v\} \ne \emptyset\}$
+with $u \ne v$; its measure is $1 - (1-p)^2$.
+
+\begin{theorem}\label{thm:M}
+Let $\cA \subseteq 2^{[m]}$ be a family of non-empty sets with $\nu(\cA) \le 2$, and let $0 < p \le 1/3$. Then
+\[
+  \mu_p(\cA) \le 1 - (1-p)^2,
+\]
+with equality if and only if $\cA$ is a $2$-star.
+\end{theorem}
+
+The range of $p$ is best possible: for $p > 1/3$ the family $\{S \subseteq [m] : |S| > m/3\}$ has no three pairwise disjoint members, and its measure tends
+to $1$ as $m \to \infty$. By a standard limiting argument, Frankl's theorem implies the inequality of Theorem~\ref{thm:M} for $p < 1/5$; see~\cite{FMP2023}.
+
+Theorem~\ref{thm:M} has two immediate consequences. Cs\'oka~\cite{Csoka2015} considered the following question: a gambler distributes a unit budget over
+independent bets, each won with probability $p$; how large can the probability be that the total winnings reach $t$? Let
+\[
+  \pi(p,t) := \sup\Bigl\{ \Prob\Bigl(\sum_{i=1}^n c_i \xi_i \ge t\Bigr) : n \ge 1,\ c_i \ge 0,\ \sum_{i=1}^n c_i = 1 \Bigr\},
+\]
+where $\xi_1, \xi_2, \dots$ are independent Bernoulli$(p)$ variables. Fokkink, Meester and Pelekis~\cite{FMP2023} determined $\pi(p,1/2)$ for all
+$p \le 1/2$ and, using Frankl's theorem, $\pi(p,t)$ for $1/3 < t \le 1/2$ and $p < 1/5$.
+
+\begin{corollary}\label{cor:csoka}
+For $0 < p \le 1/3$ and $1/3 < t \le 1/2$ we have $\pi(p,t) = 1-(1-p)^2$. For a finite stake vector the supremum is attained if and only if at least two
+stakes are at least $t$. The upper bound also holds for countably many stakes $c_i \ge 0$ with $\sum_i c_i = 1$.
+\end{corollary}
+
+\begin{proof}
+Let $c_1,\dots,c_n \ge 0$ with $\sum c_i = 1$, and put $\cA = \{S \subseteq [n] : \sum_{i \in S} c_i \ge t\}$. Since $t > 1/3$, $\cA$ has no three pairwise
+disjoint members, and $\emptyset \notin \cA$. Theorem~\ref{thm:M} gives $\Prob(\sum c_i\xi_i \ge t) = \mu_p(\cA) \le 1 - (1-p)^2$. Equality holds if and only
+if $\cA$ is a $2$-star $\{S : S \cap \{u,v\} \ne \emptyset\}$; then $\{u\}, \{v\} \in \cA$, that is, $c_u, c_v \ge t$. Conversely, if $c_u, c_v \ge t$ for
+some $u \ne v$, then $\cA$ contains the $2$-star on $\{u,v\}$, and equality follows from the upper bound. Since $t \le 1/2$, the vector
+$(\frac12, \frac12)$ attains the bound. For countably many stakes, choose $N$ with $\sum_{i > N} c_i < t - \frac13$. If $\sum_i c_i \xi_i \ge t$ then
+$\sum_{i \le N} c_i \xi_i > \frac13 \ge \frac13 \sum_{i \le N} c_i$. The family $\{S \subseteq [N] : \sum_{i \in S} c_i > \frac13 \sum_{i \le N} c_i\}$
+does not contain $\emptyset$ and has no three pairwise disjoint members, so by Theorem~\ref{thm:M} the last event has probability at most $1-(1-p)^2$.
+\end{proof}
+
+\begin{corollary}\label{cor:frac}
+Let $\cA \subseteq 2^{[m]}$ have fractional matching number $\nu^*(\cA) < 3$, and let $0 < p \le 1/3$. Then $\mu_p(\cA) \le 1 - (1-p)^2$.
+\end{corollary}
+
+\begin{proof}
+A family containing $\emptyset$ has unbounded fractional matching number, and $\nu(\cA) \le \nu^*(\cA) < 3$. Apply Theorem~\ref{thm:M}.
+\end{proof}
+
+\subsection{The method}
+
+Shifting (Section~\ref{sec:prelim}) reduces all three theorems to families that are \emph{shifted}: replacing an element of a member by a smaller element
+gives again a member. For the $p$-biased problem we may also assume that the family is an up-set. We work with $p = 1/3$ and write $\mu = \mu_{1/3}$; the
+case $p < 1/3$ follows from the case $p = 1/3$ by the Bollob\'as--Thomason inequality.
+
+\emph{The potential method.} Let $\cA \subseteq 2^{[m]}$ be an up-set with $\emptyset \notin \cA$ and $\nu(\cA) \le 2$, and split it at the point $1$ into its link
+$\cA^1 = \{X \subseteq [2,m] : X \cup \{1\} \in \cA\}$ and its deletion $\cA^0 = \{X \subseteq [2,m] : X \in \cA\}$. The triple $(\cA,\cA,\cA)$ has no
+pairwise disjoint members; neither have the triples $(\cA^0,\cA^0,\cA^0)$ and $(\cA^1,\cA^0,\cA^0)$. This suggests an induction on $m$ for triples of
+families without pairwise disjoint members, controlled by a potential: a strictly increasing function $H: [0,1] \to [-2,1]$ with $H(0) = -2$ and $H(1) = 1$ such that
+$H(\mu(\cL_1)) + H(\mu(\cL_2)) + H(\mu(\cL_3)) \le 0$ for all such triples. If such an $H$ exists with $H(5/9) = 0$, then $\mu(\cA) \le 5/9$. However, in our
+numerical experiments no function of the measure alone satisfied the closure condition that such an induction requires; the obstruction comes from
+fictitious splitting patterns that are small near the root and star-like at the leaves.
+
+Shiftedness excludes these patterns. For a shifted up-set, splitting $\cA^1$ and $\cA^0$ at the point $2$ gives four families with
+\[
+  \cA^{11} \supseteq \cA^{10} \supseteq \cA^{01} \supseteq \cA^{00},
+\]
+where the middle inclusion is the shiftedness. In particular the influence $\mu(\cA^1) - \mu(\cA^0)$ of the first coordinate cannot increase on average
+along the splitting. Accordingly we describe a family by its \emph{state} $(a,b) = (\mu(\cA^1), \mu(\cA^0))$ rather than by its measure $(a+2b)/3$, and
+use a potential $\Psi(a,b) = H(Y(a,b))$, where $Y$ is the minimum of three affine functions and $H$ is the inverse of an explicit polynomial $G$ of
+degree~$8$. The single numerical condition that makes the induction work is the closure inequality~(K) of Section~\ref{sec:potential}. It yields
+$\mu(\cA) \le G(0) = 5/9$, and hence Theorem~\ref{thm:M}. The same induction works for functions $g: 2^{[m]} \to [0,1]$ in place of indicator
+functions; this is essential for the uniform results.
+
+\emph{The uniform problem.} Let $\cF \subseteq \binom{[n]}{r}$ be shifted with $\nu(\cF) \le 2$ and $|\cF| \ge \binom{n}{r} - \binom{n-2}{r}$, and let
+$\cD$ be the set of members of $\cF$ that avoid the points $1$ and $2$. If $\cD = \emptyset$, then $\cF$ is the $2$-star on $\{1,2\}$; we show that
+$\cD \ne \emptyset$ is impossible. A second potential $(\hG,\hY)$, with $\hG(0) < 5/9$, gives a stability theorem (Proposition~\ref{prop:stab}): a
+shifted increasing function $g$ whose triple $(g,g,g)$ is dependent in the sense of the potential, and whose mean is close to $5/9$, is close to the
+$2$-star. The Near-Star Lemma (Lemma~\ref{lem:nearstar}) shows that a family close to the $2$-star with $\cD \ne \emptyset$ is smaller than the $2$-star;
+its proof bounds the variance of an averaging operator on the Johnson scheme by its second singular value, which is about $1/4$ near $n = 3r$, together
+with a level-one inequality on the slice. When $n \ge 3r + 10\sqrt{r}$, the up-closure of $\cF$ has $\mu$-measure at least $5/9 - 1/1250$ by the
+Kruskal--Katona theorem, and Theorem~\ref{thm:U1} follows. Close to $n = 3r$ the up-closure loses too much. Here we split the ground set into a short
+front and a long remainder and prove a \emph{Slice End Lemma} (Lemma~\ref{lem:sliceend}), a version of the potential method for functions on slices
+$\binom{[N]}{k}$ which removes the \emph{last} point at each step. This is where $n \ge 3r+1$ enters: three disjoint $r$-sets leave at least one point
+uncovered. The lemma turns the uniform family into a function on the subsets of the front to which the stability theorem applies, and
+Theorem~\ref{thm:U2} follows.
+
+\subsection{Computer assistance}
+
+The proofs depend on finitely many explicit inequalities: polynomial inequalities in one or two variables on explicit intervals, rectangles and
+triangles; linear inequalities between the planes of the potentials; and finitely many inequalities between integers (sums of table entries and binomial
+tails). Each polynomial inequality is verified by writing the polynomial in the Bernstein basis of the domain and checking that all coefficients are
+non-negative, in exact integer arithmetic. The statements are collected as Facts in Sections~\ref{sec:potential}--\ref{sec:stability} and~\ref{sec:sliceend}, and the data in
+Appendix~\ref{app:data}. In addition, Lemmas~\ref{lem:onestep} and~\ref{lem:rootbounds} rest on linear inequalities between planes, the proof of
+Proposition~\ref{prop:E} on further polynomial and integer inequalities given by a certificate, and the proof of Lemma~\ref{lem:tails} on an integer
+computation. All of these verifications have been carried out in the Lean~4 proof assistant~\cite{Lean4}, the large ones inside its kernel. Beyond this, Theorems~\ref{thm:U1}, \ref{thm:U2} and~\ref{thm:M}, Corollaries~\ref{cor:EMC2}, \ref{cor:csoka} and~\ref{cor:frac}, all
+lemmas on which their proofs rely, the remark after the Slice End Lemma, and the reduction and the counterexample in Section~\ref{sec:remarks} have
+been formalised in Lean~4 with Mathlib~\cite{mathlib}, from the definitions and following the structure of the arguments of this paper; see
+Appendix~\ref{app:lean}. Not formalised are the effectivity of $r_0$ and a few side remarks: the optimality of the ranges of $p$ and $n$ (of which
+only the comparison of binomial coefficients is formalised), the remark at the end of Section~\ref{sec:nearstar}, the extension of the potential
+lemma to $s \ge 3$, and the remarks on earlier results. The paper itself is meant to be read without reference to the
+formalisation.
+
+\subsection{Organisation}
+
+Section~\ref{sec:prelim} collects preliminaries. Section~\ref{sec:potential} sets up the potential method, and Section~\ref{sec:closure} proves the closure
+inequality for the two potentials. Section~\ref{sec:thmM} proves Theorem~\ref{thm:M}. Sections~\ref{sec:stability}--\ref{sec:U1} prove the stability
+theorem, the Near-Star Lemma and Theorem~\ref{thm:U1}. Section~\ref{sec:sliceend} proves the Slice End Lemma and Section~\ref{sec:U2} Theorem~\ref{thm:U2}.
+Section~\ref{sec:remarks} contains concluding remarks.

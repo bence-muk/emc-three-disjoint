@@ -1,0 +1,243 @@
+\section{Proof of the closure property}\label{sec:closure}
+
+In this section we prove Theorem~\ref{thm:K}. The argument is the same for both potentials; only the numerical data differ. We write it for $(G,Y)$
+and indicate the data for $(\hG,\hY)$ in brackets.
+
+\subsection{Reduction to one slot}
+
+Let $1 \ge a_j^1 \ge b_j^1 \ge a_j^0 \ge b_j^0 \ge 0$ ($j = 1,2,3$) satisfy~\eqref{eq:Khyp}. Put
+\[
+  s_j = \Psi(a_j^0, b_j^0), \qquad r = -(s_1 + s_2 + s_3) \ge 0, \qquad u_j = \min(1, s_j + r).
+\]
+Since $\Psi \le 1$ and $\Psi(a_j^1, b_j^1) \le -\sum_{i \ne j} s_i = s_j + r$, we have $\Psi(a_j^1,b_j^1) \le u_j$; in terms of $Y$,
+\begin{equation}\label{eq:slotdata}
+  Y(a_j^1, b_j^1) \le G(u_j), \qquad Y(a_j^0, b_j^0) = G(s_j), \qquad -2 \le s_j \le u_j \le 1.
+\end{equation}
+Let $y_j = Y\bigl((a_j^1 + 2b_j^1)/3, (a_j^0 + 2b_j^0)/3\bigr)$ be the value of $Y$ at the $j$-th parent. To prove~\eqref{eq:Kconc} it suffices to find
+$t_1, t_2, t_3 \in [-2,1]$ with
+\begin{equation}\label{eq:goal}
+  y_j \le G(t_j) \quad (j = 1,2,3) \qquad\text{and}\qquad t_1 + t_2 + t_3 \le 0,
+\end{equation}
+because then $\Psi(\text{parent}_j) = H(y_j) \le t_j$. Each $y_j$ depends only on the $j$-th chain, and the three chains are coupled only through $r$. We
+first bound $y_j$ in terms of $u_j$ and $s_j$.
+
+\emph{Kinds.} For $(a,b) \in \Dom$ let $\kappa(a,b) \in \{0,1,2\}$ be an index with $Y(a,b) = Y_{\kappa}(a,b) \le Y_0(a,b)$ (take $\kappa = 0$ if
+$Y = Y_0$). The \emph{kind} of a chain $1 \ge a^1 \ge b^1 \ge a^0 \ge b^0 \ge 0$ is the pair $(\kappa(a^1,b^1), \kappa(a^0,b^0))$.
+
+\begin{lemma}[One-step bounds]\label{lem:onestep}
+Let $1 \ge a^1 \ge b^1 \ge a^0 \ge b^0 \ge 0$, let $u_1, u_0 \in [-2,1]$ with $Y(a^1,b^1) \le G(u_1)$ and $Y(a^0,b^0) \le G(u_0)$, and let
+$y = Y((a^1+2b^1)/3, (a^0+2b^0)/3)$. Then the kind of the chain is one of
+\[
+  \kappa_0 = (0,0),\quad \kappa_1 = (0,1),\quad \kappa_2 = (0,2),\quad \kappa_3 = (1,0),\quad \kappa_4 = (2,0),
+\]
+and
+\begin{equation}\label{eq:bound}
+  y \le \alpha\, G(u_1) + \beta\, G(u_0) + \gamma
+\end{equation}
+for every triple $(\alpha,\beta,\gamma)$ in the list $\cB_i$ of the kind $\kappa_i$ given in Table~\ref{tab:bounds} [Table~\ref{tab:hbounds}].
+\end{lemma}
+
+\begin{proof}
+Let $(\kappa^1, \kappa^0)$ be the kind. At a state $(a,b) \in \Dom$ the condition $Y_1 \le Y_0$ reads
+$(1.1333 - \frac23)\, b + (G(-\frac12) - 0.2437) \le (\frac13 - 0.2437)\, a$; as $G(-\frac12) - 0.2437 > 0.0432$ and $\frac13 - 0.2437 < 0.0897$, it
+forces $a > 0.48$ (put $b \ge 0$) and $b < 0.11$ (put $a \le 1$). Similarly $Y_2 \le Y_0$ reads $(0.9543 - \frac23)\, b + 0.00532 \le
+(\frac13 - 0.3135)\, a$, and as $\frac13 - 0.3135 < 0.0199$ it forces $a > 0.26$ and $b < 0.07$. [For $\hY$ the same computation applies:
+$\hY_1 \le \hY_0$ reads $(1.1436 - \frac23 - w)\, b + 0.0349 \le (\frac13 - w - 0.247)\, a$, which forces $b < 0.09$ and $a > 0.45$; and
+$\hY_2 \le \hY_0$ reads $(0.951 - \frac23 - w)\, b + 0.003 \le (\frac13 - w - 0.31)\, a$, which forces $b < 0.04$ and $a > 0.22$.] If both $\kappa^1$ and $\kappa^0$ were non-zero, then $a^0 > 0.22 > b^1$, contradicting the chain. So the kind is one of the five
+listed.
+
+Each entry of Table~\ref{tab:bounds} is a quadruple $(i, \alpha, \beta, \gamma)$ with $\alpha, \beta \ge 0$, and it asserts that
+\begin{equation}\label{eq:affine}
+  Y_i\Bigl(\frac{a^1+2b^1}{3}, \frac{a^0+2b^0}{3}\Bigr) \le \alpha\, Y_{\kappa^1}(a^1,b^1) + \beta\, Y_{\kappa^0}(a^0,b^0) + \gamma
+\end{equation}
+for all $(a^1, b^1, a^0, b^0)$ in the polytope $P$ defined by the chain inequalities together with $Y_{\kappa^1}(a^1,b^1) \le Y_0(a^1,b^1)$ (if
+$\kappa^1 \ne 0$) and $Y_{\kappa^0}(a^0,b^0) \le Y_0(a^0,b^0)$ (if $\kappa^0 \ne 0$). Given~\eqref{eq:affine}, the bound~\eqref{eq:bound} follows from
+$y \le Y_i(\text{parent})$, $Y_{\kappa^1}(a^1,b^1) = Y(a^1,b^1) \le G(u_1)$, $Y_{\kappa^0}(a^0,b^0) = Y(a^0,b^0) \le G(u_0)$ and
+$\alpha, \beta \ge 0$. Both sides of~\eqref{eq:affine} are affine functions of $(a^1,b^1,a^0,b^0)$, so it suffices to verify~\eqref{eq:affine} at the
+vertices of $P$. For each of the five kinds, $P$ is a $4$-simplex with five explicit rational vertices; for $\kappa_0$ they are $0$, $e_1$, $e_1+e_2$,
+$e_1+e_2+e_3$, $e_1+e_2+e_3+e_4$. The verification is a finite computation in rational arithmetic.
+\end{proof}
+
+For the plain kind $\kappa_0$ the bounds are transparent. For $(G,Y)$, both children satisfy $Y = Y_0$, i.e. their measures are at most $G(u_1)$ and
+$G(u_0)$, and we get, for example, $y \le Y_0(\text{parent}) \le \frac13 G(u_1) + \frac23 G(u_0)$.
+For $(\hG,\hY)$ the influence term causes no loss either: the influence of the parent satisfies
+\[
+  \frac{a^1 + 2b^1}{3} - \frac{a^0 + 2b^0}{3} = \frac{(a^1 - b^1) + 2(a^0 - b^0)}{3} + (b^1 - a^0) \ge \frac{(a^1 - b^1) + 2(a^0 - b^0)}{3},
+\]
+so $\hY_0(\text{parent}) \le \frac13 \hY_0(a^1,b^1) + \frac23 \hY_0(a^0,b^0)$. Here again only the inequality $b^1 \ge a^0$ is used.
+
+We say that a real $y$ \emph{satisfies the slot condition} for $(u_1,u_0)$, and write $y \in \mathrm{Slot}(u_1,u_0)$, if \eqref{eq:bound} holds for all
+$(\alpha,\beta,\gamma)$ of at least one of the five lists $\cB_0, \dots, \cB_4$. By Lemma~\ref{lem:onestep} and~\eqref{eq:slotdata},
+\begin{equation}\label{eq:yslot}
+  y_j \in \mathrm{Slot}(u_j, s_j) \qquad (j = 1,2,3).
+\end{equation}
+The rest of the proof uses only~\eqref{eq:yslot} and $s_1 + s_2 + s_3 = -r$. We distinguish small steps $r \le 1/2$ and large steps $r > 1/2$.
+
+\subsection{Small steps}
+
+The first list $\cB_0$ contains the triple $(\frac13, \frac23, 0)$; this is the bound for plain children. The next lemma shows that for small steps the
+special kinds are not better than plain children.
+
+\begin{fact}\label{fact:seg}
+For each $i \in \{1,2,3,4\}$, the triple $(\alpha_i, \beta_i, \gamma_i) \in \cB_i$ marked in Table~\ref{tab:bounds} [Table~\ref{tab:hbounds}] satisfies
+$\alpha_i \ge \frac13$ and
+\[
+  \bigl(\tfrac13 - \alpha_i\bigr)\, G\bigl(\min(1, u + \tfrac12)\bigr) + \bigl(\tfrac23 - \beta_i\bigr)\, G(u) - \gamma_i \ge 0 \qquad (-2 \le u \le 1).
+\]
+\end{fact}
+
+\begin{lemma}\label{lem:slotsmall}
+Let $-2 \le u_0 \le u_1 \le 1$ with $u_1 \le u_0 + \frac12$. If $y \in \mathrm{Slot}(u_1,u_0)$, then $3y \le G(u_1) + 2G(u_0)$.
+\end{lemma}
+
+\begin{proof}
+If $y$ satisfies the bounds of $\cB_0$, this is the bound $(\frac13,\frac23,0)$. Otherwise $y$ satisfies the marked bound of some $\cB_i$, $i \ge 1$, and
+since $\alpha_i \ge \frac13$ and $u_1 \le \min(1, u_0 + \frac12)$,
+\[
+  y \le \tfrac13 G(u_1) + \tfrac23 G(u_0) + \Bigl[(\alpha_i - \tfrac13) G\bigl(\min(1,u_0 + \tfrac12)\bigr) + (\beta_i - \tfrac23) G(u_0) + \gamma_i\Bigr],
+\]
+and the bracket is non-positive by Fact~\ref{fact:seg}.
+\end{proof}
+
+For $0 \le r \le \frac12$ let $\lambda(r) = 1 - k(r)\, r^2$, where $k(r) = \frac{77}{400}$ for $r \le \frac14$ and $k(r) = \frac{19}{100}$ for $r > \frac14$
+[for $\hG$: $k(r) = 0.1961$ and $0.1937$].
+
+\begin{fact}\label{fact:small}
+For $0 \le r \le \frac12$ and $-2 \le s \le 1 - r$,
+\[
+  G(s + r) + 2G(s) \le 3\, G\bigl(\lambda(r)\,(s + r/3)\bigr).
+\]
+\end{fact}
+
+For $r = 0$ both sides agree, and the content of Fact~\ref{fact:small} is the second-order behaviour in $r$: the first-order terms cancel because the
+weights $\frac13, \frac23$ match the slopes $1, 0$ of $s+r$ and $s$ with respect to $r$, and the factor $\lambda(r) < 1$ is paid for by the curvature of
+$G$.
+
+\begin{lemma}\label{lem:lammono}
+For $0 \le s \le 1$, the function $r \mapsto \lambda(r)(s + r/3)$ is increasing on $[0, \frac12]$.
+\end{lemma}
+
+\begin{proof}
+On each of the intervals $[0,\frac14]$ and $(\frac14, \frac12]$ the derivative is
+$\frac13 (1 - k r^2) - 2kr(s + \frac r3) \ge \frac13(1 - \frac{0.2}{4}) - 0.2\,(1 + \frac16) > 0$, and at $r = \frac14$ the function jumps upwards
+because $k$ decreases.
+\end{proof}
+
+\begin{proposition}\label{prop:small}
+If $r \le \frac12$, then $t_j = \min\bigl(1, \lambda(r)(s_j + r/3)\bigr)$ satisfies~\eqref{eq:goal}.
+\end{proposition}
+
+\begin{proof}
+First $t_1 + t_2 + t_3 \le \lambda(r)(s_1 + s_2 + s_3 + r) = 0$. Next $t_j \ge -2$, because $0 < \lambda(r) \le 1$ and $s_j + r/3 \ge -2$. Fix $j$. If
+$t_j = 1$, then $y_j \le 1 = G(t_j)$. Otherwise $t_j = \lambda(r)(s_j + r/3) < 1$. Since $s_j \le u_j \le \min(1, s_j + \frac12)$,
+Lemma~\ref{lem:slotsmall} and~\eqref{eq:yslot} give $3y_j \le G(u_j) + 2G(s_j)$. If $s_j + r \le 1$, then $u_j = s_j + r$ and Fact~\ref{fact:small} gives
+$y_j \le G(t_j)$. If $s_j + r > 1$, put $r' = 1 - s_j \in [0, r)$; then $s_j \ge \frac12$ and $u_j = 1 = s_j + r'$. By Lemma~\ref{lem:lammono},
+$\lambda(r')(s_j + r'/3) \le t_j < 1$, so Fact~\ref{fact:small} for $r'$ and the monotonicity of $G$ on $[-2,1]$ give
+$3y_j \le 3G(\lambda(r')(s_j + r'/3)) \le 3G(t_j)$.
+\end{proof}
+
+\subsection{Large steps}
+
+For large steps we use a table. In the coordinates
+\[
+  X = 8(s+2) \in [0,24], \qquad U = 8(u + 2),
+\]
+the certificate consists of integers $T_{a,k} \in [0, 3 \cdot 2^{18}]$ for integers $0 \le a \le 24$ and $\min(a+4, 24) \le k \le 24$; they are
+listed in Appendix~\ref{app:data}. We extend them by $T_{a,k} = T_{a,24}$ for $k > 24$. Let $\mathcal{T}$ be the triangulation of the region
+$\{(X,U) : 0 \le X \le 24,\ U \ge X + 4\}$ into the triangles
+\[
+  \{(a,k), (a,k+1), (a+1,k+1)\} \ \ (k \ge a+4) \qquad\text{and}\qquad \{(a,k), (a+1,k), (a+1,k+1)\} \ \ (k \ge a+5),
+\]
+and let $\Phi(X,U)$ be the piecewise linear interpolation of $T$ on $\mathcal{T}$. Note that every point with $U - X > 4$ and $0 \le X \le 24$ lies in
+$\mathcal{T}$, and that for $U \ge 24$ the value $\Phi(X,U)$ is the linear interpolation in $X$ of $T_{a,24}$ and $T_{a+1,24}$, $a \le X \le a+1$. Define
+\[
+  \varphi_T(s,u) = 2^{-18}\, \Phi\bigl(8(s+2), 8(u+2)\bigr) - 2 \in [-2,1].
+\]
+
+\begin{fact}\label{fact:cells}
+Let $(s,u)$ with $-2 \le s \le 1$ and $u > s + \frac12$, and let $\bar u = \min(1,u)$. If $y \in \mathrm{Slot}(\bar u, s)$, then
+$y \le G(\varphi_T(s,u))$.
+\end{fact}
+
+\begin{fact}\label{fact:sums}
+\begin{enumerate}[label=(\roman*)]
+\item For all integers $0 \le a,b,c \le 24$ with $a + b + c \le 44$:
+$T_{a,48-b-c} + T_{b,48-a-c} + T_{c,48-a-b} \le 6 \cdot 2^{18}$.
+\item For all integers $0 \le a,b,c \le 23$ with $a+b+c \le 42$:
+$\sum_{(x,y,z)} \bigl(T_{x,47-y-z} + T_{x+1,47-y-z}\bigr) \le 12 \cdot 2^{18}$, where $(x,y,z)$ runs over the three cyclic rotations of $(a,b,c)$.
+\end{enumerate}
+\end{fact}
+
+Fact~\ref{fact:cells} is a statement about each triangle of $\mathcal{T}$ (and, for $U \ge 24$, about the segments from $(a,24)$ to $(a+1,24)$). On a
+triangle $\Delta$, the functions $s$, $\bar u$ and $\varphi_T$ are affine, and $y \in \mathrm{Slot}(\bar u,s)$ means that one of the five lists is satisfied.
+For each triangle and each of the five lists the certificate names one bound $(\alpha,\beta,\gamma)$ of the list, or a subdivision of $\Delta$ into two or
+three triangles with one bound for each, such that
+\begin{equation}\label{eq:cellpoly}
+  G(\varphi_T) - \alpha\, G(\bar u) - \beta\, G(s) - \gamma \ge 0
+\end{equation}
+on the triangle. This is a polynomial inequality of degree $8$ in barycentric coordinates.
+
+\begin{proposition}\label{prop:large}
+If $r > \frac12$, then $t_j = \varphi_T(s_j, s_j + r)$ satisfies~\eqref{eq:goal}.
+\end{proposition}
+
+\begin{proof}
+Since $u_j = \min(1, s_j + r)$ and $s_j + r > s_j + \frac12$, Fact~\ref{fact:cells} and~\eqref{eq:yslot} give $y_j \le G(t_j)$. It remains to show
+$\sum_j \varphi_T(s_j, s_j + r) \le 0$. Put $X_j = 8(s_j + 2) \in [0,24]$. Then $8(s_j + r + 2) = 48 - X_k - X_l$ for $\{j,k,l\} = \{1,2,3\}$, and the
+condition $r > \frac12$ reads $X_1 + X_2 + X_3 < 44$. Thus we must show that
+\[
+  \mathcal{S}(X_1,X_2,X_3) = \Phi(X_1, 48 - X_2 - X_3) + \Phi(X_2, 48 - X_1 - X_3) + \Phi(X_3, 48 - X_1 - X_2) \le 6 \cdot 2^{18}
+\]
+on $R = \{X \in [0,24]^3 : X_1 + X_2 + X_3 < 44\}$.
+
+Consider a unit cube $(a,b,c) + [0,1]^3$ with integers $0 \le a,b,c \le 23$, write $X = (a,b,c) + (f_1,f_2,f_3)$, and put $\Sigma = f_1 + f_2 + f_3$. The
+first term of $\mathcal S$ is $\Phi$ at the point $(a + f_1,\, k + 2 - f_2 - f_3)$ with $k = 46 - b - c$. If $f_2 + f_3 \le 1$, this point lies in the
+square $[a,a+1] \times [k+1,k+2]$ with fractional coordinates $(f_1, 1 - f_2 - f_3)$, and it lies in the upper or lower triangle of the square
+according as $1 - \Sigma \ge 0$ or $\le 0$. If $f_2 + f_3 \ge 1$, it lies in $[a,a+1] \times [k,k+1]$ with fractional coordinates $(f_1, 2 - f_2 - f_3)$,
+in the upper or lower triangle according as $2 - \Sigma \ge 0$ or $\le 0$. Hence the first term is affine in $f$ on each region into which the cube is
+cut by the planes $\Sigma = 1$, $\Sigma = 2$ and $f_2 + f_3 = 1$; similarly for the other two terms with the planes $f_1 + f_3 = 1$ and $f_1 + f_2 = 1$.
+The planes $\Sigma = 1$ and $\Sigma = 2$ cut the cube into the tetrahedra $\{\Sigma \le 1\}$ and $\{\Sigma \ge 2\}$ and the octahedron
+$\{1 \le \Sigma \le 2\}$. The planes $f_i + f_j = 1$ do not meet the interiors of the two tetrahedra, and each of them meets the octahedron in a square
+through four of its vertices and its centre $(\frac12,\frac12,\frac12)$; together they cut the octahedron into eight tetrahedra, each spanned by the
+centre and a face of the octahedron. On each of these ten tetrahedra $\mathcal S$ is affine, so its maximum over the tetrahedron is attained at a vertex,
+that is, at a vertex of the cube or at its centre.
+
+The region $R$ meets the cube only if $a + b + c \le 43$, and since $X_1 + X_2 + X_3 = a + b + c + \Sigma$, the intersection consists of whole tetrahedra
+of our subdivision (up to boundary points): all ten if $a + b + c \le 41$, the corner $\{\Sigma \le 1\}$ and the octahedron if $a+b+c = 42$, and the
+corner $\{\Sigma \le 1\}$ if $a+b+c = 43$. The vertices of these tetrahedra are integer points with coordinate sum at most $44$, where
+$\mathcal S \le 6\cdot 2^{18}$ by Fact~\ref{fact:sums}(i), and centres of cubes with $a + b + c \le 42$. At such a centre each argument
+$(a + \frac12, 47 - b - c)$ of $\Phi$ is the midpoint of the edge from $(a, 47-b-c)$ to $(a+1, 47-b-c)$ of $\mathcal{T}$, so $2\mathcal S$ is the sum in
+Fact~\ref{fact:sums}(ii), and $\mathcal S \le 6 \cdot 2^{18}$ again. As $\Phi$ is continuous, $\mathcal S \le 6 \cdot 2^{18}$ on $R$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:K}]
+By Propositions~\ref{prop:small} and~\ref{prop:large}, numbers $t_j$ with~\eqref{eq:goal} exist in all cases.
+\end{proof}
+
+\subsection{Verification of the Facts}\label{sec:verify}
+
+Every Fact in this paper is an evaluation of an explicit polynomial at a rational point, a polynomial identity, an inequality between explicit
+rationals, or the non-negativity of an explicit polynomial on an explicit interval, rectangle or triangle; only the last kind requires a substantial
+computation. Polynomial inequalities are verified with Bernstein's criterion~\cite{Farouki2012}: a polynomial of degree at most $d$ on a
+triangle with vertices $v_1, v_2, v_3$ is written as a homogeneous form of degree $d$ in the barycentric coordinates $(\lambda_1,\lambda_2,\lambda_3)$, and
+if all its coefficients are non-negative, the polynomial is non-negative on the triangle. On a rectangle one uses the tensor product of two such
+representations, and on an interval the binary version. In each case the polynomial is built from the polynomials $G$, $\hG$, $\tG$ and their derivatives,
+composed with polynomials in the barycentric coordinates with rational coefficients (affine in Facts~\ref{fact:seg} and~\ref{fact:cells}, of degree
+three in Fact~\ref{fact:small}), and from further explicit polynomials with rational coefficients (for instance affine slack terms). After clearing
+denominators all coefficients are integers and the check is exact. Where necessary, the domain is first subdivided; the subdivisions
+are part of the certificate.
+
+For the main potential the computation comprises: the positivity of $G'$; ten one-variable checks for Fact~\ref{fact:seg} (the cases $u \le \frac12$
+and $u \ge \frac12$ of the marked bounds, partly on subintervals); thirteen rectangles in the variables $(s, r)$ or $(s + r, r)$ for Fact~\ref{fact:small};
+the $400$ triangles of $\mathcal{T}$ with $k \le 23$ and the $24$ segments at $U = 24$, each for the five lists, for Fact~\ref{fact:cells}; the
+integer inequalities of Fact~\ref{fact:sums}; and, for the equality case, four one-variable checks for Fact~\ref{fact:diag}. The gapped potential requires
+the analogous checks with its own data (with twelve rectangles for Fact~\ref{fact:small}), and in addition the one-variable checks of
+Fact~\ref{fact:stab} (the concavity of $\hG$, the inequality~(ii), and the five root bounds of~(iv) on six intervals). The end potential requires the
+checks described in the proof of Proposition~\ref{prop:E} and the inequalities of Fact~\ref{fact:Gend}. The integer computation in the proof of
+Lemma~\ref{lem:tails} is of the same nature. The numerical data are given in Appendix~\ref{app:data}; the complete certificates, including the
+subdivisions and the choice of a bound for each triangle and kind, are contained in the files \texttt{lean\_p\_biased/Certificate.lean},
+\texttt{lean\_uniform/Certificate.lean} and \texttt{lean\_uniform/EndCertificate.lean} of the formalisation, which are among the ancillary files.
+
+The Bernstein checks and the integer inequalities were carried out inside the kernel of the Lean~4 proof assistant, by programs whose correctness
+(the soundness of Bernstein's criterion and of the polynomial arithmetic) is itself proved in Lean; the few evaluations and identities are checked by
+Lean's \texttt{norm\_num} and \texttt{ring}. See Appendix~\ref{app:lean}. They take between one and one and a half minutes for each potential.

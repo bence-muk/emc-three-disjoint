@@ -1,9 +1,9 @@
-2026-12-09T10:35:12Z
+2026-12-10T10:37:11Z
 Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
 mathlib manifest rev: 31ce06eaadf4a200c0e1407c5f10953cf606b8f8
 00194ec4eaf85b6a29615111000a81308739be28076e61723c494281215f2732  Slice.lean
 ca04ac74c13637918923b3cda678e1882c84afbf87b0bb477739e158cb5f08b8  Families.lean
-3a370d1819f528f52ce954b55d2a003025ff4f4ed5211ccab9ef7a60e58d0f3d  NearStar.lean
+3cfac7d85ed2d3f0f9208dc9307d3ffdffca492b73db862615be52b43c78377a  NearStar.lean
 0c7a594adfcca3271dd5c7ad9955ee675481fbb775f158d5d70c0bc409f7213c  Cube.lean
 b1a995c8daba838bd04c333a59ac9f20bbe858b3df3ed602950f2cbb58e42f2e  Levels.lean
 7f687d7b79d3c939d90a271bc63285ef7353411bbcc3424250d56fd71c74b3df  Tail.lean
@@ -12,11 +12,11 @@ ad49cc51232b019c8f69d616b4552bae007e24cf935ff327277dae90e3d6912a  Certificate.le
 9f5d3adb8165abfbc0ec6737f32be7d41a6240461195561056001ebe5b718e73  Potential.lean
 04ab97052f733e173dc3e3f57504a44e6e6c25ec1907ee4a34e1468e2fcfb30e  SmallStep.lean
 f345d21f8d34ad6ebc68ce1556866d89720372b34e0b167e79695472247c8228  TableStep.lean
-017611dfddf6b7a919fd5a67cb35562f2738719222aa1f1ed63605a8149f7b71  Functions.lean
-8cc080bc21f9667152ea2b11adc70fa24d61ccdbba09ad3de4856925cf554392  Stability.lean
+b0788f053c7f970b5d2cd75b8fffd98b7ca17fffd13f63780cb29992dbdba993  Functions.lean
+242e366cd573ed1bca371f924d028ba220b92297ad4ad110d9af7a1a3249f8c2  Stability.lean
 c240fa4ded1a4a8e463ac8e74439d7dde9c6b378801959e7548d35f0eab83933  Uniform.lean
 ec53cfe12ea910d8d292757f2eee89f6641570dcdb2b8617a5e867e0d8d19300  EndCertificate.lean
-e10113de953d939f41dc031c66d10a3c22c37bcab621aaf72ee1d44a5f0e47d2  EndPotential.lean
+84f9db669e42df9bbbe22420dda0323005d32953c02d7b419e2622d8c0345f5b  EndPotential.lean
 8afd80f23e7ded588ec0be389c37b93f5edba47060a99ff1936feb2bf5287505  EndLemma.lean
 5b4cb8971620d1da32b051fdded6e92f051ff82ad95c281fca308f69d288c52f  SliceMean.lean
 f0d6c00debdf59937c9ae97b2e02c672b36c1dfd8d059a076aaae924df213c9f  SliceEnd.lean
@@ -24,7 +24,8 @@ f0d6c00debdf59937c9ae97b2e02c672b36c1dfd8d059a076aaae924df213c9f  SliceEnd.lean
 848d8fb4c0f332dbc990bc264071adbf695a2ee0b324bcadd21c10ed4c380d05  Compare.lean
 f1b31b62488dcca0cc7d28888eeb60104935cbe3076df496aa1c8c93cc7034f1  LargeR.lean
 3a2123733d9242a3a126cd3bd447057f21e7f838220507cbffe2e65cf495e567  Main.lean
-export sha256: 4fa9a200fd6e9b6acfd14152909f10657e499d6d6b7c91fbb813c7821287a124
+42ed00904573f7ded29d9b14a5be7c139006512dcfa000e1fdb4c147cd9d5a88  Corollary.lean
+export sha256: c27d9959cc6b892c9b2907ef7a39344cadec244b9bf9cca6f146b393e030627e
 --- nanoda output ---
 theorem UniformEMC.U1 (r n : Nat) (hr : LE.le (OfNat.ofNat 1) r)
   (hn :
@@ -325,11 +326,98 @@ def UniformEMC.h_end :
   Real → Real :=
   Function.invFunOn UniformEMC.G_h (Set.Icc (Neg.neg (OfNat.ofNat 2)) (OfNat.ofNat 1))
 
+theorem UniformEMC.EMC_all_n :
+  Exists
+    (fun (r₀ : Nat) =>
+    forall (r : Nat),
+    GE.ge r r₀ → (forall (n : Nat) (F : Finset (Finset (Fin n))),
+    (forall (S : Finset (Fin n)), Membership.mem F S → Eq (Finset.card S) r) → Not
+        (Exists
+          (fun (X : Finset (Fin n)) =>
+          And (Membership.mem F X)
+            (Exists
+              (fun (Y : Finset (Fin n)) =>
+              And (Membership.mem F Y)
+                (Exists
+                  (fun (Z : Finset (Fin n)) =>
+                  And (Membership.mem F Z)
+                    (And (Ne X Y)
+                      (And (Ne X Z) (And (Ne Y Z) (And (Disjoint X Y) (And (Disjoint X Z) (Disjoint Y Z)))))))))))) →
+    LE.le (Finset.card F)
+      (Max.max (Nat.choose (HSub.hSub (HMul.hMul (OfNat.ofNat 3) r) (OfNat.ofNat 1)) r)
+        (HSub.hSub (Nat.choose n r) (Nat.choose (HSub.hSub n (OfNat.ofNat 2)) r))))) :=
+  _
+
+theorem UniformEMC.U1_all (r n : Nat) (hr : LE.le (OfNat.ofNat 1) r)
+  (hn :
+    LE.le (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) (Nat.cast r)) (HMul.hMul (OfNat.ofNat 10) (Real.sqrt (Nat.cast r))))
+      (Nat.cast n)) (F : Finset (Finset (Fin n)))
+  (hF : (forall (S : Finset (Fin n)), Membership.mem F S → Eq (Finset.card S) r))
+  (h :
+    Not
+      (Exists
+        (fun (X : Finset (Fin n)) =>
+        And (Membership.mem F X)
+          (Exists
+            (fun (Y : Finset (Fin n)) =>
+            And (Membership.mem F Y)
+              (Exists
+                (fun (Z : Finset (Fin n)) =>
+                And (Membership.mem F Z)
+                  (And (Ne X Y)
+                    (And (Ne X Z) (And (Ne Y Z) (And (Disjoint X Y) (And (Disjoint X Z) (Disjoint Y Z))))))))))))) :
+  And (LE.le (Finset.card F) (HSub.hSub (Nat.choose n r) (Nat.choose (HSub.hSub n (OfNat.ofNat 2)) r)))
+    (Iff (Eq (Finset.card F) (HSub.hSub (Nat.choose n r) (Nat.choose (HSub.hSub n (OfNat.ofNat 2)) r)))
+      (Exists
+        (fun (u : Fin n) =>
+        Exists
+          (fun (v : Fin n) =>
+          And (Ne u v)
+            (Eq F
+              (Finset.filter
+                (fun (S : Finset (Fin n)) => And (Eq (Finset.card S) r) (Or (Membership.mem S u) (Membership.mem S v)))
+                Finset.univ)))))) :=
+  _
+
+def UniformEMC.EMC2 (n a._@._internal._hyg.0 : Nat) : Prop :=
+  forall (F : Finset (Finset (Fin n))),
+  (forall (S : Finset (Fin n)), Membership.mem F S → Eq (Finset.card S) a._@._internal._hyg.0) →
+  UniformEMC.NoThreeDisjoint F → LE.le (Finset.card F)
+    (HSub.hSub (Nat.choose n a._@._internal._hyg.0) (Nat.choose (HSub.hSub n (OfNat.ofNat 2)) a._@._internal._hyg.0))
+
+theorem UniformEMC.emc2_of_diagonal (hd :
+    (forall (r : Nat),
+    GE.ge r (OfNat.ofNat 1) → UniformEMC.EMC2 (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) r) (OfNat.ofNat 1)) r)) (r : Nat)
+  (a._@._internal._hyg.0 : GE.ge r (OfNat.ofNat 1)) :
+  forall (n : Nat), GE.ge n (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) r) (OfNat.ofNat 1)) → UniformEMC.EMC2 n r :=
+  _
+
+theorem UniformEMC.slice_end_fails_c_zero :
+  Not
+    (Exists
+      (fun (κ : Real) =>
+      And (LT.lt κ (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3)))
+        (forall (ε : Real),
+        GT.gt ε (OfNat.ofNat 0) → Exists
+          (fun (N₁ : Nat) =>
+          forall (N₀ : Nat),
+          GE.ge N₀ N₁ → (forall (N k₁ k₂ k₃ : Nat) (f₁ f₂ f₃ : Finset (Fin N) → Real),
+          LE.le N₀ N → Eq (HAdd.hAdd (HAdd.hAdd k₁ k₂) k₃) N → LE.le κ
+              (HDiv.hDiv (Nat.cast k₁) (Nat.cast N)) →
+          LE.le κ (HDiv.hDiv (Nat.cast k₂) (Nat.cast N)) → LE.le κ (HDiv.hDiv (Nat.cast k₃) (Nat.cast N)) →
+          UniformEMC.Unit01 f₁ → UniformEMC.Unit01 f₂ → UniformEMC.Unit01 f₃ → UniformEMC.ShI f₁ →
+          UniformEMC.ShI f₂ → UniformEMC.ShI f₃ → UniformEMC.Blind N₀ f₁ → UniformEMC.Blind N₀ f₂ →
+          UniformEMC.Blind N₀ f₃ → UniformEMC.SliceDep k₁ k₂ k₃ f₁ f₂ f₃ → LE.le
+            (HAdd.hAdd
+              (HAdd.hAdd (UniformEMC.h_end (UniformEMC.Av k₁ f₁)) (UniformEMC.h_end (UniformEMC.Av k₂ f₂)))
+              (UniformEMC.h_end (UniformEMC.Av k₃ f₃))) ε))))) :=
+  _
+
 axiom propext {a b : Prop} : Iff a b → Eq a b
 
 axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
 
-Checked 52463 declarations with no errors
+Checked 52602 declarations with no errors
 exit code: 0

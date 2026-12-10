@@ -138,7 +138,7 @@ lemma pot_le_one {L : Finset (Finset (Fin m))} (hL : IsUpperSet (L : Set (Finset
 
 /-! ### The induction -/
 
-/-- **Shifted-influence induction (Lemma 2.2).**  For cross-dependent shifted up-sets `L₁, L₂, L₃` of subsets of `[m]` the sum of the three potentials is at most 0. -/
+/-- **Shifted-influence induction (Theorem 3.2).**  For cross-dependent shifted up-sets `L₁, L₂, L₃` of subsets of `[m]` the sum of the three potentials is at most 0. -/
 theorem lemma1 : ∀ {m : ℕ} (L₁ L₂ L₃ : Finset (Finset (Fin m))), IsUpperSet (L₁ : Set (Finset (Fin m))) →
     IsUpperSet (L₂ : Set (Finset (Fin m))) → IsUpperSet (L₃ : Set (Finset (Fin m))) → Shifted L₁ → Shifted L₂ → Shifted L₃ →
     CrossDep L₁ L₂ L₃ → pot L₁ + pot L₂ + pot L₃ ≤ 0 := by

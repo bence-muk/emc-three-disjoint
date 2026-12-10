@@ -1,0 +1,163 @@
+\section{The formal verification}\label{app:lean}
+
+The results of this paper (Theorems~\ref{thm:U1}, \ref{thm:U2}, \ref{thm:M}, Corollaries~\ref{cor:EMC2}, \ref{cor:csoka}, \ref{cor:frac}, the
+lemmas on which they rely, the remark after the Slice End Lemma, and the reduction and the counterexample in Section~\ref{sec:remarks}) have been
+formalised in Lean~4 (version \texttt{v4.37.0-rc1}) with Mathlib~\cite{Lean4,mathlib}, in two packages:
+\texttt{lean\_p\_biased} (shifting, the potential method for families, the main potential, Section~\ref{sec:thmM},
+Corollaries~\ref{cor:csoka} and~\ref{cor:frac}, and the counterexample of Section~\ref{sec:remarks} in the file \texttt{Remarks.lean}) and
+\texttt{lean\_uniform} (the rest of Section~\ref{sec:prelim}, the potential method for functions, the gapped potential,
+Sections~\ref{sec:stability}--\ref{sec:U2}, and, in the file \texttt{Corollary.lean}, Corollary~\ref{cor:EMC2}, the case $r = 1$ of
+Theorem~\ref{thm:U1}, the remark after the Slice End Lemma and the reduction in Section~\ref{sec:remarks}). The reduction is formalised as the
+inductive step \texttt{emc2\_step} and as \texttt{emc2\_of\_diagonal}, which derives \eqref{eq:EMC2} for all $r$ and $n$ from the cases $n = 3r+1$. Each
+package is self-contained apart from Mathlib. Both are available at \url{https://github.com/bence-muk/emc-three-disjoint}, and a copy is included in the
+ancillary files. The formal statements of the main results are displayed below. Theorems~\ref{thm:U1} and~\ref{thm:U2} are stated with Mathlib notions only (the
+equality clause of \texttt{U2} has no guard $2 \le r$, which is automatic for large $r$), and so is Corollary~\ref{cor:EMC2}, which is
+\texttt{UniformEMC.EMC\_all\_n}; for $n = 3r$ its proof formalises the averaging argument behind Kleitman's bound. Theorem~\ref{thm:M} is \texttt{FullEMC.emc\_p\_le\_third}
+together with \texttt{FullEMC.emc\_eq\_iff}, and Corollaries~\ref{cor:csoka} and~\ref{cor:frac} are \texttt{csoka}, \texttt{csoka\_eq\_iff},
+\texttt{csoka\_countable} and \texttt{fractional\_emc}. These use the short definitions \texttt{muP}, \texttt{NoThreeDisjoint}, \texttt{starOn},
+\texttt{piP}, \texttt{IsFracMatching} and \texttt{nuStar}, which are displayed as well; in addition \texttt{FullEMC.muP\_eq\_setBernoulli} shows
+that \texttt{muP} is Mathlib's law of a $p$-random subset, and \texttt{FullEMC.noThreeDisjoint\_iff\_nu} that \texttt{NoThreeDisjoint} means
+$\nu \le 2$. In \texttt{csoka\_countable}, the random variables $\xi_i$ are independent and take the values $1$ and $0$ with probabilities $p$ and
+$1-p$. (In the display, $\bigsqcup$ stands for Mathlib's indexed supremum. The section variables are \texttt{\{m : $\mathbb N$\}} for the declarations
+on \texttt{Fin m}, \texttt{\{$\iota$ : Type*\} [Fintype $\iota$] [DecidableEq $\iota$]} for \texttt{IsFracMatching} and \texttt{nuStar}, and
+\texttt{\{$\Omega$ : Type*\} [MeasurableSpace $\Omega$]} for \texttt{csoka\_countable}.)
+\begin{alltt}\scriptsize
+-- lean_uniform/Main.lean
+theorem UniformEMC.U1 (r n : \(\mathbb{N}\)) (hr : 1 \(\le\) r) (hn : (3 * r : \(\mathbb{R}\)) + 10 * Real.sqrt r \(\le\) n)
+    (F : Finset (Finset (Fin n))) (hF : \(\forall\) S \(\in\) F, S.card = r)
+    (h : \(\neg\) \(\exists\) X \(\in\) F, \(\exists\) Y \(\in\) F, \(\exists\) Z \(\in\) F, X \(\ne\) Y \(\wedge\) X \(\ne\) Z \(\wedge\) Y \(\ne\) Z \(\wedge\)
+          Disjoint X Y \(\wedge\) Disjoint X Z \(\wedge\) Disjoint Y Z) :
+    F.card \(\le\) n.choose r - (n - 2).choose r \(\wedge\)
+      (2 \(\le\) r \(\to\) (F.card = n.choose r - (n - 2).choose r \(\leftrightarrow\)
+        \(\exists\) u v : Fin n, u \(\ne\) v \(\wedge\) F = univ.filter fun S => S.card = r \(\wedge\) (u \(\in\) S \(\vee\) v \(\in\) S)))
+
+theorem UniformEMC.U2 : \(\exists\) r\(\sb{0}\) : \(\mathbb{N}\), \(\forall\) r \(\ge\) r\(\sb{0}\), \(\forall\) n \(\ge\) 3 * r + 1, \(\forall\) F : Finset (Finset (Fin n)),
+    (\(\forall\) S \(\in\) F, S.card = r) \(\to\)
+    (\(\neg\) \(\exists\) X \(\in\) F, \(\exists\) Y \(\in\) F, \(\exists\) Z \(\in\) F, X \(\ne\) Y \(\wedge\) X \(\ne\) Z \(\wedge\) Y \(\ne\) Z \(\wedge\)
+          Disjoint X Y \(\wedge\) Disjoint X Z \(\wedge\) Disjoint Y Z) \(\to\)
+    F.card \(\le\) n.choose r - (n - 2).choose r \(\wedge\)
+      (F.card = n.choose r - (n - 2).choose r \(\leftrightarrow\)
+        \(\exists\) u v : Fin n, u \(\ne\) v \(\wedge\) F = univ.filter fun S => S.card = r \(\wedge\) (u \(\in\) S \(\vee\) v \(\in\) S))
+
+-- lean_uniform/Corollary.lean
+theorem UniformEMC.EMC_all_n : \(\exists\) r\(\sb{0}\) : \(\mathbb{N}\), \(\forall\) r \(\ge\) r\(\sb{0}\), \(\forall\) n, \(\forall\) F : Finset (Finset (Fin n)),
+    (\(\forall\) S \(\in\) F, S.card = r) \(\to\)
+    (\(\neg\) \(\exists\) X \(\in\) F, \(\exists\) Y \(\in\) F, \(\exists\) Z \(\in\) F, X \(\ne\) Y \(\wedge\) X \(\ne\) Z \(\wedge\) Y \(\ne\) Z \(\wedge\)
+          Disjoint X Y \(\wedge\) Disjoint X Z \(\wedge\) Disjoint Y Z) \(\to\)
+    F.card \(\le\) max ((3 * r - 1).choose r) (n.choose r - (n - 2).choose r)
+
+-- lean_p_biased/BiasedMeasure.lean and Main.lean (namespace FullEMC; variable \{m : \(\mathbb{N}\)\})
+noncomputable def muP \{m : \(\mathbb{N}\)\} (p : \(\mathbb{R}\)) (A : Finset (Finset (Fin m))) : \(\mathbb{R}\) :=
+  \(\sum\) S \(\in\) A, p ^ #S * (1 - p) ^ (m - #S)
+
+def NoThreeDisjoint (A : Finset (Finset (Fin m))) : Prop :=
+  \(\neg\) \(\exists\) X \(\in\) A, \(\exists\) Y \(\in\) A, \(\exists\) Z \(\in\) A, X \(\ne\) Y \(\wedge\) X \(\ne\) Z \(\wedge\) Y \(\ne\) Z \(\wedge\) Disjoint X Y \(\wedge\) Disjoint X Z \(\wedge\) Disjoint Y Z
+
+def starOn (u v : Fin m) : Finset (Finset (Fin m)) := univ.filter fun S => u \(\in\) S \(\vee\) v \(\in\) S
+
+theorem emc_p_le_third : \(\forall\) (m : \(\mathbb{N}\)) (A : Finset (Finset (Fin m))), \(\emptyset\) \(\notin\) A \(\to\) NoThreeDisjoint A \(\to\)
+    \(\forall\) p \(\in\) Set.Ioc (0 : \(\mathbb{R}\)) (1 / 3), muP p A \(\le\) 1 - (1 - p) ^ 2
+
+theorem emc_eq_iff \{A : Finset (Finset (Fin m))\} (h0 : \(\emptyset\) \(\notin\) A) (h : NoThreeDisjoint A) \{p : \(\mathbb{R}\)\}
+    (hp : p \(\in\) Set.Ioc (0 : \(\mathbb{R}\)) (1 / 3)) :
+    muP p A = 1 - (1 - p) ^ 2 \(\leftrightarrow\) \(\exists\) u v : Fin m, u \(\ne\) v \(\wedge\) A = starOn u v
+
+-- lean_p_biased/Corollaries.lean
+noncomputable def piP (p t : \(\mathbb{R}\)) : \(\mathbb{R}\) :=
+  sSup \{q | \(\exists\) (n : \(\mathbb{N}\)) (c : Fin n \(\to\) \(\mathbb{R}\)), (\(\forall\) i, 0 \(\le\) c i) \(\wedge\) \(\sum\) i, c i = 1 \(\wedge\)
+    q = muP p (univ.filter fun S : Finset (Fin n) => t \(\le\) \(\sum\) i \(\in\) S, c i)\}
+
+theorem csoka \{p : \(\mathbb{R}\)\} (hp : p \(\in\) Set.Ioc (0 : \(\mathbb{R}\)) (1 / 3)) \{t : \(\mathbb{R}\)\} (ht : t \(\in\) Set.Ioc (1 / 3 : \(\mathbb{R}\)) (1 / 2)) :
+    piP p t = 1 - (1 - p) ^ 2 \(\wedge\)
+      muP p (univ.filter fun S : Finset (Fin 2) => t \(\le\) \(\sum\) i \(\in\) S, (![1 / 2, 1 / 2] : Fin 2 \(\to\) \(\mathbb{R}\)) i)
+        = 1 - (1 - p) ^ 2
+
+theorem csoka_eq_iff \{p : \(\mathbb{R}\)\} (hp : p \(\in\) Set.Ioc (0 : \(\mathbb{R}\)) (1 / 3)) \{t : \(\mathbb{R}\)\} (ht : 1 / 3 < t) \{n : \(\mathbb{N}\)\}
+    \{c : Fin n \(\to\) \(\mathbb{R}\)\} (hc : \(\forall\) i, 0 \(\le\) c i) (hsum : \(\sum\) i, c i = 1) :
+    muP p (univ.filter fun S : Finset (Fin n) => t \(\le\) \(\sum\) i \(\in\) S, c i) = 1 - (1 - p) ^ 2 \(\leftrightarrow\)
+      \(\exists\) u v : Fin n, u \(\ne\) v \(\wedge\) t \(\le\) c u \(\wedge\) t \(\le\) c v
+
+theorem csoka_countable (\(\mu\) : Measure \(\Omega\)) [IsProbabilityMeasure \(\mu\)] \{p : \(\mathbb{R}\)\}
+    (hp : p \(\in\) Set.Ioc (0 : \(\mathbb{R}\)) (1 / 3)) \{\(\xi\) : \(\mathbb{N}\) \(\to\) \(\Omega\) \(\to\) \(\mathbb{R}\)\} (hm : \(\forall\) i, Measurable (\(\xi\) i))
+    (hind : iIndepFun \(\xi\) \(\mu\)) (h1 : \(\forall\) i, \(\mu\).real \{\(\omega\) | \(\xi\) i \(\omega\) = 1\} = p)
+    (h0 : \(\forall\) i, \(\mu\).real \{\(\omega\) | \(\xi\) i \(\omega\) = 0\} = 1 - p) \{t : \(\mathbb{R}\)\} (ht : 1 / 3 < t)
+    \{c : \(\mathbb{N}\) \(\to\) \(\mathbb{R}\)\} (hc : \(\forall\) i, 0 \(\le\) c i) (hsum : HasSum c 1) :
+    \(\mu\).real \{\(\omega\) | t \(\le\) \(\sum\)' i, c i * \(\xi\) i \(\omega\)\} \(\le\) 1 - (1 - p) ^ 2
+
+def IsFracMatching (A : Finset (Finset \(\iota\))) (y : Finset \(\iota\) \(\to\) \(\mathbb{R}\)) : Prop :=
+  (\(\forall\) S \(\in\) A, 0 \(\le\) y S) \(\wedge\) \(\forall\) i, \(\sum\) S \(\in\) A with i \(\in\) S, y S \(\le\) 1
+
+noncomputable def nuStar (A : Finset (Finset \(\iota\))) : \(\mathbb{R}\sb{\ge0}^{\infty}\) :=
+  \(\bigsqcup\) (y : Finset \(\iota\) \(\to\) \(\mathbb{R}\)) (_ : IsFracMatching A y), ENNReal.ofReal (\(\sum\) S \(\in\) A, y S)
+
+theorem fractional_emc \{p : \(\mathbb{R}\)\} (hp : p \(\in\) Set.Ioc (0 : \(\mathbb{R}\)) (1 / 3)) (A : Finset (Finset (Fin m)))
+    (h\(\nu\) : nuStar A < 3) : muP p A \(\le\) 1 - (1 - p) ^ 2
+\end{alltt}
+
+The formalisation contains no \texttt{sorry} and no \texttt{native\_decide}, and the main theorems depend only on the three standard axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The large finite computations (the Bernstein checks and the integer inequalities of the Facts) are carried out by the kernel with
+\texttt{decide +kernel}, by programs on lists of integers whose soundness (Bernstein's criterion and the polynomial arithmetic) is proved in Lean; the
+remaining evaluations and identities, such as $G(0) = 5/9$ and~\eqref{eq:plaindiag}, are proved with \texttt{norm\_num} and \texttt{ring}. The
+compiled declarations were replayed with Lean's \texttt{leanchecker} and checked by the independent kernel \texttt{nanoda}.
+
+Table~\ref{tab:lean} relates the results of the paper to the formal statements (namespaces \texttt{FullEMC} for the first package and \texttt{UniformEMC}
+for the second).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.4\textwidth}>{\raggedright\arraybackslash}p{0.56\textwidth}@{}}
+\toprule
+Paper & Lean \\
+\midrule
+Lemma~\ref{lem:shift} & \texttt{shift\_preserves\_muP}, \texttt{shift\_preserves\_nu}, \texttt{card\_shift}, \texttt{weight\_shift\_lt} \\
+Lemma~\ref{lem:dominate} & \texttt{SI.dominate} \\
+Lemma~\ref{lem:chain} & \texttt{shifted\_chain}, \texttt{state\_chain}, \texttt{SI.middle} \\
+Theorem~\ref{thm:potential} & \texttt{lemma1} (families), \texttt{lemma1\_fun} (functions) \\
+Fact~\ref{fact:G}, Lemma~\ref{lem:root} & \texttt{gd\_pos}, \texttt{runG}, \texttt{root} \\
+Theorem~\ref{thm:K} & \texttt{closure} (both packages) \\
+Lemma~\ref{lem:onestep}, Fact~\ref{fact:seg} & \texttt{slot\_of\_children}, \texttt{runD}, \texttt{plain\_of\_bd} \\
+Lemma~\ref{lem:lammono} & \texttt{lam\_mono} \\
+Lemma~\ref{lem:slotsmall}, Fact~\ref{fact:small}, Proposition~\ref{prop:small} & \texttt{slot\_small}, \texttt{small\_step}, \texttt{slot\_step\_small} \\
+Facts~\ref{fact:cells}, \ref{fact:sums}, Proposition~\ref{prop:large} & \texttt{cell\_sound}, \texttt{F3\_le}, \texttt{Fm\_le}, \texttt{table\_step} \\
+Proposition~\ref{prop:third}, Fact~\ref{fact:diag}, Lemma~\ref{lem:diag} & \texttt{shifted\_third}, \texttt{crossDep\_third}, \texttt{runEq}, \texttt{chkEq\_sound}, \texttt{plain\_diag}, \texttt{diag} \\
+Proposition~\ref{prop:shiftedeq}, Theorem~\ref{thm:third-eq} & \texttt{shifted\_eq}, \texttt{emc\_third\_eq\_iff} \\
+Inequality~\eqref{eq:BT}, Theorem~\ref{thm:M} & \texttt{bollobas\_thomason}, \texttt{emc\_p\_le\_third}, \texttt{emc\_eq\_iff} \\
+Corollaries~\ref{cor:csoka}, \ref{cor:frac} & \texttt{csoka}, \texttt{csoka\_eq\_iff}, \texttt{csoka\_countable}, \texttt{fractional\_emc} \\
+Proposition~\ref{prop:stab}, Corollary~\ref{cor:stab} & \texttt{stability\_S'}, \texttt{stability\_cor} \\
+Lemmas~\ref{lem:Ybounds}, \ref{lem:rootbounds} & \texttt{Y\_ge\_top}, \texttt{Y\_ge\_bot}, \texttt{root\_kind} \\
+Fact~\ref{fact:stab} & \texttt{gdd\_nonpos}, \texttt{runConc}, \texttt{tip}, \texttt{runTip}, \texttt{runRoot}, \texttt{chkRt\_sound} \\
+Lemmas~\ref{lem:mgf}, \ref{lem:contract}, Corollary~\ref{cor:segtail} & \texttt{slice\_mgf}, \texttt{slice\_contract}, \texttt{Av\_tail} \\
+Lemma~\ref{lem:level1} & \texttt{level\_one} \\
+Lemma~\ref{lem:nearstar} & \texttt{near\_star\_lemma}, \texttt{card\_bookkeeping} \\
+Lemmas~\ref{lem:KK}, \ref{lem:tails}, \ref{lem:KKmeasure} & \texttt{co\_le\_choose}, \texttt{tail\_A}, \texttt{tail\_B}, \texttt{tail\_C}, \texttt{measure\_upC} \\
+Proposition~\ref{prop:U1shifted}, Lemma~\ref{lem:pullback} & \texttt{shifted\_star}, \texttt{star\_of\_shift} \\
+Theorem~\ref{thm:U1} & \texttt{emc\_uniform\_10sqrt}, \texttt{emc\_uniform\_10sqrt\_eq\_iff}, \texttt{U1}; case $r = 1$: \texttt{emc\_one}, \texttt{U1\_all} \\
+Fact~\ref{fact:Gend} & \texttt{ed\_ge}, \texttt{runGh}, \texttt{rho\_bound}, \texttt{runR} \\
+Proposition~\ref{prop:E} & \texttt{E0}, \texttt{E2\_margin}, \texttt{E3}, \texttt{E3'} \\
+Lemmas~\ref{lem:weights}, \ref{lem:onestep-slice}, \ref{lem:sliceend} & \texttt{weights}, \texttt{slice\_step}, \texttt{slice\_core}, \texttt{slice\_end} \\
+Lemmas~\ref{lem:Exshift}, \ref{lem:AvEx} & \texttt{Ex\_step}, \texttt{Ex\_shift}, \texttt{Av\_le\_Ex} \\
+Lemma~\ref{lem:blind} & \texttt{bl\_trade}, \texttt{le\_bl\_of\_more}, \texttt{bl\_shift}, \texttt{SI\_gB}, \texttt{dB\_le\_gB} \\
+Proposition~\ref{prop:core} & \texttt{front\_dep}, \texttt{hdep\_lo}, \texttt{core\_large} \\
+Proposition~\ref{prop:U2shifted}, Theorem~\ref{thm:U2} & \texttt{shifted\_star\_large}, \texttt{emc\_large\_r}, \texttt{emc\_large\_r\_eq\_iff}, \texttt{U2} \\
+Corollary~\ref{cor:EMC2} and the comparisons in Section~\ref{sec:intro} & \texttt{emc\_diagonal}, \texttt{star\_lt\_clique}, \texttt{clique\_lt\_star}, \texttt{EMC\_all\_n} \\
+Remark after Lemma~\ref{lem:sliceend} ($c = 0$) & \texttt{slice\_end\_fails\_c\_zero} \\
+Section~\ref{sec:remarks}: reduction to $n = 3r+1$ & \texttt{EMC2}, \texttt{split\_last}, \texttt{emc2\_step}, \texttt{emc2\_of\_diagonal} \\
+Section~\ref{sec:remarks}: Cs\'oka's problem at $(0.38, 0.4)$ & \texttt{csoka\_near\_diagonal} \\
+\bottomrule
+\end{tabular}
+\caption{Results of the paper and the corresponding Lean declarations.}
+\label{tab:lean}
+\end{table}
+
+The hypotheses of the formal lemmas agree with those of the paper up to inessential strengthenings (for example, \texttt{co\_le\_choose}
+assumes $M < n$, and \texttt{slice\_core} assumes $N_0 \ge 4$, which \texttt{slice\_end} provides). The package \texttt{lean\_uniform} also contains a file \texttt{EndLemma.lean} with a version of the end lemma on the cube; it is imported by \texttt{LargeR.lean}, but none of its declarations is used in the
+proofs of the theorems of this paper. The formal proofs follow the structure of the arguments of this paper, but in a number of places they use a different elementary argument for the
+same statement: an induction on the ground set for Lemma~\ref{lem:mgf}; a direct moment computation for the Chernoff bound in
+Lemma~\ref{lem:tails}; differently organised case distinctions in Lemma~\ref{lem:pullback}, Proposition~\ref{prop:large} and
+Lemma~\ref{lem:Exshift}; an induction on the weight of the family in Theorem~\ref{thm:third-eq}; linear arithmetic on the polytope of each kind,
+instead of an enumeration of its vertices, in Lemmas~\ref{lem:onestep} and~\ref{lem:rootbounds}; an algebraic factorisation instead of the
+derivative argument in Lemma~\ref{lem:lammono}; the colex form of the Kruskal--Katona theorem from Mathlib, instead of Lov\'asz's form, in
+Lemma~\ref{lem:KK}; a version of Lemma~\ref{lem:level1} that keeps the parameter of the moment generating function free, which is optimised where
+the lemma is applied; and, for families, a base case of Theorem~\ref{thm:potential} on the empty ground set phrased via
+the empty family. The vertex enumerations are reproduced by the ancillary script \texttt{check\_onestep.py}.

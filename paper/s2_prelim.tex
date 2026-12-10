@@ -1,0 +1,196 @@
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Notation}
+
+We write $[m] = \{1,\dots,m\}$ and $[i,j] = \{i, i+1, \dots, j\}$. For a finite set $X$, $2^X$ is its power set and $\binom{X}{k}$ the set of its
+$k$-element subsets. Throughout, $\mu = \mu_{1/3}$, and for $g: 2^{[m]} \to \R$
+\[
+  \E g = \sum_{S \subseteq [m]} 3^{-|S|} (2/3)^{m - |S|}\, g(S)
+\]
+is the mean of $g$ with respect to $\mu$; for $m = 0$, $\E g = g(\emptyset)$. For $f: 2^{[N]} \to \R$ and $0 \le k \le N$,
+\[
+  \Av_k f = \binom{N}{k}^{-1} \sum_{Z \in \binom{[N]}{k}} f(Z)
+\]
+is the mean of $f$ over the $k$-subsets of $[N]$. We write $\Bin(N,q)$ for a binomial random variable. A function is \emph{increasing} if it is
+non-decreasing.
+
+\subsection{Shifting and up-closures}
+
+For $1 \le i < j \le n$ and $X \subseteq [n]$ let $S_{ij}(X) = (X \setminus \{j\}) \cup \{i\}$ if $j \in X$ and $i \notin X$, and $S_{ij}(X) = X$
+otherwise. For $\cF \subseteq 2^{[n]}$ the \emph{shift} $S_{ij}(\cF)$ replaces every $X \in \cF$ by $S_{ij}(X)$, unless $S_{ij}(X) \in \cF$ already. A family
+is \emph{shifted} if $S_{ij}(\cF) = \cF$ for all $i < j$, that is, if $X \in \cF$, $j \in X$, $i \notin X$ and $i < j$ imply
+$(X \setminus \{j\}) \cup \{i\} \in \cF$.
+
+\begin{lemma}[see \cite{Frankl1987}]\label{lem:shift}
+Let $\cF \subseteq 2^{[n]}$ and $i < j$. Then $S_{ij}(\cF)$ has the same number of members of each size as $\cF$, and $\nu(S_{ij}(\cF)) \le \nu(\cF)$.
+If $S_{ij}(\cF) \ne \cF$, then $\sum_{X \in S_{ij}(\cF)} \sum_{x \in X} x < \sum_{X \in \cF} \sum_{x \in X} x$. Consequently, every family can be
+transformed into a shifted family by finitely many shifts, without changing the number of members of each size and without increasing $\nu$.
+\end{lemma}
+
+The \emph{up-closure} of $\cF$ is $\cF^\uparrow = \{S : X \subseteq S \text{ for some } X \in \cF\}$. If $\cF$ is shifted, so is $\cF^\uparrow$. If
+$\emptyset \notin \cF$ then $\emptyset \notin \cF^\uparrow$, and $\nu(\cF^\uparrow) = \nu(\cF)$ when $\emptyset \notin \cF$, since pairwise disjoint
+members of $\cF^\uparrow$ contain pairwise disjoint, hence distinct, members of $\cF$.
+
+A function $g: 2^{[m]} \to \R$ is \emph{shifted increasing} if $g(S) \le g(S \cup \{x\})$ for all $S$ and $x$, and
+$g(S) \le g((S \setminus \{j\}) \cup \{i\})$ whenever $i < j$, $j \in S$ and $i \notin S$. The indicator function of a shifted up-set is shifted
+increasing.
+
+\begin{lemma}[Domination]\label{lem:dominate}
+Let $g: 2^{[n]} \to \R$ be shifted increasing, and let $R, R' \subseteq [n]$ satisfy $|R \cap [x]| \le |R' \cap [x]|$ for every $x$. Then
+$g(R) \le g(R')$.
+\end{lemma}
+
+\begin{proof}
+Let $R = \{y_1 < \dots < y_k\}$ and let $z_1 < \dots < z_k$ be the $k$ smallest elements of $R'$ (note $|R'| \ge |R|$). Since
+$|R' \cap [y_i]| \ge |R \cap [y_i]| \ge i$, we have $z_i \le y_i$ for all $i$. Put $Z = \{z_1, \dots, z_k\}$; then $g(Z) \le g(R')$ because $g$ is
+increasing. We show $g(R) \le g(Z)$ by induction on $\sum_i (y_i - z_i)$. If $R \ne Z$, let $i$ be the least index with $y_i \ne z_i$, so $y_i > z_i$ and
+$y_l = z_l < z_i$ for $l < i$. Then $z_i \notin R$, and the set $R_1 = (R \setminus \{y_i\}) \cup \{z_i\}$ has elements
+$y_1 < \dots < y_{i-1} < z_i < y_{i+1} < \dots < y_k$, still dominating $Z$ elementwise, with a smaller sum. Since $g(R) \le g(R_1)$ by shiftedness, the
+induction hypothesis gives $g(R) \le g(R_1) \le g(Z)$.
+\end{proof}
+
+\subsection{Splitting at the first point}
+
+For $g: 2^{[m]} \to \R$ with $m \ge 1$ define its \emph{link} and \emph{deletion} at the point $1$ by
+\[
+  g^1(X) = g(X \cup \{1\}), \qquad g^0(X) = g(X) \qquad (X \subseteq [2,m]).
+\]
+We regard $g^1$ and $g^0$ as functions on $2^{[m-1]}$ by the order-preserving bijection $[2,m] \to [m-1]$. If $g$ is shifted increasing, so are $g^1$ and
+$g^0$, and $g^0 \le g^1$. For a family $\cA$ we write $\cA^1$, $\cA^0$ for the families whose indicator functions are $(\ind_\cA)^1$, $(\ind_\cA)^0$.
+Clearly
+\begin{equation}\label{eq:Esplit}
+  \E g = \tfrac13 \E g^1 + \tfrac23 \E g^0 .
+\end{equation}
+The \emph{state} of $g$ is $\st(g) = (\E g^1, \E g^0)$ if $m \ge 1$, and $\st(g) = (g(\emptyset), g(\emptyset))$ if $m = 0$. If $\st(g) = (a,b)$, then
+$\E g = (a+2b)/3$ in both cases. Let
+\[
+  \Dom = \{(a,b) \in \R^2 : 0 \le b \le a \le 1\}.
+\]
+
+\begin{lemma}[The chain]\label{lem:chain}
+Let $g: 2^{[m]} \to [0,1]$ be shifted increasing, $m \ge 1$, and let $(a^1,b^1) = \st(g^1)$ and $(a^0,b^0) = \st(g^0)$. Then
+\[
+  1 \ge a^1 \ge b^1 \ge a^0 \ge b^0 \ge 0 \qquad\text{and}\qquad \st(g) = \Bigl(\frac{a^1+2b^1}{3},\, \frac{a^0+2b^0}{3}\Bigr).
+\]
+In particular $\st(g) \in \Dom$ for every shifted increasing $g$.
+\end{lemma}
+
+\begin{proof}
+The formula for $\st(g)$ is \eqref{eq:Esplit} applied to $g^1$ and $g^0$. If $m = 1$, then $a^1 = b^1 = g(\{1\})$ and $a^0 = b^0 = g(\emptyset)$, and the
+chain holds because $g$ is increasing. If $m \ge 2$, then for a $\mu$-random $X \subseteq [3,m]$
+\[
+  a^1 = \E g(X \cup \{1,2\}),\quad b^1 = \E g(X \cup \{1\}),\quad a^0 = \E g(X \cup \{2\}),\quad b^0 = \E g(X).
+\]
+The inequalities $a^1 \ge b^1$ and $a^0 \ge b^0$ hold because $g$ is increasing, and $b^1 \ge a^0$ holds because $g(X \cup \{2\}) \le g(X \cup \{1\})$
+by shiftedness.
+\end{proof}
+
+The inequality $b^1 \ge a^0$ is the only place where shiftedness enters the potential method. For a shifted up-set $\cA$ it says
+$\cA^{10} \supseteq \cA^{01}$.
+
+\subsection{Dependent triples}
+
+Let $H: [0,1] \to [-2,1]$ be an increasing bijection; then $H(0) = -2$ and $H(1) = 1$.
+
+\begin{definition}
+Functions $g_1, g_2, g_3: 2^{[m]} \to [0,1]$ form an \emph{$H$-dependent triple} if
+\[
+  H(g_1(S_1)) + H(g_2(S_2)) + H(g_3(S_3)) \le 0 \qquad \text{for all pairwise disjoint } S_1, S_2, S_3 \subseteq [m].
+\]
+\end{definition}
+
+\begin{lemma}\label{lem:dep}
+\begin{enumerate}[label=(\alph*)]
+\item Let $\cA_1, \cA_2, \cA_3 \subseteq 2^{[m]}$ be such that there are no pairwise disjoint $X_j \in \cA_j$. Then
+$(\ind_{\cA_1}, \ind_{\cA_2}, \ind_{\cA_3})$ is $H$-dependent for every $H$. This applies to $\cA_1 = \cA_2 = \cA_3 = \cA$ if $\emptyset \notin \cA$ and
+$\nu(\cA) \le 2$.
+\item If $(g_1,g_2,g_3)$ is $H$-dependent on $2^{[m]}$, $m \ge 1$, then so are $(g_1^0, g_2^0, g_3^0)$ and the three triples obtained from it by replacing one
+$g_j^0$ by $g_j^1$.
+\item If $m = 0$ and $(g_1,g_2,g_3)$ is $H$-dependent, then $\sum_j H(g_j(\emptyset)) \le 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For pairwise disjoint $S_j$ some $\ind_{\cA_j}(S_j)$ vanishes, so the sum is at most $-2+1+1 = 0$. If $\emptyset \notin \cA$, three pairwise disjoint
+members of $\cA$ are distinct. (b) If $S_1, S_2, S_3 \subseteq [2,m]$ are pairwise disjoint, so are $S_1 \cup \{1\}, S_2, S_3$. (c) Take
+$S_1 = S_2 = S_3 = \emptyset$.
+\end{proof}
+
+\subsection{Slices}
+
+\begin{lemma}\label{lem:slice}
+Let $f, f_1, f_2, f_3, u, v: 2^{[N]} \to \R$.
+\begin{enumerate}[label=(\alph*)]
+\item (Splitting.) For $1 \le k \le N$ and any point $x \in [N]$,
+$\Av_k f = \frac{k}{N} \Av_{k-1} f^{x,1} + \bigl(1 - \frac{k}{N}\bigr) \Av_k f^{x,0}$, where $f^{x,1}(Z) = f(Z \cup \{x\})$ and $f^{x,0}(Z) = f(Z)$ for
+$Z \subseteq [N] \setminus \{x\}$, and the averages on the right are over subsets of $[N] \setminus \{x\}$ (for $k = N$ the second term has weight $0$ and is omitted).
+\item (Disjoint sets.) If $k_1 + k_2 + k_3 \le N$ and $f_1(Z_1) + f_2(Z_2) + f_3(Z_3) \le c$ for all pairwise disjoint $Z_j \in \binom{[N]}{k_j}$, then
+$\Av_{k_1} f_1 + \Av_{k_2} f_2 + \Av_{k_3} f_3 \le c$.
+\item (Comparison of levels.) If $j \le k \le N$ and $u(Y) \le v(Z)$ whenever $Y \subseteq Z$, $|Y| = j$, $|Z| = k$, then $\Av_j u \le \Av_k v$. The
+same holds with all inequalities reversed.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) A uniform $k$-subset contains $x$ with probability $k/N$, and conditionally on this event (or its complement) it is uniform. (b) A uniformly random
+triple of pairwise disjoint sets of sizes $k_1, k_2, k_3$ has uniform marginals. (c) A uniformly random pair $Y \subseteq Z$ with $|Y| = j$, $|Z| = k$ has
+uniform marginals.
+\end{proof}
+
+Part (c) applied to the indicator function of an up-set $\cU \subseteq 2^{[N]}$ gives \emph{local LYM}: the density
+$|\cU \cap \binom{[N]}{j}| / \binom{N}{j}$ is increasing in $j$. Consequently
+\begin{equation}\label{eq:LYMmeasure}
+  \mu(\cU) \ge \frac{|\cU \cap \binom{[N]}{k}|}{\binom{N}{k}}\, \Prob\bigl(\Bin(N,\tfrac13) \ge k\bigr) \qquad (0 \le k \le N).
+\end{equation}
+
+We use the Kruskal--Katona theorem~\cite{Kruskal1963,Katona1968} in Lov\'asz's form~\cite[Ex.~13.31]{Lovasz1979}: if $\cB \subseteq \binom{[n]}{j}$,
+$j \ge 1$, and $|\cB| = \binom{x}{j}$ with real $x \ge j$, then its shadow $\partial\cB = \{T : |T| = j-1,\ T \subseteq B \text{ for some } B \in \cB\}$ has
+at least $\binom{x}{j-1}$ members.
+
+\begin{lemma}\label{lem:KK}
+Let $\cU \subseteq 2^{[n]}$ be an up-set, $1 \le r \le n$, and let $M \ge 0$ be an integer. If at most $\binom{M}{r}$ sets of size $r$ lie outside $\cU$, then for every
+$j \ge r$ at most $\binom{M}{j}$ sets of size $j$ lie outside $\cU$.
+\end{lemma}
+
+\begin{proof}
+Let $\cB_j$ be the set of $j$-sets outside $\cU$. Since $\cU$ is an up-set, $\partial \cB_{j} \subseteq \cB_{j-1}$. Suppose $|\cB_j| > \binom{M}{j}$ for some
+$j > r$, and write $|\cB_j| = \binom{x}{j}$. Then $x > M$, so $|\cB_{j-1}| \ge |\partial\cB_j| \ge \binom{x}{j-1} > \binom{M}{j-1}$ (if $M < j-1$ the last
+binomial coefficient vanishes and the inequality is trivial since $|\cB_j| > 0$ forces $\cB_{j-1} \ne \emptyset$). By induction we reach
+$|\cB_r| > \binom{M}{r}$, a contradiction.
+\end{proof}
+
+\subsection{A moment bound on the slice}
+
+\begin{lemma}\label{lem:mgf}
+Let $c_1, \dots, c_N$ be reals with $\sum_i c_i = 0$ and $Q = \sum_i c_i^2$, let $0 \le k \le N$, and let $X$ be a uniformly random $k$-subset of $[N]$.
+Then $\E \exp\bigl(t \sum_{i \in X} c_i\bigr) \le \exp(t^2 Q / 4)$ for every real $t$.
+\end{lemma}
+
+\begin{proof}
+For $0 \le i < N$ let $m_i$ be the mean of $c_{i+1}, \dots, c_N$, so $m_0 = 0$ and $(N-i+1) m_{i-1} = c_i + (N-i) m_i$. Let $\ell = \sum_{j \in X} c_j$ and
+$K_i = k - |X \cap [i]|$, and let $\mathcal{G}_i$ be the $\sigma$-algebra generated by $X \cap [i]$. Given $\mathcal{G}_i$, the set $X \cap [i+1,N]$ is a
+uniform $K_i$-subset of $[i+1,N]$, so $\E[\ell \mid \mathcal{G}_i] = \sum_{j \in X \cap [i]} c_j + K_i m_i$ for $i < N$. For $1 \le i \le N-1$ the increment
+$D_i = \E[\ell \mid \mathcal{G}_i] - \E[\ell \mid \mathcal{G}_{i-1}]$ equals
+\[
+  D_i = (c_i - m_i)\Bigl(\ind[i \in X] - \frac{K_{i-1}}{N-i+1}\Bigr),
+\]
+as one checks using $K_i = K_{i-1} - \ind[i \in X]$ and $m_i - m_{i-1} = (m_i - c_i)/(N-i+1)$. Moreover $\ell = \E[\ell \mid \mathcal{G}_{N-1}]$, because
+$\ind[N \in X] = K_{N-1}$ is determined by $\mathcal{G}_{N-1}$, and $\E[\ell \mid \mathcal{G}_0] = k m_0 = 0$. Given $\mathcal{G}_{i-1}$, $D_i$ has mean
+zero and takes two values whose difference is $|c_i - m_i|$, so Hoeffding's lemma~\cite{Hoeffding1963} gives
+$\E[e^{t D_i} \mid \mathcal{G}_{i-1}] \le \exp(t^2 (c_i - m_i)^2/8)$. Hence $\log \E e^{t\ell} \le \frac{t^2}{8} \sum_{i=1}^{N-1} (c_i - m_i)^2$.
+
+Let $T_i = \sum_{j > i} c_j^2 - (N-i) m_i^2$. A direct computation using $(N-i+1) m_{i-1} = c_i + (N-i) m_i$ gives
+$T_{i-1} - T_i = \frac{N-i}{N-i+1} (c_i - m_i)^2$. Since $T_0 = Q$ and $T_{N-1} = 0$, summing over $i = 1, \dots, N-1$ yields
+$\sum_{i=1}^{N-1} \frac{N-i}{N-i+1}(c_i - m_i)^2 = Q$, and as $\frac{N-i}{N-i+1} \ge \frac12$ we get $\sum_{i=1}^{N-1} (c_i - m_i)^2 \le 2Q$.
+\end{proof}
+
+\begin{corollary}\label{cor:segtail}
+Let $0 \le k \le N$, $1 \le M \le N$, $\kappa \in \R$ and $\beta \ge 0$ with $k/N \ge \kappa + \beta$. A uniformly random $k$-subset $X$ of $[N]$ satisfies
+$\Prob(|X \cap [M]| < \kappa M) \le e^{-\beta^2 M}$.
+\end{corollary}
+
+\begin{proof}
+Apply Lemma~\ref{lem:mgf} to $c_i = \ind[i \le M] - M/N$, for which $Q = M(1 - M/N) \le M$ and $\sum_{i \in X} c_i = |X \cap [M]| - kM/N$. The event in
+question implies $\sum_{i \in X} c_i \le -\beta M$, so by Markov's inequality its probability is at most $e^{-t\beta M + t^2 M/4}$ for $t \ge 0$. Take
+$t = 2\beta$.
+\end{proof}
