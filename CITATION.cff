@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 type: software
-title: "On the Erdős Matching Conjecture for Families with No Three Pairwise Disjoint Sets"
+title: "The Erdős Matching Conjecture for Families with No Three Pairwise Disjoint Sets: All n for Sufficiently Large r"
 abstract: >-
   Lean 4 formalization and companion paper for the s = 2 case of the
   Erdős Matching Conjecture (families with no three pairwise disjoint sets,

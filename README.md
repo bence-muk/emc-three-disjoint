@@ -1,4 +1,4 @@
-# On the Erdős Matching Conjecture for Families with No Three Pairwise Disjoint Sets
+# The Erdős Matching Conjecture for Families with No Three Pairwise Disjoint Sets: All n for Sufficiently Large r
 
 [![Lean 4](https://img.shields.io/badge/Lean%204-v4.37.0--rc1-blue)](https://lean-lang.org/)
 [![Rust nanoda](https://img.shields.io/badge/Rust%20nanoda-verified%20(exit%200)-brightgreen)](#independent-verification)
@@ -35,7 +35,7 @@ Every theorem and corollary of the paper, and the remarks on the reduction to $n
   - The $p$-biased $s = 2$ Erdős Matching Conjecture on its entire maximal range $p \in (0, 1/3]$ with equality iff $2$-star (previously $p < 1/5$ via Frankl's $n \ge 5r - 2$ theorem).
   - Csóka's betting conjecture for all $p \in (0, 1/3]$ and $t \in (1/3, 1/2]$ (new for $p \in [1/5, 1/3]$, $t \in (1/3, 1/2)$; the remaining cases are due to Fokkink, Meester, and Pelekis, *ALEA* 2023).
 - **Open:**
-  - The finite window $7 \le r < r_0$ with $3r + 1 \le n < 3r + 10\sqrt{r}$, which by the shifted Pascal cascade $f(n; r) \le f(n - 1; r) + f(n - 1; r - 1)$ ($n \ge 3r$) reduces inductively to $n = 3r + 1$ for $7 \le r < r_0$ (the inductive step is formalised as `UniformEMC.emc2_step`, and the reduction for all $r$ at once as `UniformEMC.emc2_of_diagonal`; $r = 2$ is Erdős–Gallai 1959; $r = 3$ is Frankl 2017; $r \in \{4, 5, 6\}$ was proved and formally verified in our earlier preprint [doi:10.5281/zenodo.24608317](https://doi.org/10.5281/zenodo.24608317); $r_0$ in `U2` is existential/non-explicit).
+  - The finite window $7 \le r < r_0$ with $3r + 1 \le n < 3r + 10\sqrt{r}$, which by the shifted Pascal cascade $f(n; r) \le f(n - 1; r) + f(n - 1; r - 1)$ ($n \ge 3r$) reduces inductively to $n = 3r + 1$ for $7 \le r < r_0$ (the inductive step is formalised as `UniformEMC.emc2_step`, and the reduction for all $r$ at once as `UniformEMC.emc2_of_diagonal`; $r = 2$ is Erdős–Gallai 1959; $r = 3$ is Frankl 2017; $r \in \{4, 5, 6\}$ was proved and formally verified in our earlier preprint [arXiv:2612.17085](https://arxiv.org/abs/2612.17085); $r_0$ in `U2` is existential/non-explicit).
   - The $s = 2$ triangle $1/3 < p < t < 1/2$ in Csóka's conjecture (bold play fails at $(0.38, 0.40)$, where five equal stakes of $1/5$ achieve $\mathbb{P}(\mathrm{Bin}(5, 0.38) \ge 2) \approx 0.62764 > 0.6156$; formalised as `FullEMC.csoka_near_diagonal`).
   - Higher matching numbers $s \ge 3$.
 
@@ -52,7 +52,7 @@ Complete build logs (UTC timestamp, toolchain version, pinned Mathlib revision, 
 
 ### Full Replay From Scratch
 
-**Prerequisites:** [`elan`](https://github.com/leanprover/elan) (for `leanprover/lean4:v4.37.0-rc1` and `leanchecker`), `make`, `python3`, `shasum`, and `bash`, plus `git` and `curl` if the Mathlib cache has to be fetched (`lake exe cache get`), and `tectonic` if recompiling the paper PDF. `./build.sh` needs nothing else. Each `make verify-*` target runs both `./build.sh` and `./crosscheck.sh`; the latter calls `leanexport` (an exporter built from [lean4export](https://github.com/leanprover/lean4export) for this toolchain) and `nanoda_bin` (the [nanoda](https://github.com/ammkrn/nanoda_lib) kernel) through `elan run leanprover/lean4:v4.37.0-rc1`. These two tools are **not** part of the official Lean releases: install them into that toolchain's `bin` directory first, or `make verify-*` stops at the cross-check (then run `./build.sh` directly). Note that running verification overwrites the committed `Standalone.lean`, `build.log`, and `crosscheck.log` files.
+**Prerequisites:** [`elan`](https://github.com/leanprover/elan) (for `leanprover/lean4:v4.37.0-rc1` and `leanchecker`), `make`, `python3`, `shasum`, and `bash`, plus `git` and `curl` if the Mathlib cache has to be fetched (`lake exe cache get`), and `tectonic` if recompiling the paper PDF. `./build.sh` needs nothing else. Each `make verify-*` target runs both `./build.sh` and `./crosscheck.sh`; the latter calls `leanexport` (the [lean4export](https://github.com/leanprover/lean4export) exporter) and `nanoda_bin` (the [nanoda](https://github.com/ammkrn/nanoda_lib) kernel) through `elan run leanprover/lean4:v4.37.0-rc1`. Lean toolchains from `v4.35.0-rc2` on ship both tools (together with `leanchecker`), so `elan` installs them with `v4.37.0-rc1`; with an older or custom toolchain, run `./build.sh` directly. Note that running verification overwrites the committed `Standalone.lean`, `build.log`, and `crosscheck.log` files.
 
 ```bash
 # Verify the p-biased suite (~8 min total with a compiled Mathlib: 11 modules + Standalone.lean + leanchecker + nanoda)
@@ -117,7 +117,7 @@ The paper refers to its "ancillary files": in this repository these are `paper/a
 ```bibtex
 @misc{bencemuk2026emc3,
   author = {Daniel-Antoniu Bence-Muk},
-  title  = {On the Erd\H{o}s Matching Conjecture for Families with No Three Pairwise Disjoint Sets},
+  title  = {The Erd\H{o}s Matching Conjecture for Families with No Three Pairwise Disjoint Sets: All $n$ for Sufficiently Large $r$},
   year   = {2026},
   note   = {Paper and unconditional Lean 4 formalization}
 }

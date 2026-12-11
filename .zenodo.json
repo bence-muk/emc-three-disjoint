@@ -1,6 +1,6 @@
 {
   "upload_type": "software",
-  "title": "On the Erdős Matching Conjecture for Families with No Three Pairwise Disjoint Sets",
+  "title": "The Erdős Matching Conjecture for Families with No Three Pairwise Disjoint Sets: All n for Sufficiently Large r",
   "creators": [
     {
       "name": "Bence-Muk, Daniel-Antoniu"
@@ -24,6 +24,11 @@
       "identifier": "10.5281/zenodo.24608317",
       "relation": "references",
       "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2612.17085",
+      "relation": "references",
+      "scheme": "arxiv"
     }
   ],
   "language": "eng",
